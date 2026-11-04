@@ -1,6 +1,6 @@
 """Deliverable 1 figures, drawn from data/processed/ (run scripts/clean.py first).
 
-Needs matplotlib (see requirements.txt). Writes vector PDFs (for the report) and PNG previews to figures/,
+Needs matplotlib (see requirements.txt). Writes vector PDF and SVG (the SVG is embedded in the report) and PNG previews to figures/,
 plus figures/fig_numbers.json with every number the figures show, so the report text can be checked against it.
 
   fig1_flop_per_byte.pdf  (a) FLOP/byte vs release date, one panel per precision, shared log axis
@@ -38,7 +38,7 @@ plt.rcParams.update({
     "font.family": "Helvetica", "font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8,
     "axes.edgecolor": MUTED, "axes.linewidth": 0.6, "axes.labelcolor": INK_2, "xtick.color": INK_2,
     "ytick.color": INK_2, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 3,
-    "ytick.major.size": 3, "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42,
+    "ytick.major.size": 3, "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42, "svg.fonttype": "none", "svg.hashsalt": "d1",
     "legend.frameon": False, "savefig.dpi": 200,
 })
 
@@ -191,7 +191,8 @@ def figure2(numbers):
 
 def save(fig, name):
     FIG_DIR.mkdir(exist_ok=True)
-    fig.savefig(FIG_DIR / f"{name}.pdf")
+    fig.savefig(FIG_DIR / f"{name}.pdf", metadata={"CreationDate": None})  # no timestamps: rebuilds are byte-identical
+    fig.savefig(FIG_DIR / f"{name}.svg", metadata={"Date": None})  # embedded in the report HTML; text stays text
     fig.savefig(FIG_DIR / f"{name}.png")
     plt.close(fig)
     print(f"figures/{name}.pdf")

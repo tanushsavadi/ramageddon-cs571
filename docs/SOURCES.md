@@ -16,5 +16,11 @@ Raw snapshot: `data/raw/2026-11-04/` (downloaded 2026-11-04 03:34–04:06 UTC, e
 | [Karl Rupp trend data](https://github.com/karlrupp/microprocessor-trend-data) | `rupp/…zip` | CC BY 4.0 | Karl Rupp | optional prologue |
 | NVIDIA product pages and V100 datasheet | `data/manual/nvidia_official_specs.csv` (values + quotes, no page copies) | © NVIDIA; facts quoted with URL | cite each page | verification of FLOP/byte |
 
-Not yet opened (seen only in search results, so check before citing): Gholami et al., "AI and Memory Wall"
-(arXiv 2403.14123); TrendForce HBM wafer-share coverage; press coverage of Micron's Crucial exit.
+Context paper (opened 2026-11-04, abstract and HTML full text): A. Gholami, Z. Yao, S. Kim, C. Hooper, M. W. Mahoney,
+K. Keutzer, "AI and Memory Wall", IEEE Micro (arXiv:2403.14123, submitted 21 Mar 2024). Abstract: "Over the past 20
+years, peak server hardware FLOPS has been scaling at 3.0x/2yrs, outpacing the growth of DRAM and interconnect
+bandwidth, which have only scaled at 1.6 and 1.4 times every 2 years, respectively." The precision of those FLOPS is
+not stated. We cite it as context only, never as a check of our own fits.
+
+Not yet opened (seen only in search results, so check before citing): TrendForce HBM wafer-share coverage; press
+coverage of Micron's Crucial exit.

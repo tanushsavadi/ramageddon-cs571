@@ -1,0 +1,5 @@
+hardware_name,flag,action,reason
+MetaX MXC500 (PCIe),suspected_unit_error,exclude_bandwidth,"Epoch lists 18 TB/s for 64 GB of HBM2e. Four HBM2e stacks top out near 1.8 TB/s, so this looks like a 10x slip. Not yet checked against a MetaX datasheet."
+MetaX MXC500 (OAM),suspected_unit_error,exclude_bandwidth,"Same 18 TB/s figure as the PCIe row. The two rows also disagree on FP32 (15 vs 18 TFLOP/s)."
+GroqChip LPU v1,on_chip_sram,exclude_bandwidth,"80 TB/s is on-chip SRAM bandwidth over 0.23 GB of SRAM, not off-chip DRAM/HBM bandwidth."
+Tesla D1 Dojo,no_off_chip_memory,exclude_bandwidth,"No memory capacity listed. The 10 TB/s figure is not an HBM/DRAM bandwidth, so it is not comparable."

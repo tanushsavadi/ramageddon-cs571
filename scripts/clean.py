@@ -29,6 +29,11 @@ FLOAT_FORMATS = [
 ]
 
 
+def float_formats_present(values):
+    """(label, value) for each floating-point format the chip reports, lowest precision first."""
+    return [(label, values[label]) for label, _ in FLOAT_FORMATS if values[label]]
+
+
 def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
@@ -39,6 +44,8 @@ def ratio(flops, bandwidth):
 
 def clean_accelerators(snap):
     rows = read_csv(snap / "epoch" / "ml_hardware.csv")
+    # Hand-reviewed problems (unit errors, on-chip SRAM) from data/manual/spec_flags.csv.
+    flags = {f["hardware_name"]: f for f in read_csv(MANUAL_DIR / "spec_flags.csv")}
     out = []
     for r in rows:
         bw = num(r["Memory bandwidth (byte/s)"])
@@ -47,6 +54,7 @@ def clean_accelerators(snap):
         # Lowest-precision floating-point format = the one with the highest FLOP/s.
         low_label, low_value = max(present, key=lambda p: p[1]) if present else ("", None)
         name = r["Hardware name"].strip()
+        flag = flags.get(name, {})
         out.append({
             "chip_id": slug(name),
             "name": name,
@@ -61,6 +69,7 @@ def clean_accelerators(snap):
             "tensor16_tflops": (values["FP16/BF16 tensor"] or 0) / TERA or None,
             "fp8_tflops": (values["FP8"] or 0) / TERA or None,
             "fp4_tflops": (values["FP4"] or 0) / TERA or None,
+            "formats_available": ";".join(label for label, v in reversed(float_formats_present(values))),
             "lowest_float_format": low_label,
             "lowest_float_tflops": low_value / TERA if low_value else None,
             "epoch_max_performance": num(r["Max performance"]),
@@ -75,6 +84,8 @@ def clean_accelerators(snap):
             "tdp_w": num(r["TDP (W)"]),
             "release_price_usd": num(r["Release price (USD)"]),
             "datasheet": r["Link to datasheet"].split("\n")[0].strip(),
+            "spec_flag": flag.get("flag", ""),
+            "exclude_bandwidth": flag.get("action") == "exclude_bandwidth",
         })
     return out
 

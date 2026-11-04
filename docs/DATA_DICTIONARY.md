@@ -22,6 +22,7 @@ Attribute types follow Lecture 2 (Data and Task Abstraction): **categorical**, *
 | fp32_tflops | quantitative | TFLOP/s | FP32 (single precision) performance | |
 | tensor16_tflops | quantitative | TFLOP/s | Tensor-FP16/BF16 performance | Epoch groups BF16 and NVIDIA tensor FP16. Matches NVIDIA dense figures for checked chips |
 | fp8_tflops, fp4_tflops | quantitative | TFLOP/s | FP8 / FP4 performance | sparse columns (30 / 21 rows) |
+| formats_available | categorical (set) | – | derived | floating-point formats the chip reports, highest precision first, e.g. `FP32;TF32;FP16;FP16/BF16 tensor;FP8`. A blank cell means not reported, not unsupported |
 | lowest_float_format | ordinal | – | derived | floating-point format with the highest FLOP/s among FP4, FP8, FP16/BF16 tensor, FP16, TF32, FP32. Integer formats excluded |
 | lowest_float_tflops | quantitative | TFLOP/s | derived | value of that format |
 | epoch_max_performance | quantitative | OP/s | Max performance | Epoch's own maximum across **all** formats, including INT8/INT4 OP/s. Kept only to reproduce the first-pass fit |
@@ -32,6 +33,10 @@ Attribute types follow Lecture 2 (Data and Task Abstraction): **categorical**, *
 | tdp_w | quantitative | W | TDP (W) | |
 | release_price_usd | quantitative | USD (nominal) | Release price (USD) | 60 rows |
 | datasheet | link | URL | Link to datasheet | first link only |
+| spec_flag | categorical | – | `data/manual/spec_flags.csv` | `suspected_unit_error`, `on_chip_sram`, `no_off_chip_memory`, or blank |
+| exclude_bandwidth | categorical (bool) | – | `data/manual/spec_flags.csv` | True when the bandwidth figure is not comparable off-chip DRAM/HBM bandwidth. These rows are dropped from every bandwidth and FLOP/byte fit and figure (MetaX MXC500 ×2, GroqChip LPU v1, Tesla D1 Dojo) |
+
+Chips with no release date (18 rows, mostly announced or roadmap parts such as Microsoft Maia 300, OpenAI Jalapeno and Huawei Ascend 960/970) have no time position, so they never enter a time-based fit or figure.
 
 ## models.csv — one item per notable AI model (Epoch AI), 1,092 rows
 

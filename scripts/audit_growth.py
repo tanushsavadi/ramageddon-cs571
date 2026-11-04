@@ -57,9 +57,12 @@ def main():
     # S1: same chips for both series.
     s1 = [a for a in acc if has("epoch_max_tflops", "bandwidth_tbps")(a)]
     specs.append(("S1 Paired: only chips with both values", s1, "epoch_max_tflops", s1, "ratio"))
-    # S2: floating-point formats only (drop integer OP/s).
-    s2 = [a for a in acc if has("lowest_float_tflops", "bandwidth_tbps")(a)]
-    specs.append(("S2 Paired, lowest floating-point format only (no INT)", s2, "lowest_float_tflops", s2, "ratio"))
+    # S2: floating-point formats only (drop integer OP/s), and drop rows flagged in data/manual/spec_flags.csv
+    # (suspected unit errors, on-chip SRAM) because their bandwidth is not comparable off-chip DRAM/HBM bandwidth.
+    ok = lambda a: a["exclude_bandwidth"] != "True"
+    s2 = [a for a in acc if ok(a) and has("lowest_float_tflops", "bandwidth_tbps")(a)]
+    specs.append(("S2 Paired, lowest floating-point format only (no INT), flagged bandwidth rows removed", s2,
+                  "lowest_float_tflops", s2, "ratio"))
     s3 = [a for a in s2 if dc(a)]
     specs.append(("S3 = S2, datacenter/other chips only", s3, "lowest_float_tflops", s3, "ratio"))
     s4 = dedupe(s3, "lowest_float_tflops")
@@ -69,7 +72,7 @@ def main():
     # Fixed precision, same filters as S4.
     for key, label in (("fp32_tflops", "FP32"), ("tensor16_tflops", "dense FP16/BF16 tensor"),
                        ("fp8_tflops", "FP8"), ("fp4_tflops", "FP4")):
-        s = dedupe([a for a in acc if dc(a) and has(key, "bandwidth_tbps")(a)], key)
+        s = dedupe([a for a in acc if dc(a) and ok(a) and has(key, "bandwidth_tbps")(a)], key)
         specs.append((f"F Fixed precision: {label} (datacenter, deduped)", s, key, s, "ratio"))
 
     lines = [
@@ -99,6 +102,19 @@ def main():
         for name, m in membership.items():
             m[tag] = name in names
 
+    # Sensitivity: the fixed-precision fits above use different chips. Refit each pair of formats on the chips
+    # that report both, so a difference between formats cannot come from the sample alone.
+    lines += ["", "**Shared-sample check.** Each pair below is fitted on the same chips (datacenter, deduplicated, "
+              "flagged rows removed): only chips that report both formats and bandwidth.", "",
+              "| Shared sample | n | Years | FLOP/byte x/2yr, first format | FLOP/byte x/2yr, second format |",
+              "| --- | --- | --- | --- | --- |"]
+    for (k1, l1), (k2, l2) in ((("fp32_tflops", "FP32"), ("tensor16_tflops", "FP16/BF16 tensor")),
+                               (("tensor16_tflops", "FP16/BF16 tensor"), ("fp8_tflops", "FP8"))):
+        shared = dedupe([a for a in acc if dc(a) and ok(a) and has(k1, k2, "bandwidth_tbps")(a)], k1)
+        fits = [growth([(a["year"], num(a[k]) / num(a["bandwidth_tbps"])) for a in shared]) for k in (k1, k2)]
+        lines.append(f"| {l1} vs {l2} | {fits[0]['n']} | {fits[0]['span']} | {l1}: {cell(fits[0])} | "
+                     f"{l2}: {cell(fits[1])} |")
+
     official = read_csv(PROCESSED_DIR / "nvidia_official_ratios.csv")
     first, last = official[0], next(o for o in official if o["spec_id"] == "rubin_nvl72")
     year_of = {a["name"]: a["year"] for a in acc}
@@ -112,8 +128,12 @@ def main():
         f"FP16 FLOP/byte {cagr2(num(first['fpb_fp16_dense']), num(last['fpb_fp16_dense'])):.2f}x; "
         f"lowest-float FLOP/byte {cagr2(num(first['fpb_lowest_float_dense']), num(last['fpb_lowest_float_dense'])):.2f}x.",
         "",
-        "Gholami et al. (IEEE Micro 2024) use their own hand-built list of server hardware over a different window, "
-        "and report 3.0x vs 1.6x per 2 years. Their result is separate context, not a validation of these fits.",
+        "Gholami et al. (\"AI and Memory Wall\", IEEE Micro; arXiv 2403.14123) report that over the past 20 years peak "
+        "server FLOPS scaled 3.0x per 2 years and DRAM bandwidth 1.6x, from their own hardware list. The paper does not "
+        "state the precision. Their result is separate context, not a validation of these fits.",
+        "",
+        "**Excluded rows.** Chips flagged in `data/manual/spec_flags.csv` (suspected bandwidth unit error, on-chip "
+        "SRAM, no off-chip memory) are dropped from S2 onward and from every fixed-precision fit.",
         "",
         "Per-chip inclusion flags for every specification: `data/processed/audit_growth_sample.csv`.",
     ]

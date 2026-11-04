@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets (never commit)
+.env
+*.key
+
+# Course handouts: instructor material, kept locally only
+/Semester Project Details.pdf
+/Project_Deliverable1_Template.pdf
+
+# Build scratch
+deliverables/d1/build/

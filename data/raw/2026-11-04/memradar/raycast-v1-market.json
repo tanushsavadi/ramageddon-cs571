@@ -1,0 +1,188 @@
+{
+ "version": 1,
+ "generated": "2026-11-03",
+ "computed_at": "2026-11-03T08:21:03.288+00:00",
+ "update_frequency": "daily",
+ "notice": "Regenerated once a day. memradar.com collects prices several times a day, so these figures can be up to 24 hours behind the site. This is not a live feed.",
+ "method": "Every figure is a median, never a mean: a single expensive kit would drag an average. pct_change compares the same products with themselves across that window, so product_count is the size of that matched set and the periods are not directly comparable with each other. median_price_usd is the median current price across every tracked product in the segment; median_usd_per_gb is the same median over those whose capacity we can parse. Neither is a per-period figure.",
+ "attribution": "Price history is sourced from Keepa (keepa.com) under license. These figures are medians computed by MemRadar from that history, not the raw licensed data. Credit MemRadar and Keepa if you republish.",
+ "source": "https://memradar.com/price-index/",
+ "methodology": "https://memradar.com/methodology/",
+ "segments": [
+  {
+   "segment": "ddr5",
+   "label": "DDR5 memory",
+   "periods": {
+    "1m": {
+     "pct_change": 3.4,
+     "product_count": 76
+    },
+    "3m": {
+     "pct_change": 22.2,
+     "product_count": 76
+    },
+    "6m": {
+     "pct_change": 26,
+     "product_count": 69
+    },
+    "1y": {
+     "pct_change": 176.5,
+     "product_count": 62
+    }
+   },
+   "median_price_usd": 596.48,
+   "median_usd_per_gb": 18.75
+  },
+  {
+   "segment": "ddr4",
+   "label": "DDR4 memory",
+   "periods": {
+    "1m": {
+     "pct_change": -0.4,
+     "product_count": 32
+    },
+    "3m": {
+     "pct_change": 3.9,
+     "product_count": 32
+    },
+    "6m": {
+     "pct_change": -10.1,
+     "product_count": 27
+    },
+    "1y": {
+     "pct_change": 60,
+     "product_count": 29
+    }
+   },
+   "median_price_usd": 157.26,
+   "median_usd_per_gb": 7.28
+  },
+  {
+   "segment": "nvme_ssd",
+   "label": "NVMe SSDs",
+   "periods": {
+    "1m": {
+     "pct_change": 3,
+     "product_count": 79
+    },
+    "3m": {
+     "pct_change": 9.4,
+     "product_count": 78
+    },
+    "6m": {
+     "pct_change": 1.1,
+     "product_count": 68
+    },
+    "1y": {
+     "pct_change": 117.9,
+     "product_count": 72
+    }
+   },
+   "median_price_usd": 311.76,
+   "median_usd_per_gb": 0.19
+  },
+  {
+   "segment": "sata_ssd",
+   "label": "SATA SSDs",
+   "periods": {
+    "1m": {
+     "pct_change": 0.8,
+     "product_count": 33
+    },
+    "3m": {
+     "pct_change": 3,
+     "product_count": 33
+    },
+    "6m": {
+     "pct_change": 13.6,
+     "product_count": 28
+    },
+    "1y": {
+     "pct_change": 139.5,
+     "product_count": 28
+    }
+   },
+   "median_price_usd": 236.45,
+   "median_usd_per_gb": 0.21
+  }
+ ],
+ "baskets": [
+  {
+   "basket": "build_current",
+   "label": "Current build: 32GB DDR5-6000 + 1TB NVMe + 2TB NVMe",
+   "month": "2026-10",
+   "total_usd": 1103.97,
+   "components": [
+    {
+     "spec": "32GB DDR5-6000",
+     "median_price_usd": 563.99,
+     "product_count": 24
+    },
+    {
+     "spec": "1TB NVMe",
+     "median_price_usd": 182.49,
+     "product_count": 30
+    },
+    {
+     "spec": "2TB NVMe",
+     "median_price_usd": 357.5,
+     "product_count": 26
+    }
+   ],
+   "periods": {
+    "1m": {
+     "pct_change": 4.5,
+     "product_count": 24
+    },
+    "3m": {
+     "pct_change": 15.5,
+     "product_count": 24
+    },
+    "6m": {
+     "pct_change": 4.9,
+     "product_count": 24
+    },
+    "1y": {
+     "pct_change": 193.3,
+     "product_count": 24
+    }
+   }
+  },
+  {
+   "basket": "build_ddr4",
+   "label": "DDR4 build: 32GB DDR4-3200 + 1TB NVMe",
+   "month": "2026-10",
+   "total_usd": 407.48,
+   "components": [
+    {
+     "spec": "32GB DDR4-3200",
+     "median_price_usd": 224.99,
+     "product_count": 12
+    },
+    {
+     "spec": "1TB NVMe",
+     "median_price_usd": 182.49,
+     "product_count": 30
+    }
+   ],
+   "periods": {
+    "1m": {
+     "pct_change": -0.6,
+     "product_count": 12
+    },
+    "3m": {
+     "pct_change": 8.9,
+     "product_count": 12
+    },
+    "6m": {
+     "pct_change": -5.2,
+     "product_count": 12
+    },
+    "1y": {
+     "pct_change": 113.3,
+     "product_count": 12
+    }
+   }
+  }
+ ]
+}

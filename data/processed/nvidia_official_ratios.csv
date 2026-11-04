@@ -1,0 +1,11 @@
+spec_id,chip,configuration,epoch_hardware_name,bandwidth_tbps,fpb_fp16_dense,fpb_fp8_dense,fpb_fp4_dense,lowest_float_format,fpb_lowest_float_dense,source_url
+v100_sxm2,V100,SXM2 (single GPU),NVIDIA Tesla V100 SXM2 32 GB,0.9,138.88888888888889,,,FP16/BF16,138.88888888888889,https://images.nvidia.com/content/technologies/volta/pdf/volta-v100-datasheet-update-us-1165301-r5.pdf
+a100_80gb_sxm,A100 80GB,SXM (single GPU),NVIDIA A100 SXM4 80 GB,2.039,153.01618440411966,,,FP16/BF16,153.01618440411966,https://www.nvidia.com/en-us/data-center/a100/
+h100_sxm,H100,SXM (single GPU),NVIDIA H100 SXM5 80GB,3.35,295.3731343283582,590.7462686567164,,FP8,590.7462686567164,https://www.nvidia.com/en-us/data-center/h100/
+h200_sxm,H200,SXM (single GPU),NVIDIA H200 SXM,4.8,206.14583333333334,412.2916666666667,,FP8,412.2916666666667,https://www.nvidia.com/en-us/data-center/h200/
+b200_hgx,B200,HGX/DGX B200 (8-GPU board; per GPU = total / 8),NVIDIA B200,8.0,281.25,562.5,1125.0,FP4,1125.0,https://www.nvidia.com/en-us/data-center/hgx/
+gb200_nvl72,GB200,GB200 NVL72 rack (per GPU = rack / 72),NVIDIA GB200,8.0,312.5,625.0,1250.0,FP4,1250.0,https://www.nvidia.com/en-us/data-center/gb200-nvl72/
+b300_hgx,B300,HGX B300 (8-GPU board; per GPU = total / 8),NVIDIA B300 (Blackwell Ultra),,,,,FP4,,https://www.nvidia.com/en-us/data-center/hgx/
+gb300_nvl72,GB300,GB300 NVL72 rack (per GPU = rack / 72),NVIDIA GB300 (Blackwell Ultra),8.0,312.5,625.0,1875.0,FP4,1875.0,https://www.nvidia.com/en-us/data-center/gb300-nvl72/
+rubin_nvl72,Rubin,Vera Rubin NVL72 (per-GPU column),NVIDIA VR200 (Vera Rubin),19.2,208.33333333333334,911.4583333333334,1822.9166666666667,FP4,1822.9166666666667,https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/
+rubin_hgx,Rubin,HGX Rubin NVL8 (individual GPU table),,22.0,181.8181818181818,795.4545454545455,1590.909090909091,FP4,1590.909090909091,https://www.nvidia.com/en-us/data-center/hgx/

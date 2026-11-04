@@ -1,0 +1,1093 @@
+model,organization,publication_date,publication_year,parameters,training_compute_flop,confidence,open_weights,frontier_model,training_hardware,hardware_quantity,weights_gb_16bit,weights_gb_8bit,weights_gb_4bit
+Gemini 4 Carbon,Google DeepMind,2026-10-28,2026.75,,,Unknown,No,,,,,,
+MAI-Base-2,Microsoft,2026-10-15,2026.75,2800000000000.0,2.4e+25,Confident,No,,NVIDIA GB200,16000.0,5600.0,2800.0,1400.0
+Grok Voice 3.0,xAI,2026-10-14,2026.75,,,Unknown,No,,,,,,
+Muse Wonder Full,Meta AI,2026-10-12,2026.75,,,Unknown,No,,,,,,
+Muse Wonder,Meta AI,2026-10-12,2026.75,,,Unknown,No,,,,,,
+Mistral Large 4,Mistral AI,2026-10-06,2026.75,1050000000000.0,1.24e+25,Confident,Yes,,NVIDIA GB200,3800.0,2100.0,1050.0,525.0
+Gemini 4 Argon,Google DeepMind,2026-09-30,2026.6666666666667,,,Unknown,,,,,,,
+GPT-6.1 Sol,OpenAI,2026-09-29,2026.6666666666667,,,Unknown,No,,,,,,
+Claude Sonnet 5.5,Anthropic,2026-09-28,2026.6666666666667,,,Unknown,No,,,,,,
+GPT-6 Sol,OpenAI,2026-09-22,2026.6666666666667,,,Unknown,No,,,,,,
+GPT-6 Luna Decisions,OpenAI,2026-09-22,2026.6666666666667,,,Unknown,No,,,,,,
+GPT-6 Luna,OpenAI,2026-09-22,2026.6666666666667,,,Unknown,No,,,,,,
+Claude Opus 5.5,Anthropic,2026-09-22,2026.6666666666667,,,Unknown,No,,,,,,
+Grok 4.7,xAI,2026-09-21,2026.6666666666667,2100000000.0,,Likely,No,,,,4.2,2.1,1.05
+Step 5 Preview,StepFun,2026-09-18,2026.6666666666667,600000000000.0,,Likely,No,,,,1200.0,600.0,300.0
+DeepSeek V4.1 Flash,DeepSeek,2026-09-09,2026.6666666666667,552000000000.0,4.32e+24,Likely,Yes,,,,1104.0,552.0,276.0
+Mercury 2.5,Inception Labs,2026-09-08,2026.6666666666667,,,Unknown,No,,,,,,
+GPT-Image-2.5 Sunburst,OpenAI,2026-09-08,2026.6666666666667,,,Unknown,No,,,,,,
+GPT-Image-2.5 Flare,OpenAI,2026-09-08,2026.6666666666667,,,Unknown,No,,,,,,
+ChatGPT Images 2.5,OpenAI,2026-09-08,2026.6666666666667,,,Unknown,No,,,,,,
+WeatherNext 3,"Google DeepMind,Google Research",2026-09-03,2026.6666666666667,,2.0725198384e+23,Speculative,No,,,,,,
+OpenEvidence Darwin,OpenEvidence,2026-09-03,2026.6666666666667,,,Unknown,No,,,,,,
+GPT-6 Astra,OpenAI,2026-09-03,2026.6666666666667,,9.4e+26,Likely,No,True,NVIDIA GB200,100000.0,,,
+Muse Spark 1.3,Meta AI,2026-09-02,2026.6666666666667,,,Unknown,No,,,,,,
+Gemini 3.8 Flash,Google DeepMind,2026-09-02,2026.6666666666667,,,Unknown,No,,,,,,
+Claude Fable 5.1,Anthropic,2026-09-01,2026.6666666666667,,,Unknown,No,,,,,,
+Tencent Hy4 preview,Tencent,2026-08-28,2026.5833333333333,770000000000.0,,Likely,Yes,,,,1540.0,770.0,385.0
+GLM-5.3-Flash,Z.ai (Zhipu AI),2026-08-20,2026.5833333333333,320000000000.0,3.24e+24,Likely,Yes,,,,640.0,320.0,160.0
+GEN-1.5,Generalist,2026-08-19,2026.5833333333333,,,Unknown,No,,,,,,
+GLM-5.3,Z.ai (Zhipu AI),2026-08-14,2026.5833333333333,744000000000.0,,Confident,Yes,,,,1488.0,744.0,372.0
+GPT-5.6 Cyber,OpenAI,2026-08-11,2026.5833333333333,,,Unknown,No,,,,,,
+Qwen3.8-2.4T-A95B,Alibaba,2026-08-08,2026.5833333333333,2400000000000.0,,Confident,Yes,,,,4800.0,2400.0,1200.0
+Motif-3,Motif Technologies,2026-08-07,2026.5833333333333,314000000000.0,1.1e+24,Confident,Yes,,NVIDIA B200,768.0,628.0,314.0,157.0
+SeedRealtime,ByteDance,2026-08-05,2026.5833333333333,,,Unknown,No,,,,,,
+Muse Spark 1.2,Meta AI,2026-08-05,2026.5833333333333,,,Unknown,No,,,,,,
+K-EXAONE 2.0,LG AI Research,2026-07-31,2026.5,750000000000.0,3.55e+24,Confident,Yes,,,,1500.0,750.0,375.0
+A.X K2,SK Telecom,2026-07-29,2026.5,688000000000.0,1.8e+24,Confident,Yes,,,,1376.0,688.0,344.0
+Claude Opus 5,Anthropic,2026-07-24,2026.5,,,Unknown,No,,,,,,
+Qwen 3.8 Max,Alibaba,2026-07-19,2026.5,2400000000000.0,,Confident,No,,,,4800.0,2400.0,1200.0
+Kimi K3,Moonshot,2026-07-16,2026.5,2800000000000.0,2.0001e+25,Speculative,Yes,,,,5600.0,2800.0,1400.0
+Inkling,Thinking Machines,2026-07-15,2026.5,975000000000.0,1.1e+25,Likely,Yes,,NVIDIA GB300 (Blackwell Ultra),,1950.0,975.0,487.5
+Tencent Hy3,Tencent,2026-07-06,2026.5,295000000000.0,,Confident,Yes,,,,590.0,295.0,147.5
+LongCat-2.0,Meituan Inc,2026-06-29,2026.4166666666667,1600000000000.0,1.008e+25,Likely,Yes,,,50000.0,3200.0,1600.0,800.0
+Solar Open2 250B,Upstage,2026-06-28,2026.4166666666667,250300000000.0,1.05e+24,Likely,Yes,,"NVIDIA B200,NVIDIA H200",1656.0,500.6,250.3,125.15
+Claude Mythos 5,Anthropic,2026-06-09,2026.4166666666667,,,Unknown,No,,,,,,
+Claude Fable 5,Anthropic,2026-06-09,2026.4166666666667,,,Unknown,No,,,,,,
+Nemotron 3 Ultra,Nvidia,2026-06-04,2026.4166666666667,550000000000.0,6.6e+24,Likely,Yes,,,,1100.0,550.0,275.0
+Qwen3.7-Plus,Alibaba,2026-06-03,2026.4166666666667,,,Unknown,No,,,,,,
+MAI-Image-2.5-Flash,Microsoft,2026-06-02,2026.4166666666667,,,Unknown,No,,,,,,
+MAI-Image-2.5,Microsoft,2026-06-02,2026.4166666666667,,,Unknown,No,,,,,,
+MAI-Code-1-Flash,Microsoft,2026-06-02,2026.4166666666667,,,Unknown,No,,,,,,
+MiniMax-M3,MiniMax,2026-06-01,2026.4166666666667,428000000000.0,,Confident,Yes,,,,856.0,428.0,214.0
+Claude Opus 4.8,Anthropic,2026-05-28,2026.3333333333333,,,Unknown,No,,,,,,
+Gemini 3.5 Flash,Google DeepMind,2026-05-19,2026.3333333333333,,,Unknown,No,,,,,,
+Composer 2.5,Cursor,2026-05-18,2026.3333333333333,1040000000000.0,3.87e+25,Likely,No,,NVIDIA B300 (Blackwell Ultra),,2080.0,1040.0,520.0
+TML-Interaction-Small,Thinking Machines,2026-05-11,2026.3333333333333,276000000000.0,,Confident,No,,,,552.0,276.0,138.0
+GPT-5.5 Cyber,OpenAI,2026-05-07,2026.3333333333333,,,Unknown,No,,,,,,
+GPT-5.5 Instant,OpenAI,2026-05-05,2026.3333333333333,,,Unknown,No,,,,,,
+DeepSeek-V4-Pro,DeepSeek,2026-04-24,2026.25,1600000000000.0,9.702e+24,Likely,Yes,,,,3200.0,1600.0,800.0
+DeepSeek-V4-Flash,DeepSeek,2026-04-24,2026.25,284000000000.0,2.496e+24,Likely,Yes,,,,568.0,284.0,142.0
+Tencent Hy3 preview,Tencent,2026-04-23,2026.25,295000000000.0,,Confident,Yes,,,,590.0,295.0,147.5
+MiMo-V2.5-Pro,Xiaomi Corp,2026-04-23,2026.25,1020000000000.0,6.804e+24,Likely,Yes,,,,2040.0,1020.0,510.0
+GPT-5.5 Pro,OpenAI,2026-04-23,2026.25,,,Likely,No,,,,,,
+GPT-5.5,OpenAI,2026-04-23,2026.25,,,Likely,No,,"NVIDIA GB200,NVIDIA GB300 (Blackwell Ultra)",,,,
+GPT Image 2,OpenAI,2026-04-21,2026.25,,,Unknown,No,,,,,,
+Kimi K2.6,Moonshot,2026-04-20,2026.25,1040000000000.0,,Confident,Yes,,,,2080.0,1040.0,520.0
+Claude Opus 4.7,Anthropic,2026-04-16,2026.25,,,Likely,No,,,,,,
+Gemini Flash 3.1 TTS,Google DeepMind,2026-04-15,2026.25,,,Unknown,No,,,,,,
+GPT-5.4-Cyber,OpenAI,2026-04-14,2026.25,,,Unknown,,,,,,,
+EXAONE 4.5,LG AI Research,2026-04-09,2026.25,33200000000.0,3.85e+24,Confident,Yes,,,,66.4,33.2,16.6
+Muse Spark,Meta AI,2026-04-08,2026.25,,,Unknown,No,,,,,,
+GLM-5.1,Z.ai (Zhipu AI),2026-04-07,2026.25,754000000000.0,,Confident,Yes,,,,1508.0,754.0,377.0
+Claude Mythos Preview,Anthropic,2026-04-07,2026.25,,,Unknown,,,,,,,
+MolmoAct 2,"Allen Institute for AI,University of Washington,National University of Singapore,University of Pennsylvania,Johns Hopkins University,Amazon,Cortex AI",2026-04-05,2026.25,5485309424.0,1.1e+22,Likely,Yes,,NVIDIA H100 SXM5 80GB,64.0,10.970618848,5.485309424,2.742654712
+Qwen 3.6 Plus,Alibaba,2026-04-01,2026.25,,,Unknown,No,,,,,,
+Qwen3.5-Omni-Plus,Alibaba,2026-03-29,2026.1666666666667,,,Likely,No,,,,,,
+Qwen3.5-Omni-Flash,Alibaba,2026-03-29,2026.1666666666667,,,Likely,No,,,,,,
+Composer 2,Cursor,2026-03-19,2026.1666666666667,1040000000000.0,2.32e+25,Confident,No,,NVIDIA B300 (Blackwell Ultra),,2080.0,1040.0,520.0
+MiMo-V2-Pro,Xiaomi Corp,2026-03-18,2026.1666666666667,1020000000000.0,,Confident,No,,,,2040.0,1020.0,510.0
+Nemotron 3 Super,Nvidia,2026-03-11,2026.1666666666667,120000000000.0,,Likely,Yes,,,,240.0,120.0,60.0
+GPT-5.4 Pro,OpenAI,2026-03-05,2026.1666666666667,,,Likely,No,,,,,,
+GPT-5.4,OpenAI,2026-03-05,2026.1666666666667,,,Likely,No,,,,,,
+Gemini 3.0 Flash-lite,Google DeepMind,2026-03-03,2026.1666666666667,,,Likely,No,,,,,,
+SWE 1.6,Cognition,2026-03-01,2026.1666666666667,,,Likely,No,,NVIDIA GB200,2000.0,,,
+Qwen3.5-122B-A10B,Alibaba,2026-02-24,2026.0833333333333,122000000000.0,,Likely,Yes,,,,244.0,122.0,61.0
+Grok 4.20,xAI,2026-02-17,2026.0833333333333,500000000000.0,,Likely,No,,,,1000.0,500.0,250.0
+Qwen3.5 397B-A17B,Alibaba,2026-02-15,2026.0833333333333,397000000000.0,,Likely,Yes,,,,794.0,397.0,198.5
+Doubao-Seed-2.0 Pro,ByteDance,2026-02-14,2026.0833333333333,,,Unknown,No,,,,,,
+Seedance 2.0,ByteDance,2026-02-12,2026.0833333333333,,,Likely,No,,,,,,
+GPT-5.3-Codex-Spark,OpenAI,2026-02-12,2026.0833333333333,,,Unknown,No,,,,,,
+GLM-5,Z.ai (Zhipu AI),2026-02-12,2026.0833333333333,744000000000.0,6.84e+24,Likely,Yes,,Huawei Ascend 910C,,1488.0,744.0,372.0
+GPT-5.3 Codex,OpenAI,2026-02-05,2026.0833333333333,,,Likely,No,,,,,,
+Qwen3-Coder-Next,Alibaba,2026-02-02,2026.0833333333333,80000000000.0,,Likely,Yes,,,,160.0,80.0,40.0
+Kimi K2.5,Moonshot,2026-02-02,2026.0833333333333,1040000000000.0,5.8e+24,Likely,Yes,,NVIDIA H800 SXM5,,2080.0,1040.0,520.0
+Qwen3-Max-Thinking,Alibaba,2026-01-25,2026.0,,,Likely,No,,,,,,
+Solar Open 100B,Upstage,2025-12-31,2025.9166666666667,102000000000.0,1.4e+24,Confident,Yes,,,,204.0,102.0,51.0
+K-EXAONE,LG AI Research,2025-12-31,2025.9166666666667,236000000000.0,1.52e+24,Confident,Yes,,NVIDIA B200 GPUs,512.0,472.0,236.0,118.0
+VAETKI,NC AI,2025-12-30,2025.9166666666667,100000000000.0,,Confident,Yes,,Nvidia H100 80G,1016.0,200.0,100.0,50.0
+A.X K1,SK Telecom,2025-12-30,2025.9166666666667,519000000000.0,,Confident,Yes,,NVIDIA H200,1536.0,1038.0,519.0,259.5
+HyperCLOVA X SEED 32B Think,NAVER,2025-12-29,2025.9166666666667,32000000000.0,,Confident,Yes,,,,64.0,32.0,16.0
+MiniMax-M2.1,MiniMax,2025-12-23,2025.9166666666667,229000000000.0,,Confident,Yes,,,,458.0,229.0,114.5
+GLM-4.7,Z.ai (Zhipu AI),2025-12-22,2025.9166666666667,358000000000.0,4.42e+24,Likely,Yes,,,,716.0,358.0,179.0
+GPT-5.2 Codex,OpenAI,2025-12-18,2025.9166666666667,,,Likely,No,,,,,,
+GPT Image 1.5,OpenAI,2025-12-16,2025.9166666666667,,,Unknown,No,,,,,,
+Nemotron 3-Nano-30B-A3B,Nvidia,2025-12-15,2025.9166666666667,31600000000.0,4.8e+23,Likely,Yes,,NVIDIA H100 SXM5 80GB,,63.2,31.6,15.8
+GPT-5.2 Pro,OpenAI,2025-12-11,2025.9166666666667,,,Likely,No,,,,,,
+GPT-5.2,OpenAI,2025-12-11,2025.9166666666667,,,Unknown,No,,,,,,
+SIMA 2,Google DeepMind,2025-12-04,2025.9166666666667,,,Likely,No,,,,,,
+DeepSeekMath-V2,DeepSeek,2025-11-27,2025.8333333333333,685000000000.0,,Confident,Yes,,,,1370.0,685.0,342.5
+Claude Opus 4.5,Anthropic,2025-11-24,2025.8333333333333,,,Unknown,No,,,,,,
+Olmo 3,Allen Institute for AI,2025-11-20,2025.8333333333333,32000000000.0,1.1e+24,Confident,Yes,,NVIDIA H100 SXM5 80GB,1024.0,64.0,32.0,16.0
+Gemini 3 Pro Image (Nano Banana Pro),Google DeepMind,2025-11-20,2025.8333333333333,,,Likely,No,,,,,,
+Grok 4.1 Fast,xAI,2025-11-19,2025.8333333333333,,,Unknown,No,,,,,,
+GPT-5.1-Codex-Max,OpenAI,2025-11-19,2025.8333333333333,,,Unknown,No,,,,,,
+Gemini 3 Pro,Google DeepMind,2025-11-18,2025.8333333333333,,,Unknown,No,,Google TPU v7 Ironwood,,,,
+Gemini 3 Deep Think,Google DeepMind,2025-11-18,2025.8333333333333,,,Unknown,No,,,,,,
+π0.6 (pi-0.6),Physical Intelligence,2025-11-17,2025.8333333333333,5260000000.0,,Confident,No,,,,10.52,5.26,2.63
+P1-235B-A22B,Shanghai AI Lab,2025-11-17,2025.8333333333333,235000000000.0,,Likely,Yes,,,,470.0,235.0,117.5
+Grok 4.1,xAI,2025-11-17,2025.8333333333333,,,Unknown,No,,,,,,
+GPT-5.1 Instant,OpenAI,2025-11-13,2025.8333333333333,,,Unknown,No,,,,,,
+GPT-5.1,OpenAI,2025-11-13,2025.8333333333333,,,Unknown,No,,,,,,
+GPT-5.1-Codex,OpenAI,2025-11-12,2025.8333333333333,,,Unknown,No,,,,,,
+Meta's Generative Ads Model (GEM),Meta AI,2025-11-10,2025.8333333333333,,,Likely,No,,,,,,
+Kaiju Small,Character.ai,2025-11-07,2025.8333333333333,13000000000.0,,Likely,No,,,,26.0,13.0,6.5
+Kaiju Medium,Character.ai,2025-11-07,2025.8333333333333,34000000000.0,,Likely,No,,,,68.0,34.0,17.0
+Kaiju Large,Character.ai,2025-11-07,2025.8333333333333,110000000000.0,,Likely,No,,,,220.0,110.0,55.0
+Kimi K2 Thinking,Moonshot,2025-11-06,2025.8333333333333,1000000000000.0,4.2e+24,Likely,Yes,,,,2000.0,1000.0,500.0
+Tongyi DeepResearch,Alibaba,2025-10-28,2025.75,30500000000.0,,Confident,Yes,,,,61.0,30.5,15.25
+MiniMax-M2,MiniMax,2025-10-27,2025.75,229000000000.0,,Confident,Yes,,,,458.0,229.0,114.5
+Veo 3.1,Google DeepMind,2025-10-15,2025.75,,,Unknown,No,,,,,,
+Claude Haiku 4.5,Anthropic,2025-10-15,2025.75,,,Unknown,No,,,,,,
+Ling-1T,Ant Group,2025-10-10,2025.75,1000000000000.0,6.000001e+24,Confident,Yes,,,,2000.0,1000.0,500.0
+GPT-5 Pro,OpenAI,2025-10-07,2025.75,,,Unknown,No,,,,,,
+Sora 2.0,OpenAI,2025-09-30,2025.6666666666667,,,Unknown,No,,,,,,
+GLM-4.6,"Z.ai (Zhipu AI),Tsinghua University",2025-09-30,2025.6666666666667,357000000000.0,4.42e+24,Likely,Yes,,,,714.0,357.0,178.5
+Claude Sonnet 4.5,Anthropic,2025-09-29,2025.6666666666667,,,Unknown,No,,,,,,
+Gemini Robotics-ER 1.5,Google DeepMind,2025-09-25,2025.6666666666667,,,Unknown,No,,"Google TPU v4,Google TPU v5e,Google TPU v6e Trillium",,,,
+Qwen3-VL-235B-A22B,Alibaba,2025-09-23,2025.6666666666667,235000000000.0,5.038044e+24,Likely,Yes,,,,470.0,235.0,117.5
+Qwen3-Omni-30B-A3B,Alibaba,2025-09-22,2025.6666666666667,35300000000.0,3.6e+22,Confident,Yes,,,,70.6,35.3,17.65
+AgentFounder-30B,Alibaba,2025-09-16,2025.6666666666667,30000000000.0,6.5367e+23,Confident,Yes,,,,60.0,30.0,15.0
+Qwen3-Max,Alibaba,2025-09-05,2025.6666666666667,1000000000000.0,1.512e+25,Speculative,No,,,,2000.0,1000.0,500.0
+LongCat-Flash,Meituan Inc,2025-09-01,2025.6666666666667,560000000000.0,3.726e+24,Likely,Yes,,,,1120.0,560.0,280.0
+Gemini 2.5 Flash Image (Nano Banana),Google,2025-08-26,2025.5833333333333,,,Unknown,No,,,,,,
+GPT-5 nano,OpenAI,2025-08-07,2025.5833333333333,,,Unknown,No,,,,,,
+GPT-5 mini,OpenAI,2025-08-07,2025.5833333333333,,,Unknown,No,,,,,,
+GPT-5,OpenAI,2025-08-07,2025.5833333333333,,6.6e+25,Speculative,No,,,,,,
+gpt-oss-120b,OpenAI,2025-08-05,2025.5833333333333,116830000000.0,4.94e+24,Confident,Yes,,NVIDIA H100 SXM5 80GB,,233.66,116.83,58.415
+gpt-oss-20b,OpenAI,2025-08-05,2025.5833333333333,20910000000.0,5.49e+23,Confident,Yes,,NVIDIA H100 SXM5 80GB,,41.82,20.91,10.455
+Claude Opus 4.1,Anthropic,2025-08-05,2025.5833333333333,,,Unknown,No,,,,,,
+Qwen Image,Alibaba,2025-08-04,2025.5833333333333,27000000000.0,,Confident,Yes,,,,54.0,27.0,13.5
+Hierarchical Reasoning Model (HPM),Sapient Intelligence,2025-08-04,2025.5833333333333,27000000.0,,Confident,No,,,,0.054,0.027,0.0135
+MindLink-72B,Kunlun Inc.,2025-08-01,2025.5833333333333,72000000000.0,,Confident,Yes,,NVIDIA A800 PCIe 80 GB,,144.0,72.0,36.0
+Gemini 2.5 Deep Think,"Google,Google DeepMind",2025-08-01,2025.5833333333333,,,Unknown,No,,,,,,
+GLM-4.5,"Z.ai (Zhipu AI),Tsinghua University",2025-07-28,2025.5,355000000000.0,4.42e+24,Confident,Yes,,,,710.0,355.0,177.5
+Qwen3-235B-A22B-Thinking (Jul 2025),Alibaba,2025-07-25,2025.5,235000000000.0,4.752e+24,Likely,Yes,,,,470.0,235.0,117.5
+Qwen3-235B-A22B (Jul 2025),Alibaba,2025-07-25,2025.5,235000000000.0,4.752e+24,Likely,Yes,,,,470.0,235.0,117.5
+Qwen3-Coder-480B-A35B,Alibaba,2025-07-22,2025.5,480000000000.0,1.575e+24,Confident,Yes,,,,960.0,480.0,240.0
+EXAONE 4.0 (32B),LG AI Research,2025-07-15,2025.5,32000000000.0,2.69000000000001e+24,Confident,Yes,,NVIDIA H200 SXM,512.0,64.0,32.0,16.0
+Gemini Embedding,Google DeepMind,2025-07-14,2025.5,,,Unknown,No,,,,,,
+Kimi K2,Moonshot,2025-07-11,2025.5,1000000000000.0,2.976e+24,Confident,Yes,,NVIDIA H800 SXM5,,2000.0,1000.0,500.0
+Grok 4 Heavy,xAI,2025-07-10,2025.5,,,Unknown,No,,,,,,
+Grok 4,xAI,2025-07-09,2025.5,3000000000000.0,5.0000000000001e+26,Speculative,No,True,,200000.0,6000.0,3000.0,1500.0
+EXAONE Path 2.0,LG AI Research,2025-07-09,2025.5,175000000.0,,Confident,Yes,,,,0.35,0.175,0.0875
+FGN,Google DeepMind,2025-06-12,2025.4166666666667,720000000.0,9.618950880000001e+21,Confident,No,,"Google TPU v5p,Google TPU v6e Trillium",,1.44,0.72,0.36
+Seed-1.6-Thinking,ByteDance,2025-06-11,2025.4166666666667,230000000000.0,,Confident,No,,,,460.0,230.0,115.0
+Qwen3 Embedding,Alibaba,2025-06-05,2025.4166666666667,8000000000.0,,Confident,Yes,,,,16.0,8.0,4.0
+Gemini 2.5 Pro (Jun 2025),Google DeepMind,2025-06-05,2025.4166666666667,,,Unknown,No,,,,,,
+DeepSeek-R1 (May 2025),DeepSeek,2025-05-28,2025.3333333333333,671000000000.0,3.3e+24,Confident,Yes,,,,1342.0,671.0,335.5
+Claude Sonnet 4,Anthropic,2025-05-22,2025.3333333333333,,,Unknown,No,,,,,,
+Claude Opus 4,Anthropic,2025-05-22,2025.3333333333333,,,Unknown,No,,,,,,
+Veo 3,Google DeepMind,2025-05-21,2025.3333333333333,,,Unknown,No,,,,,,
+Imagen 4,Google,2025-05-20,2025.3333333333333,,,Unknown,No,,,,,,
+Seed1.5-VL,ByteDance,2025-05-11,2025.3333333333333,,1.388556e+24,Confident,No,,NVIDIA H800 SXM5,,,,
+Gemini 2.5 Pro (May 2025),Google DeepMind,2025-05-06,2025.3333333333333,,,Unknown,No,,,,,,
+Qwen3-235B-A22B,Alibaba,2025-04-29,2025.25,235000000000.0,4.752e+24,Likely,Yes,,,,470.0,235.0,117.5
+gpt-image-1,OpenAI,2025-04-23,2025.25,,,Unknown,No,,,,,,
+Pangu Ultra,Huawei,2025-04-10,2025.25,135000000000.0,1.0692e+25,Confident,No,,Huawei Ascend 910B,8192.0,270.0,135.0,67.5
+Llama 4 Scout,Meta AI,2025-04-05,2025.25,109000000000.0,4.08e+24,Likely,Yes,,,,218.0,109.0,54.5
+Llama 4 Maverick,Meta AI,2025-04-05,2025.25,400000000000.0,2.244000000001e+24,Likely,Yes,,,,800.0,400.0,200.0
+Llama 4 Behemoth (preview),Meta AI,2025-04-05,2025.25,2000000000000.0,5.18400000000001e+25,Likely,No,True,NVIDIA H100 SXM5 80GB,32000.0,4000.0,2000.0,1000.0
+GPT-4o (Mar 2025),OpenAI,2025-03-27,2025.1666666666667,,,Speculative,No,True,,,,,
+Gemini 2.5 Pro (Mar 2025),Google DeepMind,2025-03-25,2025.1666666666667,,,Unknown,No,,,,,,
+DeepSeek-V3 (Mar 2025),DeepSeek,2025-03-24,2025.1666666666667,671000000000.0,3.3e+24,Confident,Yes,,NVIDIA H800 SXM5,2048.0,1342.0,671.0,335.5
+Diffusion Renderer,"Nvidia,University of Toronto,Vector Institute,University of Illinois Urbana-Champaign (UIUC)",2025-03-22,2025.1666666666667,1100000000.0,,Confident,Yes,,NVIDIA A100,32.0,2.2,1.1,0.55
+o1-pro,OpenAI,2025-03-19,2025.1666666666667,,,Likely,No,,,,,,
+EXAONE Deep 32B,LG AI Research,2025-03-16,2025.1666666666667,32000000000.0,1.26e+24,Confident,Yes,,NVIDIA H100 SXM5 80GB,512.0,64.0,32.0,16.0
+ERNIE-4.5-VL-424B-A47B (文心大模型4.5),Baidu,2025-03-16,2025.1666666666667,424000000000.0,,Confident,Yes,,,,848.0,424.0,212.0
+Hunyuan-TurboS,Tencent,2025-03-11,2025.1666666666667,560000000000.0,5.4e+24,Confident,No,,,,1120.0,560.0,280.0
+QwQ-32B,Alibaba,2025-03-06,2025.1666666666667,32500000000.0,3.51e+24,Speculative,Yes,,,,65.0,32.5,16.25
+Mistral OCR,Mistral AI,2025-03-06,2025.1666666666667,,,Unknown,No,,,,,,
+Mercury,Inception Labs,2025-02-27,2025.0833333333333,,,Unknown,No,,,,,,
+GPT-4.5,OpenAI,2025-02-27,2025.0833333333333,,3.8e+26,Likely,No,True,,,,,
+Claude 3.7 Sonnet,Anthropic,2025-02-24,2025.0833333333333,,3.35e+25,Likely,No,,,,,,
+Grok 3,xAI,2025-02-17,2025.0833333333333,3000000000000.0,3.5e+26,Likely,No,True,NVIDIA H100 SXM5 80GB,80000.0,6000.0,3000.0,1500.0
+o3-mini,OpenAI,2025-01-31,2025.0,,,Unknown,No,,,,,,
+GPT-4o (Jan 2025),OpenAI,2025-01-29,2025.0,,,Speculative,No,True,,,,,
+Computer-Using Agent (CUA),OpenAI,2025-01-23,2025.0,,,Unknown,No,,,,,,
+Kimi k1.5,Moonshot,2025-01-22,2025.0,,,Unknown,No,,,,,,
+Doubao-1.5-pro,ByteDance,2025-01-22,2025.0,,,Confident,No,,,,,,
+Eagle 2,"Nvidia,Nanjing University,Tsinghua University,Hong Kong Polytechnic University,Johns Hopkins University,New York University (NYU)",2025-01-20,2025.0,8930000000.0,4.7156e+22,Confident,Yes,,NVIDIA H100 SXM5 80GB,256.0,17.86,8.93,4.465
+DeepSeek-R1,DeepSeek,2025-01-20,2025.0,671000000000.0,3.3e+24,Confident,Yes,,,,1342.0,671.0,335.5
+INTELLECT-MATH,Prime Intellect,2025-01-17,2025.0,7000000000.0,,Confident,Yes,,,,14.0,7.0,3.5
+Stable Point Aware 3D (SPAR3D),"Stability AI,University of Illinois Urbana-Champaign (UIUC)",2025-01-08,2025.0,,,Unknown,Yes,,,,,,
+Eurus-2-7B-PRIME,"Tsinghua University,University of Illinois Urbana-Champaign (UIUC),Shanghai AI Lab,Peking University,Shanghai Jiao Tong University,CUHK Shenzhen Research Institute",2025-01-02,2025.0,7000000000.0,4.01915904e+20,Speculative,Yes,,,,14.0,7.0,3.5
+STORM-B/8,"University of Southern California,Georgia Institute of Technology,Stanford University,Nvidia",2024-12-31,2024.9166666666667,100598707.0,,Confident,Yes,,NVIDIA A100,16.0,0.201197414,0.100598707,0.0502993535
+DeepSeek-V3,DeepSeek,2024-12-24,2024.9166666666667,671000000000.0,3.3e+24,Confident,Yes,,NVIDIA H800 SXM5,2048.0,1342.0,671.0,335.5
+o3,OpenAI,2024-12-20,2024.9166666666667,,,Unknown,No,,,,,,
+Veo 2,Google DeepMind,2024-12-16,2024.9166666666667,,,Unknown,No,,,,,,
+Apollo 7B,"Meta AI,Stanford University",2024-12-13,2024.9166666666667,7000000000.0,,Confident,No,,NVIDIA A100,128.0,14.0,7.0,3.5
+Gemini 2.0 Pro,Google DeepMind,2024-12-11,2024.9166666666667,,,Unknown,No,,,,,,
+Sora Turbo,OpenAI,2024-12-09,2024.9166666666667,,,Unknown,No,,,,,,
+EXAONE 3.5 32B,LG AI Research,2024-12-09,2024.9166666666667,32000000000.0,1.25e+24,Confident,Yes,,,,64.0,32.0,16.0
+Llama 3.3 70B,Meta AI,2024-12-06,2024.9166666666667,70000000000.0,6.8649768e+24,Confident,Yes,,NVIDIA H100 SXM5 80GB,,140.0,70.0,35.0
+o1,OpenAI,2024-12-05,2024.9166666666667,,,Unknown,No,,,,,,
+NVILA 15B,"Nvidia,Massachusetts Institute of Technology (MIT),University of California (UC) Berkeley,University of California San Diego,University of Washington,Tsinghua University",2024-12-05,2024.9166666666667,15000000000.0,,Confident,Yes,,NVIDIA H100 SXM5 80GB,128.0,30.0,15.0,7.5
+Infinity,ByteDance,2024-12-05,2024.9166666666667,2000000000.0,,Confident,Yes,,,,4.0,2.0,1.0
+Amazon Nova Pro,Amazon,2024-12-03,2024.9166666666667,,6.000010000000001e+24,Speculative,No,,"Amazon Trainium1,NVIDIA A100,NVIDIA H100 SXM5 80GB",,,,
+Fugatto 1,Nvidia,2024-11-25,2024.8333333333333,2500000000.0,,Confident,No,,NVIDIA A100,32.0,5.0,2.5,1.25
+GPT-4o (Nov 2024),OpenAI,2024-11-20,2024.8333333333333,,,Speculative,No,True,,,,,
+Suno v4,Suno,2024-11-19,2024.8333333333333,,,Unknown,No,,,,,,
+Pixtral Large,Mistral AI,2024-11-18,2024.8333333333333,124000000000.0,,Confident,Yes,,,,248.0,124.0,62.0
+k0-math,Moonshot,2024-11-16,2024.8333333333333,,,Unknown,No,,,,,,
+Gemini-Exp-1114,Google DeepMind,2024-11-15,2024.8333333333333,,,Unknown,No,,,,,,
+SeedEdit,ByteDance,2024-11-11,2024.8333333333333,,,Unknown,No,,,,,,
+Hunyuan-Large,Tencent,2024-11-06,2024.8333333333333,389000000000.0,3.49237e+24,Confident,Yes,,,,778.0,389.0,194.5
+Doubao-pro,ByteDance,2024-10-28,2024.75,500000000000.0,2.505e+25,Likely,No,,,,1000.0,500.0,250.0
+NVLM-X 72B,Nvidia,2024-10-22,2024.75,72000000000.0,3.0398181e+24,Likely,No,,NVIDIA H100 SXM5 80GB,128.0,144.0,72.0,36.0
+NVLM-H 72B,Nvidia,2024-10-22,2024.75,72000000000.0,3.02e+24,Likely,No,,NVIDIA H100 SXM5 80GB,128.0,144.0,72.0,36.0
+NVLM-D 72B,Nvidia,2024-10-22,2024.75,72000000000.0,3.02e+24,Confident,Yes,,NVIDIA H100 SXM5 80GB,128.0,144.0,72.0,36.0
+Claude 3.5 Sonnet (October 2024),Anthropic,2024-10-22,2024.75,,,Unknown,No,,,,,,
+Yi-Lightning,01.AI,2024-10-16,2024.75,,1.5e+24,Confident,No,,NVIDIA H100 SXM5 80GB,2000.0,,,
+CHAI-1,Chai discovery,2024-10-15,2024.75,,7.7605724e+21,Confident,Yes,,NVIDIA A100,128.0,,,
+Llama-3.1-Nemotron-70B-Instruct,"Nvidia,Meta AI",2024-10-12,2024.75,,7.929e+24,Confident,Yes,,,,,,
+RDT-1B,Tsinghua University,2024-10-10,2024.75,1200000000.0,4.06e+22,Likely,Yes,,NVIDIA H100 PCIe,48.0,2.4,1.2,0.6
+Palmyra X 004,Writer,2024-10-09,2024.75,150000000000.0,,,No,,,,300.0,150.0,75.0
+GR-2,ByteDance,2024-10-08,2024.75,230000000.0,,Confident,No,,,,0.46,0.23,0.115
+Movie Gen Video,Meta AI,2024-10-04,2024.75,30000000000.0,1.65e+24,Confident,No,,NVIDIA H100 SXM5 80GB,6144.0,60.0,30.0,15.0
+PixelDance,ByteDance,2024-09-24,2024.6666666666667,,,Unknown,No,,,,,,
+Llama 3.2 11B,Meta AI,2024-09-24,2024.6666666666667,10600000000.0,5.79e+23,Confident,Yes,,NVIDIA H100 SXM5 80GB,,21.2,10.6,5.3
+Telechat2-115B,China Telecom,2024-09-20,2024.6666666666667,115000000000.0,6.9e+24,Confident,Yes,,,,230.0,115.0,57.5
+Qwen2.5-72B,Alibaba,2024-09-19,2024.6666666666667,72700000000.0,7.8e+24,Confident,Yes,,,,145.4,72.7,36.35
+Qwen2.5 Instruct (72B),Alibaba,2024-09-19,2024.6666666666667,72700000000.0,7.8516e+24,Confident,Yes,,,,145.4,72.7,36.35
+Oryx 34B,"Tsinghua University,Tencent,Nanyang Technological University",2024-09-19,2024.6666666666667,34000000000.0,,Confident,Yes,,NVIDIA A800 SXM,64.0,68.0,34.0,17.0
+Qwen2.5-32B,Alibaba,2024-09-17,2024.6666666666667,32500000000.0,3.51e+24,Confident,Yes,,,,65.0,32.5,16.25
+o1-preview,OpenAI,2024-09-12,2024.6666666666667,,,Unknown,No,,,,,,
+o1-mini,OpenAI,2024-09-12,2024.6666666666667,,,Unknown,No,,,,,,
+DeepSeek-V2.5,DeepSeek,2024-09-06,2024.6666666666667,236000000000.0,1.7892e+24,Confident,Yes,,,,472.0,236.0,118.0
+Hunyuan Turbo,Tencent,2024-09-05,2024.6666666666667,,,Unknown,No,,,,,,
+Harrison.rad.1,Harrison.ai,2024-09-05,2024.6666666666667,,,Unknown,No,,,,,,
+AlphaProteo,Google DeepMind,2024-09-05,2024.6666666666667,,,Unknown,No,,,,,,
+Hairuo,Inspur,2024-08-29,2024.5833333333333,,,Unknown,No,,,,,,
+GLM-4-Plus,Z.ai (Zhipu AI),2024-08-29,2024.5833333333333,,,Speculative,No,True,,,,,
+Jamba 1.5-Large,AI21 Labs,2024-08-22,2024.5833333333333,398000000000.0,,Confident,Yes,,NVIDIA H100 SXM5 80GB,,796.0,398.0,199.0
+Grok-2,xAI,2024-08-13,2024.5833333333333,,2.96e+25,Confident,No,True,NVIDIA H100 SXM5 80GB,,,,
+Table Tennis Agent,Google DeepMind,2024-08-07,2024.5833333333333,185000.0,,Likely,No,,,,0.00037,0.000185,9.25e-05
+LLaVA-OV-72B,"ByteDance,Nanyang Technological University,Chinese University of Hong Kong (CUHK),Hong Kong University of Science and Technology (HKUST)",2024-08-06,2024.5833333333333,72000000000.0,3.036551985824e+24,Confident,Yes,,,,144.0,72.0,36.0
+GPT-4o (Aug 2024),OpenAI,2024-08-06,2024.5833333333333,,,Speculative,No,True,,,,,
+AFM-server,Apple,2024-07-29,2024.5,,4.3e+24,Likely,No,,Google TPU v4,8192.0,,,
+AFM-on-device,Apple,2024-07-29,2024.5,2730000000.0,4.5126e+23,Confident,No,,Google TPU v5p,2048.0,5.46,2.73,1.365
+Mistral Large 2,Mistral AI,2024-07-24,2024.5,123000000000.0,,Likely,Yes,,,,246.0,123.0,61.5
+Llama 3.1-405B,Meta AI,2024-07-23,2024.5,405000000000.0,3.8e+25,Confident,Yes,True,NVIDIA H100 SXM5 80GB,16384.0,810.0,405.0,202.5
+GPT-4o mini,OpenAI,2024-07-18,2024.5,,,Speculative,No,,,,,,
+Mathstral,Mistral AI,2024-07-16,2024.5,7000000000.0,,Confident,Yes,,,,14.0,7.0,3.5
+DeepL LLM,DeepL,2024-07-16,2024.5,,,Unknown,No,,,,,,
+SenseChat 5.5,SenseTime,2024-07-06,2024.5,600000000000.0,,Confident,No,,,,1200.0,600.0,300.0
+Ernie 4.0 Turbo,Baidu,2024-06-28,2024.4166666666667,,,Unknown,No,,,,,,
+ESM3 (98B),"EvolutionaryScale,University of California (UC) Berkeley",2024-06-25,2024.4166666666667,98500000000.0,1.07e+24,Confident,No,,,,197.0,98.5,49.25
+Cambrian-1-34B,New York University (NYU),2024-06-24,2024.4166666666667,34000000000.0,,Confident,Yes,,Google TPU v4,512.0,68.0,34.0,17.0
+Claude 3.5 Sonnet,Anthropic,2024-06-20,2024.4166666666667,,2.700000000000001e+25,Speculative,No,True,,,,,
+DeepSeek-Coder-V2 236B,DeepSeek,2024-06-17,2024.4166666666667,236000000000.0,1.2852e+24,Confident,Yes,,,,472.0,236.0,118.0
+Nemotron-4 340B,Nvidia,2024-06-14,2024.4166666666667,340000000000.0,1.8e+25,Confident,Yes,True,NVIDIA H100 SXM5 80GB,6144.0,680.0,340.0,170.0
+OpenVLA,"Stanford University,University of California (UC) Berkeley,Toyota Research Institute,Google DeepMind,Massachusetts Institute of Technology (MIT),Physical Intelligence",2024-06-13,2024.4166666666667,7188100000.0,1.1e+23,Confident,Yes,,NVIDIA A100,64.0,14.3762,7.1881,3.59405
+Qwen2-72B,Alibaba,2024-06-07,2024.4166666666667,72710000000.0,3.02e+24,Confident,Yes,,,,145.42,72.71,36.355
+ALLaM adapted 70B,Saudi Data and Artificial Intelligence Authority,2024-05-21,2024.3333333333333,70000000000.0,1.062e+24,Confident,No,,NVIDIA A100,,140.0,70.0,35.0
+Octo-Base,"University of California (UC) Berkeley,Stanford University,Carnegie Mellon University (CMU),DeepMind",2024-05-20,2024.3333333333333,93000000.0,5.85e+20,Confident,Yes,,Google TPU v4,128.0,0.186,0.093,0.0465
+GLM-4 (0520),Z.ai (Zhipu AI),2024-05-20,2024.3333333333333,,,Likely,No,,,,,,
+Yi-Large,01.AI,2024-05-13,2024.3333333333333,100000000000.0,1.8e+24,Speculative,No,,,,200.0,100.0,50.0
+GPT-4o,OpenAI,2024-05-13,2024.3333333333333,,,Speculative,No,True,,,,,
+AlphaFold 3,"Google DeepMind,Isomorphic Labs",2024-05-08,2024.3333333333333,,4.1405645e+22,Confident,Yes,,NVIDIA A100,256.0,,,
+VILA1.5-13B,"Nvidia,Massachusetts Institute of Technology (MIT)",2024-05-03,2024.3333333333333,13493916736.0,2.3003136e+21,Confident,Yes,,NVIDIA A100,128.0,26.987833472,13.493916736,6.746958368
+GenCast,Google DeepMind,2024-05-01,2024.3333333333333,,8.169984e+20,Confident,Yes,,Google TPU v5e,32.0,,,
+Llama 3-70B,Meta AI,2024-04-18,2024.25,70000000000.0,7.861e+24,Confident,Yes,,NVIDIA H100 SXM5 80GB,,140.0,70.0,35.0
+Reka Core,Reka AI,2024-04-15,2024.25,67000000000.0,8.400010000000001e+24,Speculative,No,,"NVIDIA A100,NVIDIA H100 SXM5 80GB",,134.0,67.0,33.5
+GPT-4 Turbo (Apr 2024),OpenAI,2024-04-09,2024.25,,,Unknown,No,True,,,,,
+ReALM,Apple,2024-03-29,2024.1666666666667,3000000000.0,,Confident,No,,,,6.0,3.0,1.5
+DBRX,Databricks,2024-03-27,2024.1666666666667,132000000000.0,2.6e+24,Confident,Yes,,NVIDIA H100 SXM5 80GB,,264.0,132.0,66.0
+MM1-30B,Apple,2024-03-14,2024.1666666666667,30000000000.0,4.86e+23,Likely,No,,,,60.0,30.0,15.0
+ManiGaussian,"Tsinghua University,Nanyang Technological University,Carnegie Mellon University (CMU)",2024-03-13,2024.1666666666667,,,Unknown,Yes,,NVIDIA GeForce RTX 4090,2.0,,,
+Inflection-2.5,Inflection AI,2024-03-07,2024.1666666666667,,8.000001e+24,Likely,No,,NVIDIA H100 SXM5 80GB,,,,
+Claude 3 Sonnet,Anthropic,2024-03-04,2024.1666666666667,,,Unknown,No,,,,,,
+Claude 3 Opus,Anthropic,2024-03-04,2024.1666666666667,,,Speculative,No,True,,,,,
+Aramco Metabrain AI,Saudi Aramco,2024-03-04,2024.1666666666667,250000000000.0,1.05e+25,Likely,No,,,,500.0,250.0,125.0
+Mistral Large,Mistral AI,2024-02-26,2024.0833333333333,,,Speculative,No,,NVIDIA H100 SXM5 80GB,,,,
+MegaScale (Production),"ByteDance,Peking University",2024-02-23,2024.0833333333333,530000000000.0,3.9e+24,Speculative,No,,NVIDIA A100,12288.0,1060.0,530.0,265.0
+Stable Diffusion 3,Stability AI,2024-02-22,2024.0833333333333,8000000000.0,5.0000000000000004e+22,Confident,No,,,,16.0,8.0,4.0
+Sora,OpenAI,2024-02-15,2024.0833333333333,,,Unknown,No,,,,,,
+Gemini 1.5 Pro,Google DeepMind,2024-02-15,2024.0833333333333,,,Speculative,No,True,Google TPU v4,,,,
+Aya,"Cohere Labs (formerly Cohere for AI),Brown University,Cohere,Carnegie Mellon University (CMU),Massachusetts Institute of Technology (MIT)",2024-02-12,2024.0833333333333,13000000000.0,,Speculative,Yes,,Google TPU v4,128.0,26.0,13.0,6.5
+Qwen1.5-72B,Alibaba,2024-02-04,2024.0833333333333,72000000000.0,1.3e+24,Confident,Yes,,,,144.0,72.0,36.0
+Qwen-VL-Max,Alibaba,2024-01-25,2024.0,7000000000.0,,Confident,No,,,,14.0,7.0,3.5
+AlphaGeometry,"Google DeepMind,New York University (NYU)",2024-01-17,2024.0,151000000.0,,Confident,Yes,,Google TPU v3,,0.302,0.151,0.0755
+Palmyra X 003,Writer,2024-01-01,2024.0,72000000000.0,,,No,,,,144.0,72.0,36.0
+Kimi Explorer,Moonshot,2024-01-01,2024.0,,,Unknown,No,,,,,,
+CoRe,Tsinghua University,2023-12-29,2023.9166666666667,12400000000.0,,Speculative,No,,NVIDIA A100 SXM4 40 GB,,24.8,12.4,6.2
+GQA-8-XXL,Google Research,2023-12-23,2023.9166666666667,11000000000.0,3.4912896e+22,Confident,No,,Google TPU v3,,22.0,11.0,5.5
+nekomata-14b,rinna,2023-12-21,2023.9166666666667,14200000000.0,2.5562e+23,Confident,Yes,,Amazon Trainium1,256.0,28.4,14.2,7.1
+Gemini Nano-2,Google DeepMind,2023-12-19,2023.9166666666667,3250000000.0,,Confident,No,,Google TPU v5e,,6.5,3.25,1.625
+Gemini Nano-1,Google DeepMind,2023-12-19,2023.9166666666667,1800000000.0,,Confident,No,,Google TPU v5e,,3.6,1.8,0.9
+FunSearch,Google DeepMind,2023-12-14,2023.9166666666667,15000000000.0,3.87e+23,Speculative,Yes,,,,30.0,15.0,7.5
+CogAgent,"Tsinghua University,Z.ai (Zhipu AI)",2023-12-14,2023.9166666666667,18000000000.0,6.707e+22,Likely,Yes,,,,36.0,18.0,9.0
+VILA-13B,"Nvidia,Massachusetts Institute of Technology (MIT)",2023-12-12,2023.9166666666667,13350839296.0,2.3003136e+21,Confident,Yes,,NVIDIA A100 SXM4 80 GB,128.0,26.701678592,13.350839296,6.675419648
+W.A.L.T,"Stanford University,Google Research,Georgia Institute of Technology",2023-12-11,2023.9166666666667,4719000000.0,,Confident,No,,,,9.438,4.719,2.3595
+Mixtral 8x7B,Mistral AI,2023-12-11,2023.9166666666667,46700000000.0,7.74e+23,Speculative,Yes,,,,93.4,46.7,23.35
+SeamlessM4T,"Facebook,INRIA,University of California (UC) Berkeley",2023-12-08,2023.9166666666667,2300000000.0,,Confident,Yes,,NVIDIA V100,,4.6,2.3,1.15
+Llama Guard,Meta AI,2023-12-07,2023.9166666666667,7000000000.0,1.6e+23,Confident,Yes,,NVIDIA A100 SXM4 80 GB,,14.0,7.0,3.5
+Gemini 1.0 Ultra,Google DeepMind,2023-12-06,2023.9166666666667,,5.0000000001e+25,Speculative,No,True,Google TPU v4,57000.0,,,
+Gemini 1.0 Pro,Google DeepMind,2023-12-06,2023.9166666666667,,,Speculative,No,,Google TPU v4,,,,
+Mamba-24M (SC09),"Carnegie Mellon University (CMU),Princeton University",2023-12-01,2023.9166666666667,23400000.0,,Confident,No,,,,0.0468,0.0234,0.0117
+Qwen-72B,Alibaba,2023-11-30,2023.8333333333333,72000000000.0,1.3e+24,Confident,Yes,,,,144.0,72.0,36.0
+PPLX-70B-Online,Perplexity,2023-11-29,2023.8333333333333,70000000000.0,,Likely,No,,,,140.0,70.0,35.0
+GNoME for crystal discovery,Google DeepMind,2023-11-29,2023.8333333333333,16240000.0,,Likely,No,,Google TPU v4,4.0,0.03248,0.01624,0.00812
+Inflection-2,Inflection AI,2023-11-22,2023.8333333333333,,1.001e+25,Confident,No,True,NVIDIA H100 SXM5 80GB,5000.0,,,
+Claude 2.1,Anthropic,2023-11-21,2023.8333333333333,,,Unknown,No,,,,,,
+AndesGPT,Oppo Mobile Telecommunications,2023-11-16,2023.8333333333333,,,Unknown,No,,,,,,
+Nemotron-3-8B,Nvidia,2023-11-15,2023.8333333333333,8000000000.0,1.8e+23,Confident,Yes,,NVIDIA A100,1024.0,16.0,8.0,4.0
+Qwen-Audio-Chat,Alibaba,2023-11-14,2023.8333333333333,8460000000.0,,Likely,Yes,,,,16.92,8.46,4.23
+GraphCast,Google DeepMind,2023-11-14,2023.8333333333333,,2.1000000000000002e+22,Speculative,Yes,,,,,,
+Volcano 13B,"Korea University,Korea Advanced Institute of Science and Technology (KAIST),LG",2023-11-13,2023.8333333333333,13000000000.0,4.56e+22,Likely,Yes,,NVIDIA A100 SXM4 80 GB,,26.0,13.0,6.5
+SPHINX (Llama 2 13B),"Shanghai AI Lab,Chinese University of Hong Kong (CUHK),ShanghaiTech University",2023-11-13,2023.8333333333333,19900000000.0,3.04e+22,Likely,Yes,,NVIDIA A100 SXM4 40 GB,32.0,39.8,19.9,9.95
+RoFormer,Zhuiyi Technology,2023-11-08,2023.8333333333333,110000000.0,2.162688e+18,Confident,No,,NVIDIA V100,4.0,0.22,0.11,0.055
+MultiBand Diffusion,"Meta AI,Hebrew University of Jerusalem,LORIA",2023-11-08,2023.8333333333333,,2.6e+19,Confident,Yes,,NVIDIA V100,,,,
+OmniVec,TensorTour,2023-11-07,2023.8333333333333,,,Unknown,No,,,,,,
+mPLUG-Owl2,Alibaba,2023-11-07,2023.8333333333333,7120000000.0,,Speculative,Yes,,,,14.24,7.12,3.56
+GPT-4 Turbo (Nov 2023),OpenAI,2023-11-06,2023.8333333333333,,,Unknown,No,True,,,,,
+CogVLM-17B,"Tsinghua University,Z.ai (Zhipu AI),Beihang University",2023-11-06,2023.8333333333333,17000000000.0,6.331e+22,Confident,Yes,,,,34.0,17.0,8.5
+LLaVA 1.5,"University of Wisconsin Madison,Microsoft Research",2023-11-05,2023.8333333333333,13000000000.0,7.807e+22,Confident,Yes,,NVIDIA A100,8.0,26.0,13.0,6.5
+Grok-1,xAI,2023-11-04,2023.8333333333333,314000000000.0,2.90000000001e+24,Likely,Yes,,,,628.0,314.0,157.0
+RT-Trajectory,"Google DeepMind,University of California San Diego,Stanford University",2023-11-03,2023.8333333333333,,,Unknown,No,,,,,,
+BLUUMI,"University of Turku,Hugging Face",2023-11-03,2023.8333333333333,176000000000.0,,Likely,Yes,,AMD Radeon Instinct MI250X,,352.0,176.0,88.0
+Yi-34B,01.AI,2023-11-02,2023.8333333333333,34000000000.0,6.1e+23,Confident,Yes,,NVIDIA A100,128.0,68.0,34.0,17.0
+Cohere Embed,Cohere,2023-11-02,2023.8333333333333,,,Unknown,No,,,,,,
+Skywork-13B,Kunlun Inc.,2023-10-30,2023.75,13000000000.0,2.5e+23,Confident,Yes,,NVIDIA A800 PCIe 40 GB,512.0,26.0,13.0,6.5
+ChatGLM3-6B,Z.ai (Zhipu AI),2023-10-27,2023.75,6000000000.0,5.04e+22,Speculative,Yes,,,,12.0,6.0,3.0
+DiT-XL/2 + CADS,"ETH Zurich,Disney Research",2023-10-26,2023.75,675000000.0,,Likely,No,,,,1.35,0.675,0.3375
+CODEFUSION (Python),"Microsoft,Microsoft Research",2023-10-26,2023.75,75000000.0,7.92e+18,Confident,No,,NVIDIA V100,4.0,0.15,0.075,0.0375
+DALL·E 3,OpenAI,2023-10-19,2023.75,,,Unknown,No,,,,,,
+PaLI-3,"Google DeepMind,Google Research,Google Cloud",2023-10-17,2023.75,5000000000.0,,Confident,No,,,,10.0,5.0,2.5
+ERNIE 4.0,Baidu,2023-10-17,2023.75,,,Unknown,No,,,,,,
+RT-2-X,Google DeepMind,2023-10-13,2023.75,55000000000.0,,Confident,No,,,,110.0,55.0,27.5
+Ferret (13B),"Columbia University,Apple",2023-10-11,2023.75,13000000000.0,,Confident,Yes,,NVIDIA A100,8.0,26.0,13.0,6.5
+RoseTTAFold All-Atom (RFAA),"University of Washington,Seoul National University,University of Sheffield",2023-10-09,2023.75,,2.14e+20,Confident,Yes,,NVIDIA RTX A6000,,,,
+FinGPT-13B,"University of California Los Angeles (UCLA),Columbia University,New York University (NYU)",2023-10-07,2023.75,13000000000.0,1.6e+23,Likely,Yes,,NVIDIA GeForce RTX 3090,1.0,26.0,13.0,6.5
+CTM (CIFAR-10),"Stanford University,Sony",2023-10-01,2023.75,,,Unknown,Yes,,NVIDIA V100,4.0,,,
+GPT-3.5 Turbo Instruct,OpenAI,2023-09-28,2023.6666666666667,20000000000.0,,Likely,No,,,,40.0,20.0,10.0
+Amazon Titan,Amazon,2023-09-28,2023.6666666666667,200000000000.0,4.8e+24,Likely,No,True,NVIDIA A100,13760.0,400.0,200.0,100.0
+Show-1,National University of Singapore,2023-09-27,2023.6666666666667,,,Unknown,Yes,,NVIDIA A100,,,,
+GPT-4V,OpenAI,2023-09-25,2023.6666666666667,,,Unknown,No,,,,,,
+AlphaMissense,Google DeepMind,2023-09-22,2023.6666666666667,93000000.0,,Likely,No,,,,0.186,0.093,0.0465
+Robot Parkour,"Shanghai Qi Zhi institute,Stanford University,Carnegie Mellon University (CMU),Tsinghua University",2023-09-12,2023.6666666666667,500000.0,,Confident,No,,NVIDIA GeForce RTX 3090,,0.001,0.0005,0.00025
+Falcon-180B,Technology Innovation Institute,2023-09-06,2023.6666666666667,180000000000.0,3.76e+24,Confident,Yes,True,NVIDIA A100 SXM4 40 GB,4096.0,360.0,180.0,90.0
+Swift,Intel Labs,2023-08-30,2023.5833333333333,56804.0,5.337e+16,Likely,No,,NVIDIA GeForce RTX 3090,1.0,0.000113608,5.6804e-05,2.8402e-05
+Jais,"Cerebras Systems,Mohamed bin Zayed University of Artificial Intelligence (MBZUAI),Inception G42",2023-08-29,2023.5833333333333,13000000000.0,4.8946763e+22,Confident,Yes,,Cerebras CS-2,16.0,26.0,13.0,6.5
+PeptideBERT,Carnegie Mellon University (CMU),2023-08-28,2023.5833333333333,,4.9e+16,Confident,Yes,,NVIDIA GeForce GTX 1080 Ti,1.0,,,
+Qwen-VL,Alibaba,2023-08-24,2023.5833333333333,9600000000.0,,Likely,Yes,,,,19.2,9.6,4.8
+GGNN,"Westlake University,Tsinghua University,Toyota Technological Institute at Chicago",2023-08-05,2023.5833333333333,,7.56e+21,Confident,No,,NVIDIA A100 SXM4 80 GB,2.0,,,
+RT-2,Google DeepMind,2023-07-28,2023.5,55000000000.0,,Confident,No,,,,110.0,55.0,27.5
+AudioLM,Google Research,2023-07-26,2023.5,1500000000.0,3.9e+18,Speculative,No,,Google TPU v4,,3.0,1.5,0.75
+Llama 2-70B,Meta AI,2023-07-18,2023.5,70000000000.0,8.1e+23,Confident,Yes,,NVIDIA A100 SXM4 80 GB,1000.0,140.0,70.0,35.0
+Llama 2-7B,Meta AI,2023-07-18,2023.5,7000000000.0,8.4e+22,Confident,Yes,,NVIDIA A100 SXM4 80 GB,,14.0,7.0,3.5
+GPT3-2.7B (FlashAttention-2),"Stanford University,Princeton University",2023-07-18,2023.5,2700000000.0,,Confident,No,,NVIDIA A100 SXM4 80 GB,8.0,5.4,2.7,1.35
+Claude 2,Anthropic,2023-07-11,2023.5,,3.866e+24,Speculative,No,True,,,,,
+xTrimoPGLM -100B,"Tsinghua University,BioMap Research",2023-07-06,2023.5,100000000000.0,6.2e+23,Confident,No,,NVIDIA A100 SXM4 40 GB,768.0,200.0,100.0,50.0
+InternLM,"Shanghai AI Lab,SenseTime",2023-07-06,2023.5,104000000000.0,9.984e+23,Confident,No,,NVIDIA A100 SXM4 80 GB,,208.0,104.0,52.0
+Pangu-Weather,Huawei,2023-07-05,2023.5,256000000.0,3.98e+22,Confident,Yes,,NVIDIA V100,192.0,0.512,0.256,0.128
+Stable Diffusion XL (SDXL),Stability AI,2023-07-04,2023.5,3400000000.0,,Speculative,Yes,,,,6.8,3.4,1.7
+HyenaDNA,"Stanford University,Harvard University,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms),University of Montreal / Université de Montréal",2023-06-27,2023.4166666666667,6600000.0,1.811e+21,Confident,Yes,,NVIDIA A100,8.0,0.0132,0.0066,0.0033
+ERNIE 3.5,Baidu,2023-06-27,2023.4166666666667,,,Unknown,No,,,,,,
+GPT-4 (Jun 2023),OpenAI,2023-06-13,2023.4166666666667,1800000000000.0,2.1e+25,Likely,No,True,NVIDIA A100 SXM4 40 GB,25000.0,3600.0,1800.0,900.0
+GPT-3.5 Turbo,OpenAI,2023-06-13,2023.4166666666667,20000000000.0,,Likely,No,,,,40.0,20.0,10.0
+MusicGen,Meta AI,2023-06-08,2023.4166666666667,3359000000.0,,Likely,Yes,,,,6.718,3.359,1.6795
+LTM-1,Magic,2023-06-06,2023.4166666666667,,,Unknown,No,,,,,,
+PaLI-X,Google Research,2023-05-29,2023.3333333333333,55000000000.0,5.6e+23,Likely,No,,,,110.0,55.0,27.5
+DPO on Pythia-2.8B,"Stanford University,CZ Biohub Network",2023-05-29,2023.3333333333333,2800000000.0,,Confident,No,,,,5.6,2.8,1.4
+Goat-7B,National University of Singapore,2023-05-23,2023.3333333333333,7000000000.0,,Speculative,Yes,,NVIDIA A10 PCIe,,14.0,7.0,3.5
+CodeT5+,Salesforce,2023-05-20,2023.3333333333333,16000000000.0,,Confident,Yes,,NVIDIA A100,,32.0,16.0,8.0
+ONE-PEACE,"Alibaba,Huazhong University of Science and Technology",2023-05-18,2023.3333333333333,4000000000.0,1.8e+20,Speculative,Yes,,,,8.0,4.0,2.0
+CoEdiT-xxl,"University of Minnesota,Grammarly",2023-05-17,2023.3333333333333,11000000000.0,,Likely,Yes,,NVIDIA A100,,22.0,11.0,5.5
+Med-PaLM 2,"Google Research,DeepMind",2023-05-16,2023.3333333333333,340000000000.0,,Likely,No,,,,680.0,340.0,170.0
+InstructBLIP,"Salesforce Research,Hong Kong University of Science and Technology (HKUST),Nanyang Technological University",2023-05-11,2023.3333333333333,13000000000.0,1.94e+20,Confident,Yes,,NVIDIA A100 SXM4 40 GB,16.0,26.0,13.0,6.5
+PaLM 2,Google,2023-05-10,2023.3333333333333,340000000000.0,7.34e+24,Likely,No,True,Google TPU v4,,680.0,340.0,170.0
+StarCoder,"Hugging Face,ServiceNow,Northeastern University,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms),Carnegie Mellon University (CMU),Johns Hopkins University,Leipzig University,ScaDS.AI,Queen Mary University of London,Roblox,Sea AI Lab,Technion - Israel Institute of Technology,Monash University,CSIRO,Data61,McGill University,Saama,University of British Columbia (UBC),Massachusetts Institute of Technology (MIT),Technical University of Munich,IBM,University of Vermont,UnfoldML,SAP,University of Notre Dame,Columbia University,New York University (NYU),University of Allahabad,Discover Dollar,Toloka,Telefonica,Stanford University,Weizmann Institute of Science,Alan Turing Institute,Wellesley College,EleutherAI,Forschungszentrum Julich",2023-05-09,2023.3333333333333,15500000000.0,8.46e+22,Confident,Yes,,NVIDIA A100 SXM4 80 GB,512.0,31.0,15.5,7.75
+ImageBind,Meta AI,2023-05-09,2023.3333333333333,932000000.0,,Likely,Yes,,"NVIDIA V100,NVIDIA A100",,1.864,0.932,0.466
+Agile Soccer Robot,Google DeepMind,2023-04-26,2023.25,,,Unknown,No,,,,,,
+LLaVA,"University of Wisconsin Madison,Microsoft Research,Columbia University",2023-04-17,2023.25,13000000000.0,7.8049e+22,Confident,Yes,,NVIDIA A100,8.0,26.0,13.0,6.5
+DINOv2,"Facebook AI Research,INRIA",2023-04-14,2023.25,1140000000.0,7.41851136e+21,Confident,Yes,,NVIDIA A100 SXM4 40 GB,,2.28,1.14,0.57
+Incoder-6.7B,"Facebook AI Research,University of Washington,University of California (UC) Berkeley,Carnegie Mellon University (CMU),Toyota Technological Institute at Chicago",2023-04-09,2023.25,6700000000.0,3.00001e+21,Confident,Yes,,NVIDIA V100,,13.4,6.7,3.35
+Segment Anything Model,Meta AI,2023-04-05,2023.25,636000000.0,7.8e+21,Confident,Yes,,NVIDIA A100,256.0,1.272,0.636,0.318
+BloombergGPT,"Bloomberg,Johns Hopkins University",2023-03-30,2023.1666666666667,50558868480.0,2.36e+23,Confident,No,,NVIDIA A100,512.0,101.11773696,50.55886848,25.27943424
+VideoMAE V2,"Nanjing University,Shenzhen Institute of Advanced Technology,Shanghai AI Lab",2023-03-29,2023.1666666666667,1000000000.0,9.7e+21,Confident,Yes,,NVIDIA A100 SXM4 80 GB,64.0,2.0,1.0,0.5
+SigLIP 400M,Google DeepMind,2023-03-27,2023.1666666666667,400000000.0,4.9467301e+21,Confident,Yes,,Google TPU v4,32.0,0.8,0.4,0.2
+Firefly,Adobe,2023-03-21,2023.1666666666667,,,Unknown,No,,,,,,
+PanGu-Σ,Huawei Noah's Ark Lab,2023-03-20,2023.1666666666667,1085000000000.0,4.67e+23,Confident,No,,Huawei Ascend 910,512.0,2170.0,1085.0,542.5
+Gen-2,Runway,2023-03-20,2023.1666666666667,,,Unknown,No,,,,,,
+LEP-AD,"King Abdullah University of Science and Technology (KAUST),Karolinska Institute",2023-03-15,2023.1666666666667,3007381000.0,,Confident,No,,,,6.014762,3.007381,1.5036905
+GPT-4 (Mar 2023),OpenAI,2023-03-15,2023.1666666666667,1800000000000.0,2.1e+25,Likely,No,True,NVIDIA A100 SXM4 40 GB,25000.0,3600.0,1800.0,900.0
+Falcon-40B,Technology Innovation Institute,2023-03-15,2023.1666666666667,40000000000.0,2.4e+23,Confident,Yes,,NVIDIA A100,384.0,80.0,40.0,20.0
+Claude,Anthropic,2023-03-14,2023.1666666666667,,,Unknown,No,,,,,,
+PaLM-E,"Google,TU Berlin",2023-03-06,2023.1666666666667,562000000000.0,,Likely,No,,,,1124.0,562.0,281.0
+AudioGen,"Meta AI,Hebrew University of Jerusalem",2023-03-05,2023.1666666666667,1000000000.0,9.5e+21,Likely,Yes,,NVIDIA A100,,2.0,1.0,0.5
+DiT-XL/2,"New York University (NYU),University of California (UC) Berkeley",2023-03-02,2023.1666666666667,675000000.0,6e+20,Confident,Yes,,Google TPU v3,,1.35,0.675,0.3375
+LLaMA-65B,Meta AI,2023-02-24,2023.0833333333333,65200000000.0,5.5e+23,Confident,Yes,,NVIDIA A100,2048.0,130.4,65.2,32.6
+BASIC-L + Lion,"Google,University of California Los Angeles (UCLA)",2023-02-13,2023.0833333333333,3070000000.0,,Confident,No,,,,6.14,3.07,1.535
+ViT-22B,Google,2023-02-10,2023.0833333333333,21743000000.0,1.93248e+23,Confident,No,,Google TPU v4,1024.0,43.486,21.743,10.8715
+ProteinDT,"University of California (UC) Berkeley,California Institute of Technology,University of Toronto,University of Wisconsin Madison,Texas A&M,Nvidia,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",2023-02-09,2023.0833333333333,,,Likely,Yes,,,,,,
+Gen-1,Runway,2023-02-06,2023.0833333333333,,,Unknown,No,,,,,,
+BLIP-2 (Q-Former),Salesforce Research,2023-01-30,2023.0,1480000000.0,1.20000000001e+21,Confident,Yes,,NVIDIA A100 SXM4 40 GB,16.0,2.96,1.48,0.74
+DDPM-IP (CelebA),Utrecht University,2023-01-27,2023.0,295000000.0,3.5e+20,Likely,Yes,,NVIDIA V100,,0.59,0.295,0.1475
+MusicLM,Google,2023-01-26,2023.0,860000000.0,,Confident,No,,,,1.72,0.86,0.43
+Ankh_large,"Technical University of Munich,Columbia University",2023-01-16,2023.0,1900000000.0,6.5e+21,Confident,Yes,,Google TPU v4,64.0,3.8,1.9,0.95
+Nucleotide Transformer,"Nvidia,Technical University of Munich,InstaDeep",2023-01-15,2023.0,2500000000.0,8.08e+21,Likely,Yes,,NVIDIA A100,128.0,5.0,2.5,1.25
+DreamerV3,"DeepMind,University of Toronto",2023-01-10,2023.0,200000000.0,2.2032e+20,Likely,No,,NVIDIA V100,16.0,0.4,0.2,0.1
+VALL-E,Microsoft,2023-01-05,2023.0,353000000.0,1.01e+19,Speculative,No,,NVIDIA V100,,0.706,0.353,0.1765
+Hybrid H3-2.7B,"Stanford University,University at Buffalo",2022-12-28,2022.9166666666667,2700000000.0,6.48e+21,Likely,Yes,,NVIDIA A100 SXM4 80 GB,8.0,5.4,2.7,1.35
+CaLM,University of Oxford,2022-12-19,2022.9166666666667,86000000.0,2.9e+19,Likely,No,,NVIDIA Quadro RTX 4000,4.0,0.172,0.086,0.043
+RT-1,Google,2022-12-13,2022.9166666666667,35000000.0,,Confident,Yes,,,,0.07,0.035,0.0175
+TranceptEve,"University of Oxford,Harvard Medical School",2022-12-10,2022.9166666666667,,,Unknown,No,,,,,,
+Vega v2,"Wuhan University,JD Explore Academy,Shanghai AI Lab,Nanyang Technological University,Washington University in St Louis,Chongqing University of Posts and Telecommunications,University of Sydney",2022-12-04,2022.9166666666667,6000000000.0,7.76e+22,Confident,No,,NVIDIA A100,320.0,12.0,6.0,3.0
+DeepNash,DeepMind,2022-12-01,2022.9166666666667,,,Unknown,No,,,,,,
+DiT-XL/2 + Discriminator Guidance,"Korea Advanced Institute of Science and Technology (KAIST),NAVER",2022-11-28,2022.8333333333333,,,Unknown,No,,NVIDIA A100,,,,
+Discriminator Guidance,"Korea Advanced Institute of Science and Technology (KAIST),NAVER",2022-11-28,2022.8333333333333,,2.1570000001e+20,Confident,Yes,,NVIDIA A100 PCIe,,,,
+ALM 1.0,Beijing Academy of Artificial Intelligence / BAAI,2022-11-28,2022.8333333333333,335000000.0,,Speculative,No,,,,0.67,0.335,0.1675
+CICERO,Meta AI,2022-11-22,2022.8333333333333,,,Unknown,Yes,,,,,,
+AR-LDM,"Alibaba,University of Waterloo,Vector Institute",2022-11-20,2022.8333333333333,1500000000.0,5.1e+20,Confident,No,,NVIDIA A100,,3.0,1.5,0.75
+Fusion in Encoder,Samsung,2022-11-18,2022.8333333333333,330000000.0,1.3e+20,Likely,No,,NVIDIA A100 SXM4 80 GB,,0.66,0.33,0.165
+Galactica,Meta AI,2022-11-16,2022.8333333333333,120000000000.0,3.24e+23,Likely,Yes,,NVIDIA A100 SXM4 80 GB,128.0,240.0,120.0,60.0
+EVA-01,"Beijing Academy of Artificial Intelligence / BAAI,Huazhong University of Science and Technology,Zhejiang University (ZJU),Beijing Institute of Technology",2022-11-14,2022.8333333333333,1011000000.0,1.501e+22,Confident,Yes,,NVIDIA A100 SXM4 40 GB,128.0,2.022,1.011,0.5055
+AltCLIP_M9,Beijing Academy of Artificial Intelligence / BAAI,2022-11-12,2022.8333333333333,,,Unknown,Yes,,,,,,
+InternImage,"Shanghai AI Lab,Tsinghua University,Nanjing University,SenseTime,Chinese University of Hong Kong (CUHK)",2022-11-10,2022.8333333333333,1080000000.0,2.408e+21,Confident,Yes,,,,2.16,1.08,0.54
+mT0-13B,"Hugging Face,BigScience",2022-11-03,2022.8333333333333,13000000000.0,,Confident,Yes,,,,26.0,13.0,6.5
+Mogrifier RLSTM (WT2),DeepMind,2022-11-03,2022.8333333333333,35000000.0,1.4e+17,Confident,No,,,,0.07,0.035,0.0175
+eDiff-I,Nvidia,2022-11-02,2022.8333333333333,9100000000.0,5.46e+19,Likely,No,,NVIDIA A100,,18.2,9.1,4.55
+EnCodec,Meta AI,2022-10-24,2022.75,,,Unknown,Yes,,NVIDIA A100,,,,
+U-PaLM (540B),Google,2022-10-20,2022.75,540000000000.0,2.53e+24,Confident,No,True,Google TPU v4,512.0,1080.0,540.0,270.0
+LMSI-Palm,"Google,University of Illinois Urbana-Champaign (UIUC)",2022-10-20,2022.75,540000000000.0,,Confident,No,,,,1080.0,540.0,270.0
+Flan-PaLM 540B,Google,2022-10-20,2022.75,540000000000.0,2.540000000001e+24,Confident,No,True,Google TPU v4,512.0,1080.0,540.0,270.0
+GenSLM,"University of Chicago,Nvidia,Harvard University,Cerebras Systems,Technical University of Munich,California Institute of Technology",2022-10-11,2022.75,25000000000.0,1.42e+21,Confident,Yes,,,,50.0,25.0,12.5
+Diplodocus,"Meta AI,Massachusetts Institute of Technology (MIT)",2022-10-11,2022.75,,,Unknown,Yes,,,,,,
+Phenaki,"University College London (UCL),University of Michigan,Google Brain",2022-10-05,2022.75,1800000000.0,,,No,,,,3.6,1.8,0.9
+AlphaTensor,DeepMind,2022-10-05,2022.75,,7.1414784e+20,Confident,No,,Google TPU v3,64.0,,,
+DiffDock,Massachusetts Institute of Technology (MIT),2022-10-04,2022.75,20240000.0,7.2e+19,Likely,Yes,,NVIDIA RTX A6000,,0.04048,0.02024,0.01012
+Make-A-Video,Meta AI,2022-09-29,2022.6666666666667,,,Unknown,No,,,,,,
+Whisper,OpenAI,2022-09-21,2022.6666666666667,1550000000.0,4.2072663e+21,Likely,Yes,,,,3.1,1.55,0.775
+SauTech,"Saudi Data and Artificial Intelligence Authority,Saudi Company for Artificial Intelligence",2022-09-14,2022.6666666666667,,,Unknown,No,,NVIDIA A100,8.0,,,
+PaLI,Google,2022-09-14,2022.6666666666667,16900000000.0,1.69e+23,Likely,No,,Google TPU v4,1024.0,33.8,16.9,8.45
+BEIT-3,Microsoft,2022-08-22,2022.5833333333333,1900000000.0,7e+19,Likely,Yes,,,,3.8,1.9,0.95
+BlenderBot 3,"McGill University,Meta AI,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",2022-08-10,2022.5833333333333,175000000000.0,4.3e+23,Likely,Yes,,NVIDIA A100 SXM4 40 GB,128.0,350.0,175.0,87.5
+GLM-130B,Tsinghua University,2022-08-04,2022.5833333333333,130000000000.0,3.5490054945e+23,Confident,Yes,,NVIDIA A100 SXM4 40 GB,768.0,260.0,130.0,65.0
+AlexaTM 20B,Amazon,2022-08-02,2022.5833333333333,19750000000.0,2.04374016e+23,Confident,No,,NVIDIA A100,128.0,39.5,19.75,9.875
+OmegaPLM,"Massachusetts Institute of Technology (MIT),Westlake University",2022-07-22,2022.5,670000000.0,1.03514112e+22,Confident,No,,NVIDIA A100 SXM4 80 GB,,1.34,0.67,0.335
+ESM2-15B,"Meta AI,New York University (NYU),Stanford University,Massachusetts Institute of Technology (MIT)",2022-07-21,2022.5,15000000000.0,7.35000000001e+22,Confident,Yes,,NVIDIA V100,512.0,30.0,15.0,7.5
+BLOOM-176B,"Hugging Face,BigScience",2022-07-11,2022.5,176247271424.0,3.65664e+23,Confident,Yes,,NVIDIA A100 SXM4 80 GB,384.0,352.494542848,176.247271424,88.123635712
+NLLB,Meta AI,2022-07-06,2022.5,54500000000.0,1.751113728e+22,Confident,Yes,,NVIDIA A100 SXM4 80 GB,,109.0,54.5,27.25
+CodeT5-large,Salesforce,2022-07-05,2022.5,770000000.0,2.72e+21,Likely,Yes,,NVIDIA A100,,1.54,0.77,0.385
+Minerva (540B),Google,2022-06-29,2022.4166666666667,540350000000.0,2.7415e+24,Confident,No,True,Google TPU v4,1024.0,1080.7,540.35,270.175
+ProGen2-xlarge,"Salesforce Research,Columbia University,Johns Hopkins University",2022-06-27,2022.4166666666667,6400000000.0,1.35e+22,Confident,Yes,,Google TPU v3,,12.8,6.4,3.2
+Parti,Google Research,2022-06-22,2022.4166666666667,20000000000.0,5.09607936e+23,Confident,No,,Google TPU v4,,40.0,20.0,10.0
+CoCa,Google Research,2022-06-14,2022.4166666666667,2100000000.0,7.3e+22,Confident,No,,Google TPU v4,2048.0,4.2,2.1,1.05
+MetaLM,Microsoft Research,2022-06-13,2022.4166666666667,,,Speculative,No,,,,,,
+DITTO,"Tsinghua University,Apple,Westlake University,Chinese University of Hong Kong (CUHK)",2022-06-06,2022.4166666666667,750000000.0,3.31776e+18,Confident,No,,NVIDIA V100,8.0,1.5,0.75,0.375
+Diffusion-GAN,"UT Austin,Microsoft",2022-06-05,2022.4166666666667,,,Unknown,Yes,,NVIDIA V100,,,,
+CogVideo,"Tsinghua University,Beijing Academy of Artificial Intelligence / BAAI",2022-05-29,2022.3333333333333,9400000000.0,,Speculative,Yes,,,,18.8,9.4,4.7
+Tranception,"University of Oxford,Harvard Medical School,Cohere",2022-05-27,2022.3333333333333,700000000.0,7.24e+21,Confident,Yes,,NVIDIA A100,64.0,1.4,0.7,0.35
+GPT-2 Medium (FlashAttention),"Stanford University,University at Buffalo",2022-05-27,2022.3333333333333,355000000.0,8.9280922e+20,Confident,Yes,,NVIDIA A100 SXM4 40 GB,8.0,0.71,0.355,0.1775
+Imagen,Google Brain,2022-05-23,2022.3333333333333,7762000000.0,1.46e+22,Likely,No,,Google TPU v4,256.0,15.524,7.762,3.881
+SimCSE,"Princeton University,Tsinghua University",2022-05-18,2022.3333333333333,,,Likely,Yes,,,,,,
+Gato,DeepMind,2022-05-12,2022.3333333333333,1180000000.0,4.02e+21,Confident,No,,Google TPU v3,256.0,2.36,1.18,0.59
+UL2,"Google Research,Google Brain",2022-05-10,2022.3333333333333,20000000000.0,1.2e+23,Confident,Yes,,Google TPU v4,512.0,40.0,20.0,10.0
+DeBERTaV3large + KEAR,Microsoft,2022-05-04,2022.3333333333333,418000000.0,,Confident,No,,,,0.836,0.418,0.209
+OPT-175B,Meta AI,2022-05-02,2022.3333333333333,175000000000.0,4.3e+23,Confident,Yes,,NVIDIA A100 SXM4 80 GB,1024.0,350.0,175.0,87.5
+Flamingo,DeepMind,2022-04-29,2022.25,80000000000.0,2.18972000000001e+23,Confident,No,,Google TPU v4,1536.0,160.0,80.0,40.0
+XMC-GAN,Google Research,2022-04-14,2022.25,,,Unknown,No,,,,,,
+Sparse all-MLP,Meta AI,2022-04-14,2022.25,9410000000.0,5.32224e+20,Confident,No,,NVIDIA V100,,18.82,9.41,4.705
+Stable Diffusion (LDM-KL-8-G),"Runway,Ludwig Maximilian University of Munich,Heidelberg University",2022-04-13,2022.25,1450000000.0,5.0000000000000004e+22,Confident,Yes,,NVIDIA A100,256.0,2.9,1.45,0.725
+BERT-RBP,Waseda University,2022-04-07,2022.25,110000000.0,1.4e+20,Confident,Yes,,,,0.22,0.11,0.055
+DALL·E 2,OpenAI,2022-04-06,2022.25,3500000000.0,3.3695784e+23,Speculative,No,,,,7.0,3.5,1.75
+PaLM (540B),Google Research,2022-04-04,2022.25,540350000000.0,2.5272e+24,Confident,No,True,Google TPU v4,6144.0,1080.7,540.35,270.175
+Chinchilla,DeepMind,2022-03-29,2022.1666666666667,70000000000.0,5.76e+23,Confident,No,,"Google TPU v4,Google TPU v3",,140.0,70.0,35.0
+Make-A-Scene,Meta AI,2022-03-24,2022.1666666666667,4000000000.0,6.4172851e+21,Likely,No,,,,8.0,4.0,2.0
+"Segatron-XL large, M=384 + HCP","Microsoft Research,University of Waterloo",2022-03-21,2022.1666666666667,256999999.99999997,2.65e+19,Confident,No,,,,0.5139999999999999,0.25699999999999995,0.12849999999999998
+GPT-3.5 (davinci-002),OpenAI,2022-03-15,2022.1666666666667,,2.578e+24,Speculative,No,True,NVIDIA A100 SXM4 40 GB,,,,
+ViT-G (model soup),"University of Washington,Columbia University,Google,Meta AI,Tel Aviv University",2022-03-10,2022.1666666666667,1843000000.0,3.4e+21,Confident,Yes,,,,3.686,1.843,0.9215
+MegaSyn,Collaborations Pharmaceuticals,2022-03-07,2022.1666666666667,,,Unknown,No,,,,,,
+Statement Curriculum Learning,OpenAI,2022-03-02,2022.1666666666667,774000000.0,1.7901648e+22,Likely,No,,NVIDIA A100,,1.548,0.774,0.387
+DeepNet,Microsoft Research,2022-03-01,2022.1666666666667,3200000000.0,,Confident,No,,,,6.4,3.2,1.6
+PolyCoder,Carnegie Mellon University (CMU),2022-02-26,2022.0833333333333,2700000000.0,1.1e+21,Likely,Yes,,NVIDIA Quadro RTX 8000,,5.4,2.7,1.35
+FourCastNet,"Nvidia,NERSC, Lawrence Berkeley National Laboratory,University of Michigan,Rice University,California Institute of Technology,Purdue University",2022-02-22,2022.0833333333333,,3.4504704e+20,Confident,No,,NVIDIA A100,64.0,,,
+ST-MoE,"Google,Google Brain,Google Research",2022-02-17,2022.0833333333333,269000000000.0,2.9e+23,Likely,No,,,,538.0,269.0,134.5
+Midjourney V1,Midjourney,2022-02-15,2022.0833333333333,,,Unknown,No,,,,,,
+ProteinBERT,"Hebrew University of Jerusalem,Ben-Gurion University of the Negev,Deep Trading",2022-02-10,2022.0833333333333,16000000.0,6.5e+19,Confident,Yes,,NVIDIA Quadro RTX 5000,1.0,0.032,0.016,0.008
+LaMDA,Google,2022-02-10,2022.0833333333333,137000000000.0,3.55e+23,Confident,No,,Google TPU v3,1024.0,274.0,137.0,68.5
+GPT-NeoX-20B,EleutherAI,2022-02-09,2022.0833333333333,20000000000.0,9.31627008e+22,Confident,Yes,,NVIDIA A100 SXM4 40 GB,96.0,40.0,20.0,10.0
+MaskGIT (ImageNet),Google Research,2022-02-08,2022.0833333333333,227000000.0,,Confident,,,,16.0,0.454,0.227,0.1135
+RETRO-7B,DeepMind,2022-02-07,2022.0833333333333,7500000000.0,1.68e+22,Confident,No,,,,15.0,7.5,3.75
+AlphaCode,DeepMind,2022-02-02,2022.0833333333333,41100000000.0,2.38010000000001e+23,Confident,No,,Google TPU v4,3750.0,82.2,41.1,20.55
+InstructGPT 175B,OpenAI,2022-01-27,2022.0,175000000000.0,3.19181e+23,Confident,No,,,,350.0,175.0,87.5
+InstructGPT 6B,OpenAI,2022-01-27,2022.0,6000000000.0,,Confident,No,,,,12.0,6.0,3.0
+InstructGPT 1.3B,OpenAI,2022-01-27,2022.0,1300000000.0,,Confident,No,,,,2.6,1.3,0.65
+OntoProtein,Zhejiang University (ZJU),2022-01-23,2022.0,420000000.0,,Likely,Yes,,,,0.84,0.42,0.21
+AbLang (heavy sequences),University of Oxford,2022-01-22,2022.0,355000000.0,,Confident,Yes,,,,0.71,0.355,0.1775
+data2vec (vision),Meta AI,2022-01-20,2022.0,705134592.0,,,Yes,,,,1.410269184,0.705134592,0.352567296
+data2vec (speech),Meta AI,2022-01-20,2022.0,705134592.0,,,Yes,,,,1.410269184,0.705134592,0.352567296
+data2vec (language),Meta AI,2022-01-20,2022.0,705134592.0,,Likely,Yes,,,,1.410269184,0.705134592,0.352567296
+Detic,"Meta AI,University of Texas at Austin",2022-01-07,2022.0,88000000.0,2.34399744e+19,Speculative,Yes,,NVIDIA V100,32.0,0.176,0.088,0.044
+ERNIE-ViLG,Baidu,2021-12-31,2021.9166666666667,10000000000.0,,,No,,,,20.0,10.0,5.0
+ERNIE 3.0 Titan,"Baidu,Peng Cheng Laboratory",2021-12-23,2021.9166666666667,260000000000.0,1.0421e+24,Confident,No,True,"NVIDIA Tesla V100 DGXS 32 GB,Huawei Ascend 910",1920.0,520.0,260.0,130.0
+XGLM-7.5B,"Meta AI,Facebook AI Research",2021-12-20,2021.9166666666667,7500000000.0,2.25e+22,Confident,Yes,,NVIDIA A100,256.0,15.0,7.5,3.75
+LDM-1.45B,"Heidelberg University,Runway",2021-12-20,2021.9166666666667,1450000000.0,,Confident,Yes,,NVIDIA A100,,2.9,1.45,0.725
+Contriever,"Meta AI,University College London (UCL),PSL University,Université Grenoble Alpes",2021-12-16,2021.9166666666667,110000000.0,1.57e+20,Likely,Yes,,,,0.22,0.11,0.055
+LongT5,Google Research,2021-12-15,2021.9166666666667,3000000000.0,,Confident,Yes,,Google TPU v3,128.0,6.0,3.0,1.5
+GLaM,Google,2021-12-13,2021.9166666666667,1200000000000.0,3.6363112434e+23,Confident,No,,Google TPU v4,1024.0,2400.0,1200.0,600.0
+Gopher (280B),DeepMind,2021-12-08,2021.9166666666667,280000000000.0,6.31e+23,Confident,No,True,Google TPU v3,4096.0,560.0,280.0,140.0
+Student of Games,DeepMind,2021-12-06,2021.9166666666667,,3.6679273004682866e+22,Speculative,No,,,,,,
+T-NLRv5 XXL,Microsoft,2021-12-03,2021.9166666666667,5400000000.0,,Confident,No,,,,10.8,5.4,2.7
+NÜWA,"Microsoft Research,Peking University",2021-11-24,2021.8333333333333,870000000.0,7.24598784e+21,Confident,No,,NVIDIA A100,,1.74,0.87,0.435
+Florence,Microsoft,2021-11-22,2021.8333333333333,893000000.0,4.831e+22,Confident,No,,NVIDIA A100 SXM4 40 GB,512.0,1.786,0.893,0.4465
+BASIC-L,Google,2021-11-19,2021.8333333333333,3070000000.0,4.12e+22,Likely,No,,Google TPU v4,,6.14,3.07,1.535
+Swin Transformer V2 (SwinV2-G),Microsoft Research Asia,2021-11-18,2021.8333333333333,3000000000.0,1.1e+21,Confident,Yes,,NVIDIA A100 SXM4 40 GB,,6.0,3.0,1.5
+AliceMind-MMU,Alibaba,2021-11-17,2021.8333333333333,,,Likely,No,,NVIDIA A100,8.0,,,
+ViT-G/14 (LiT),Google Research,2021-11-15,2021.8333333333333,3005000000.0,,Confident,No,,Google TPU v3,,6.01,3.005,1.5025
+Masked Autoencoders ViT-H,Facebook AI Research,2021-11-11,2021.8333333333333,632000000.0,4.6e+20,Speculative,Yes,,,,1.264,0.632,0.316
+Projected GAN,Heidelberg University,2021-11-01,2021.8333333333333,,1.05e+19,Confident,Yes,,"NVIDIA V100,NVIDIA Quadro RTX 6000",,,,
+CodeT5-base,"Salesforce,Nanyang Technological University",2021-11-01,2021.8333333333333,220000000.0,1.56e+21,Likely,Yes,,NVIDIA A100,,0.44,0.22,0.11
+S4,Stanford University,2021-10-31,2021.75,249000000.00000003,7.8328627e+19,Likely,Yes,,NVIDIA A100,8.0,0.49800000000000005,0.24900000000000003,0.12450000000000001
+EfficientZero,"Tsinghua University,University of California (UC) Berkeley,Shanghai Qi Zhi institute",2021-10-30,2021.75,,,Unknown,No,,,,,,
+Eve,"Harvard Medical School,University of Oxford",2021-10-27,2021.75,15010300.0,,Likely,No,,,,0.0300206,0.0150103,0.00750515
+base LM+GNN+kNN,"Shannon.AI,Nanjing University,Nanyang Technological University,Zhejiang University (ZJU)",2021-10-17,2021.75,274000000.0,5.2587456e+19,Confident,Yes,,,,0.548,0.274,0.137
+Yuan 1.0,Inspur,2021-10-12,2021.75,245730000000.0,3.5380000000001e+23,Confident,No,True,,2128.0,491.46,245.73,122.865
+Megatron-Turing NLG 530B,"Microsoft,Nvidia",2021-10-11,2021.75,530000000000.0,8.586e+23,Confident,No,True,NVIDIA A100 SXM4 80 GB,4480.0,1060.0,530.0,265.0
+AlphaFold-Multimer,"Google DeepMind,DeepMind",2021-10-04,2021.75,,4.35e+21,Confident,Yes,,Google TPU v3,64.0,,,
+Turing ULRv5,Microsoft,2021-09-28,2021.6666666666667,2200000000.0,2.8983951e+22,Confident,No,,NVIDIA A100,256.0,4.4,2.2,1.1
+TrOCR,"Beihang University,Microsoft Research Asia",2021-09-21,2021.6666666666667,558000000.0,,Confident,Yes,,NVIDIA V100,32.0,1.116,0.558,0.279
+PLATO-XL,Baidu,2021-09-20,2021.6666666666667,11000000000.0,9.9e+21,Confident,Yes,,NVIDIA V100,256.0,22.0,11.0,5.5
+HyperCLOVA 204B,NAVER,2021-09-10,2021.6666666666667,204000000000.0,2.0000000001e+23,Speculative,No,True,NVIDIA A100,,408.0,204.0,102.0
+PermuteFormer,Peking University,2021-09-06,2021.6666666666667,149697024.0,2.775e+18,Speculative,No,,NVIDIA V100,8.0,0.299394048,0.149697024,0.074848512
+MEB,Microsoft,2021-09-04,2021.6666666666667,135000000000.0,,Confident,No,,,,270.0,135.0,67.5
+FLAN 137B,Google Research,2021-09-03,2021.6666666666667,137000000000.0,2.047e+24,Confident,No,True,Google TPU v3,,274.0,137.0,68.5
+XLMR-XXL,Facebook AI Research,2021-08-17,2021.5833333333333,10700000000.0,3.366e+22,Confident,Yes,,,,21.4,10.7,5.35
+DNABERT,Northeastern University,2021-08-15,2021.5833333333333,110000000.0,1.07e+20,Confident,Yes,,NVIDIA GeForce RTX 2080 Ti 11GB,,0.22,0.11,0.055
+Zidong Taichu,"Chinese Academy of Sciences,Wuhan AI Computing Center",2021-08-11,2021.5833333333333,3200000000.0,8.016e+20,Confident,Yes,,,,6.4,3.2,1.6
+Jurassic-1-Jumbo,AI21 Labs,2021-08-11,2021.5833333333333,178000000000.0,3.7e+23,Confident,No,True,NVIDIA A100,,356.0,178.0,89.0
+W2v-BERT,"Google Brain,Massachusetts Institute of Technology (MIT)",2021-08-07,2021.5833333333333,1000000000.0,,Confident,No,,,,2.0,1.0,0.5
+YOLOX-X,Megvii Inc,2021-08-06,2021.5833333333333,99100000.0,6.34275e+20,Likely,Yes,,NVIDIA V100,8.0,0.1982,0.0991,0.04955
+6-Act Tether,"Facebook AI Research,Georgia Institute of Technology",2021-08-03,2021.5833333333333,5000000.0,,Confident,Yes,,,,0.01,0.005,0.0025
+SEER,"Facebook AI Research,INRIA",2021-07-29,2021.5,1300000000.0,1.8e+22,Confident,Yes,,NVIDIA V100,512.0,2.6,1.3,0.65
+HuBERT,Facebook AI Research,2021-07-27,2021.5,1000000000.0,5.54e+21,Speculative,Yes,,,,2.0,1.0,0.5
+GOAT,DeepMind,2021-07-27,2021.5,3472816.0,2.412e+22,Speculative,No,,Google TPU v3,,0.006945632,0.003472816,0.001736408
+Codex,OpenAI,2021-07-07,2021.5,12000000000.0,7.344e+22,Likely,No,,,,24.0,12.0,6.0
+ERNIE 3.0,Baidu,2021-07-05,2021.5,10000000000.0,2.25e+22,Confident,Yes,,NVIDIA V100,384.0,20.0,10.0,5.0
+Adaptive Input Transformer + RD,"Microsoft Research Asia,Soochow University",2021-06-28,2021.4166666666667,247000000.00000003,8.58e+19,Likely,No,,NVIDIA V100,8.0,0.49400000000000005,0.24700000000000003,0.12350000000000001
+Fold2Seq,"IBM,Texas A&M",2021-06-24,2021.4166666666667,12427904.0,1.4e+17,Speculative,No,,NVIDIA Tesla K80,2.0,0.024855808,0.012427904,0.006213952
+EfficientNetV2-XL,"Google,Google Brain",2021-06-23,2021.4166666666667,208000000.0,9.56e+19,Confident,Yes,,Google TPU v3,16.0,0.416,0.208,0.104
+StyleGAN3-T,"Nvidia,Aalto University",2021-06-21,2021.4166666666667,2230000.0,1.70208e+21,Confident,Yes,,NVIDIA V100,8.0,0.00446,0.00223,0.001115
+StyleGAN3-R,"Nvidia,Aalto University",2021-06-21,2021.4166666666667,1580000.0,2.42784e+21,Confident,Yes,,NVIDIA V100,8.0,0.00316,0.00158,0.00079
+Denoising Diffusion Probabilistic Models (LSUN Bedroom),University of California (UC) Berkeley,2021-06-11,2021.4166666666667,256000000.0,7.840125000000001e+19,Confident,Yes,,Google TPU v3,,0.512,0.256,0.128
+ALIGN,Google Research,2021-06-11,2021.4166666666667,820000000.0,2.598670000001e+22,Confident,No,,Google TPU v3,512.0,1.64,0.82,0.41
+DeBERTa,Microsoft,2021-06-10,2021.4166666666667,1500000000.0,2.588e+22,Confident,Yes,,NVIDIA V100,256.0,3.0,1.5,0.75
+EMDR,"Mila - Quebec AI (originally Montreal Institute for Learning Algorithms),McGill University,DeepMind",2021-06-09,2021.4166666666667,440000000.0,1.91e+21,Confident,Yes,,NVIDIA A100,,0.88,0.44,0.22
+CoAtNet,"Google,Google Research,Google Brain",2021-06-09,2021.4166666666667,2440000000.0,4.27e+22,Confident,No,,Google TPU v3,,4.88,2.44,1.22
+ViT-G/14,"Google Brain,Google Research",2021-06-08,2021.4166666666667,1843000000.0,5.85e+22,Confident,No,,Google TPU v3,2048.0,3.686,1.843,0.9215
+ByT5-XXL,"Google,Google Research",2021-05-28,2021.3333333333333,12900000000.0,8.1e+22,Likely,Yes,,Google TPU v3,,25.8,12.9,6.45
+Transformer local-attention (NesT-B),"Google Cloud,Google Research",2021-05-26,2021.3333333333333,90100000.0,2.40576e+19,Confident,Yes,,,,0.1802,0.0901,0.04505
+CogView,"Tsinghua University,Alibaba DAMO Academy",2021-05-26,2021.3333333333333,4000000000.0,2.68e+22,Likely,Yes,,NVIDIA Tesla V100 DGXS 16 GB,512.0,8.0,4.0,2.0
+MedBERT,"Peng Cheng Laboratory,University of Texas at Houston",2021-05-20,2021.3333333333333,17000000.0,9.47e+18,Likely,No,,NVIDIA Tesla V100 DGXS 32 GB,1.0,0.034,0.017,0.0085
+ADM,OpenAI,2021-05-11,2021.3333333333333,559000000.0,6.2e+21,Confident,Yes,,NVIDIA V100,,1.118,0.559,0.2795
+ProtT5-XL-U50,"Technical University of Munich,Med AI Technology,Nvidia,Oak Ridge National Laboratory,Google,Seoul National University",2021-05-04,2021.3333333333333,3000000000.0,1.8704498688e+22,Confident,Yes,,,256.0,6.0,3.0,1.5
+ProtBERT-BFD,"Technical University of Munich,Nvidia,Seoul National University,Google,Oak Ridge National Laboratory,Med AI Technology",2021-05-04,2021.3333333333333,420000000.0,3.9e+22,Confident,Yes,,Google TPU v3,1024.0,0.84,0.42,0.21
+PLUG,Alibaba,2021-04-19,2021.25,27000000000.0,3.5997696e+22,Confident,No,,NVIDIA A100,128.0,54.0,27.0,13.5
+Unicorn,Allen Institute for AI,2021-03-24,2021.1666666666667,11000000000.0,,Confident,Yes,,,,22.0,11.0,5.5
+M6-T,Alibaba,2021-03-05,2021.1666666666667,1002700000000.0,5.5e+21,Likely,No,,NVIDIA Tesla V100 DGXS 32 GB,480.0,2005.4,1002.7,501.35
+Generative BST,Facebook AI Research,2021-03-05,2021.1666666666667,9431810048.0,1.449e+22,Confident,Yes,,,,18.863620096,9.431810048,4.715905024
+Meta Pseudo Labels,"Google Brain,Google AI",2021-03-01,2021.1666666666667,480000000.0,4.79e+22,Likely,No,,Google TPU v3,1024.0,0.96,0.48,0.24
+SRU++ Large,ASAPP,2021-02-24,2021.0833333333333,234000000.0,2.1173704e+19,Confident,Yes,,NVIDIA V100,,0.468,0.234,0.117
+Rational DQN Average,TU Darmstadt,2021-02-18,2021.0833333333333,1683456.0,,,No,,,,0.003366912,0.001683456,0.000841728
+MSA Transformer,"Facebook AI Research,University of California (UC) Berkeley,New York University (NYU)",2021-02-13,2021.0833333333333,100000000.0,5.49e+21,Likely,Yes,,NVIDIA Tesla V100 DGXS 32 GB,32.0,0.2,0.1,0.05
+top-down frozen classifier,"University of Edinburgh,Toshiba Cambridge Research Laboratory",2021-02-09,2021.0833333333333,,,Unknown,No,,,,,,
+DLWP,"University of Washington,Microsoft Research",2021-02-09,2021.0833333333333,2676376.0,5.6845152e+18,Confident,No,,NVIDIA Tesla V100 DGXS 32 GB,1.0,0.005352752,0.002676376,0.001338188
+DeiT-B,"Meta AI,Sorbonne University",2021-01-15,2021.0,86000000.0,7.884e+19,Confident,Yes,,NVIDIA V100,,0.172,0.086,0.043
+Switch,Google,2021-01-11,2021.0,1571000000000.0,8.22e+22,Confident,Yes,True,Google TPU v3,1024.0,3142.0,1571.0,785.5
+BigSSL,"Google,Apple",2021-01-10,2021.0,8000000000.0,,,No,,,,16.0,8.0,4.0
+DALL-E,OpenAI,2021-01-05,2021.0,12000000000.0,4.7e+22,Likely,No,,NVIDIA Tesla V100 DGXS 16 GB,1024.0,24.0,12.0,6.0
+CLIP (ViT L/14@336px),OpenAI,2021-01-05,2021.0,370000000.0,1.05e+22,Confident,Yes,,NVIDIA V100,256.0,0.74,0.37,0.185
+CLIP (ResNet-50),OpenAI,2021-01-05,2021.0,88600000.0,,Likely,Yes,,,,0.1772,0.0886,0.0443
+ERNIE-Doc (247M),Baidu,2020-12-31,2020.9166666666667,247000000.00000003,3.0302798e+19,Confident,Yes,,,,0.49400000000000005,0.24700000000000003,0.12350000000000001
+CT-MoS (WT2),"Google,National Tsing Hua University",2020-12-25,2020.9166666666667,45000000.0,5.4e+17,Confident,No,,NVIDIA GeForce GTX 1080 Ti,4.0,0.09,0.045,0.0225
+DensePhrases,"Korea University,Princeton University",2020-12-23,2020.9166666666667,,2.09952e+18,Speculative,Yes,,NVIDIA TITAN Xp,8.0,,,
+VQGAN + CLIP,Heidelberg University,2020-12-17,2020.9166666666667,,,Unknown,Yes,,,,,,
+ESM1b,"Facebook AI Research,New York University (NYU)",2020-12-15,2020.9166666666667,652400000.0,5.1e+21,Confident,Yes,,NVIDIA V100,128.0,1.3048,0.6524,0.3262
+CPM-Large,"Tsinghua University,Beijing Academy of Artificial Intelligence / BAAI",2020-12-01,2020.9166666666667,2600000000.0,2.6052e+20,Confident,Yes,,NVIDIA V100,64.0,5.2,2.6,1.3
+AlphaFold 2,DeepMind,2020-11-30,2020.8333333333333,93000000.0,2.99e+21,Likely,Yes,,Google TPU v3,,0.186,0.093,0.0465
+KEPLER,"Tsinghua University,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms),HEC,CIFAR AI Research,Princeton University,University of Montreal / Université de Montréal",2020-11-23,2020.8333333333333,125000000.0,1.66e+21,Confident,No,,,,0.25,0.125,0.0625
+wave2vec 2.0 LARGE,Facebook,2020-10-22,2020.75,317000000.0,3.87072e+21,Confident,Yes,,NVIDIA Tesla V100 DGXS 32 GB,,0.634,0.317,0.1585
+ViT-Huge/14,"Google Brain,Google Research",2020-10-22,2020.75,632000000.0,4.262e+21,Confident,Yes,,Google TPU v3,,1.264,0.632,0.316
+ViT-Base/32,Google Brain,2020-10-22,2020.75,86000000.0,,,Yes,,,,0.172,0.086,0.043
+German ELECTRA Large,"deepset,Bayerische Staatsbibliothek Muenchen",2020-10-21,2020.75,335000000.0,1.42829568e+21,Confident,Yes,,Google TPU v3,64.0,0.67,0.335,0.1675
+mT5-XXL,"Google,Google Research",2020-10-20,2020.75,13000000000.0,8.2e+22,Confident,Yes,True,,,26.0,13.0,6.5
+Conformer + Wav2vec 2.0 + Noisy Student,"Google,Google Research,Google Brain",2020-10-20,2020.75,1000000000.0,7.6e+21,Confident,No,,Google TPU v3,256.0,2.0,1.0,0.5
+LUKE,"University of Washington,National Institute of Informatics",2020-10-02,2020.75,483000000.0,1.8144e+22,Likely,Yes,,NVIDIA V100,16.0,0.966,0.483,0.2415
+ProBERTa,"University of Illinois Urbana-Champaign (UIUC),Reed College",2020-09-01,2020.6666666666667,44000000.0,9.72e+18,Confident,Yes,,NVIDIA V100,4.0,0.088,0.044,0.022
+ERNIE-GEN (large),Baidu,2020-08-06,2020.5833333333333,340000000.0,2e+20,Speculative,Yes,,,,0.68,0.34,0.17
+DeLighT,"University of Washington,Allen Institute for AI,Facebook AI Research",2020-08-03,2020.5833333333333,99000000.0,3.8016e+18,Likely,No,,NVIDIA V100,8.0,0.198,0.099,0.0495
+EfficientDet,Google Brain,2020-07-27,2020.5,77000000.0,,,Yes,,,,0.154,0.077,0.0385
+Hopfield Networks (2020),"Johannes Kepler University Linz,Institute of Advanced Research in Artificial Intelligence,University of Oslo",2020-07-16,2020.5,,,Unknown,Yes,,,,,,
+SemExp,"Carnegie Mellon University (CMU),Facebook AI Research",2020-07-02,2020.5,,,Unknown,Yes,,,,,,
+GShard (dense),Google,2020-06-30,2020.4166666666667,2300000000.0,4.765e+22,Confident,No,True,Google TPU v3,1024.0,4.6,2.3,1.15
+GPT-3 175B (davinci),OpenAI,2020-05-28,2020.3333333333333,174600000000.0,3.14e+23,Confident,No,True,NVIDIA Tesla V100 DGXS 32 GB,10000.0,349.2,174.6,87.3
+DETR,Facebook,2020-05-26,2020.3333333333333,60000000.0,4e+20,Confident,Yes,,NVIDIA V100,,0.12,0.06,0.03
+Retrieval-Augmented Generator,"Facebook,New York University (NYU),University College London (UCL)",2020-05-22,2020.3333333333333,626000000.0,,Confident,Yes,,NVIDIA Tesla V100 PCIe 32 GB,,1.252,0.626,0.313
+Conformer,Google,2020-05-16,2020.3333333333333,118800000.0,,Confident,No,,,,0.2376,0.1188,0.0594
+ContextNet,Google,2020-05-07,2020.3333333333333,112700000.0,,Likely,No,,,,0.2254,0.1127,0.05635
+NAS+ESS (23M),"Northeastern University (China),NiuTrans Research,Kingsoft",2020-05-06,2020.3333333333333,23000000.0,,Confident,No,,NVIDIA GeForce GTX 1080 Ti,1.0,0.046,0.023,0.0115
+UnifiedQA,"Allen Institute for AI,University of Washington",2020-05-02,2020.3333333333333,11000000000.0,1.65e+19,Confident,Yes,,Google TPU v3,8.0,22.0,11.0,5.5
+Once for All,"MIT-IBM Watson AI Lab,Massachusetts Institute of Technology (MIT),IBM",2020-04-29,2020.25,7700000.0,6.237e+20,Confident,Yes,,NVIDIA V100,,0.0154,0.0077,0.00385
+Go-explore,"Uber AI,OpenAI",2020-04-27,2020.25,,,Unknown,No,,,,,,
+CURL,University of California (UC) Berkeley,2020-04-08,2020.25,907264.0,,,Yes,,,,0.001814528,0.000907264,0.000453632
+Agent57,DeepMind,2020-03-30,2020.1666666666667,,,Unknown,No,,,,,,
+MetNet,Google,2020-03-24,2020.1666666666667,225000000.0,9.510912e+18,Speculative,No,,Google TPU v3,256.0,0.45,0.225,0.1125
+ELECTRA,"Stanford University,Google,Google Brain",2020-03-23,2020.1666666666667,335000000.0,3.1e+21,Likely,Yes,,,,0.67,0.335,0.1675
+Tensor-Transformer(1core)+PN (WT103),University of California (UC) Berkeley,2020-03-17,2020.1666666666667,85300000.0,1.58e+18,Confident,Yes,,,,0.1706,0.0853,0.04265
+Routing Transformer (WT-103),Google Research,2020-03-12,2020.1666666666667,79500000.0,,Confident,Yes,,,,0.159,0.0795,0.03975
+TransformerXL + spectrum control,"University of California Los Angeles (UCLA),JD.com",2020-03-11,2020.1666666666667,151000000.0,2.6289761e+19,Speculative,No,,NVIDIA V100,4.0,0.302,0.151,0.0755
+TCAN (WT2),"Nanjing University,Ant Group",2020-02-28,2020.0833333333333,33000000.0,,Confident,No,,,,0.066,0.033,0.0165
+Feedback Transformer,"LORIA,University of Lorraine,Facebook AI Research",2020-02-21,2020.0833333333333,126000000.0,7.690547e+18,Speculative,No,,,,0.252,0.126,0.063
+FFN SwiGLU,Google,2020-02-14,2020.0833333333333,220000000.0,3.3687317e+19,Confident,No,,Google TPU v2,16.0,0.44,0.22,0.11
+Turing-NLG,Microsoft,2020-02-13,2020.0833333333333,17000000000.0,1.57e+22,Likely,No,,NVIDIA Tesla V100 DGXS 32 GB,256.0,34.0,17.0,8.5
+SimCLR,Google Brain,2020-02-13,2020.0833333333333,375000000.0,,,Yes,,Google TPU v3,,0.75,0.375,0.1875
+ALBERT-xxlarge,"Toyota Technological Institute at Chicago,Google",2020-02-09,2020.0833333333333,235000000.0,2.39e+21,Speculative,Yes,,Google TPU v3,512.0,0.47,0.235,0.1175
+TaLK Convolution,Carleton University,2020-02-08,2020.0833333333333,240000000.0,2.6990346e+19,Likely,No,,NVIDIA GeForce RTX 2080 Ti 11GB,8.0,0.48,0.24,0.12
+Perceiver IO (optical flow),DeepMind,2020-02-08,2020.0833333333333,27900000.0,,Confident,No,,,,0.0558,0.0279,0.01395
+Theseus 6/768,"University of California San Diego,Beihang University,Microsoft",2020-02-07,2020.0833333333333,66000000.0,,Confident,Yes,,NVIDIA V100,,0.132,0.066,0.033
+Meena,Google Brain,2020-01-28,2020.0,2600000000.0,1.12e+23,Confident,No,True,Google TPU v3,1024.0,5.2,2.6,1.3
+ContextNet + Noisy Student,Google,2020-01-19,2020.0,,8.16e+21,Confident,No,,Google TPU v3,,,,
+AlphaFold,DeepMind,2020-01-15,2020.0,16340840.0,1e+20,Speculative,No,,,,0.03268168,0.01634084,0.00817042
+Big Transfer (BiT-L),Google Brain,2019-12-24,2019.9166666666667,928000000.0,,,No,,Google TPU v3,,1.856,0.928,0.464
+DD-PPO,"Georgia Institute of Technology,Facebook AI Research,Oregon State University,Simon Fraser University",2019-12-19,2019.9166666666667,,7.8e+20,Likely,No,,NVIDIA V100,64.0,,,
+OpenAI Five Rerun,OpenAI,2019-12-13,2019.9166666666667,159000000.0,1.3e+22,Confident,No,,NVIDIA P100,512.0,0.318,0.159,0.0795
+OpenAI Five,OpenAI,2019-12-13,2019.9166666666667,159000000.0,6.7e+22,Confident,No,True,NVIDIA P100,1536.0,0.318,0.159,0.0795
+MMLSTM (WT-2),"Beijing University of Posts and Telecommunications,University of West London",2019-12-05,2019.9166666666667,32300000.0,1.938e+17,Likely,No,,,,0.0646,0.0323,0.01615
+MMLSTM (PTB),"Beijing University of Posts and Telecommunications,University of West London",2019-12-05,2019.9166666666667,21300000.0,5.8298782e+16,Likely,No,,,,0.0426,0.0213,0.01065
+StarGAN v2,"NAVER,Yonsei University,Swiss Federal Institute of Technology",2019-12-04,2019.9166666666667,,,Unknown,Yes,,,,,,
+StyleGAN2,"Nvidia,Aalto University",2019-12-03,2019.9166666666667,30000000.0,,Confident,Yes,,NVIDIA V100,8.0,0.06,0.03,0.015
+Transformer-XL DeFINE (141M),"University of Washington,Allen Institute for AI",2019-11-27,2019.8333333333333,141000000.0,1.74276e+18,Speculative,No,,,,0.282,0.141,0.0705
+Photo-Geometric Autoencoder,University of Oxford,2019-11-25,2019.8333333333333,,,Unknown,Yes,,,,,,
+Transformer - LibriVox + Decoding/Rescoring,Facebook,2019-11-19,2019.8333333333333,296000000.0,,Confident,Yes,,,,0.592,0.296,0.148
+MuZero,DeepMind,2019-11-19,2019.8333333333333,36864000.0,4.8e+19,Speculative,No,,,,0.073728,0.036864,0.018432
+MoCo,Facebook AI,2019-11-13,2019.8333333333333,375000000.0,,,Yes,,,,0.75,0.375,0.1875
+Noisy Student (L2),"Carnegie Mellon University (CMU),Google",2019-11-11,2019.8333333333333,480000000.0,2.612e+22,Confident,No,True,Google TPU v3,1024.0,0.96,0.48,0.24
+Sandwich Transformer,"Allen Institute for AI,Facebook AI Research",2019-11-10,2019.8333333333333,209000000.0,2.3504093e+19,Speculative,No,,,,0.418,0.209,0.1045
+CamemBERT,"Facebook,INRIA,Sorbonne University",2019-11-10,2019.8333333333333,335000000.0,8.3e+20,Confident,Yes,,NVIDIA V100,,0.67,0.335,0.1675
+XLM-RoBERTa,Facebook AI,2019-11-05,2019.8333333333333,550000000.0,2.076e+22,Confident,Yes,True,NVIDIA Tesla V100 DGXS 32 GB,500.0,1.1,0.55,0.275
+Base LM + kNN LM + Continuous Cache,"Stanford University,Facebook AI Research",2019-11-01,2019.8333333333333,247000000.00000003,3.05292e+19,Likely,No,,,,0.49400000000000005,0.24700000000000003,0.12350000000000001
+AlphaStar,DeepMind,2019-10-30,2019.75,139000000.0,1.0773400001e+23,Confident,No,True,Google TPU v3,384.0,0.278,0.139,0.0695
+BART-large,Facebook AI,2019-10-29,2019.75,406291456.0,,Likely,Yes,,,,0.812582912,0.406291456,0.203145728
+T5-11B,Google,2019-10-23,2019.75,11000000000.0,3.3e+22,Confident,Yes,True,Google TPU v3,512.0,22.0,11.0,5.5
+T5-3B,Google,2019-10-23,2019.75,2800000000.0,9.0000000001e+21,Confident,Yes,True,Google TPU v3,,5.6,2.8,1.4
+M4-50B,Google,2019-10-11,2019.75,50000000000.0,,Confident,No,,,,100.0,50.0,25.0
+DistilBERT,Hugging Face,2019-10-02,2019.75,66000000.0,1.24416e+19,Confident,Yes,,NVIDIA Tesla V100 DGXS 16 GB,,0.132,0.066,0.033
+AlphaX-1,"Facebook AI Research,Brown University",2019-10-02,2019.75,5400000.0,8.89344e+17,Confident,No,,NVIDIA GeForce GTX 1080 Ti,,0.0108,0.0054,0.0027
+ALBERT,"Toyota Technological Institute at Chicago,Google Research",2019-09-26,2019.6666666666667,18000000.0,,Confident,Yes,,Google TPU v3,,0.036,0.018,0.009
+Adaptive Inputs + LayerDrop,"Facebook AI Research,LORIA",2019-09-25,2019.6666666666667,423000000.00000006,,Confident,Yes,,,,0.8460000000000001,0.42300000000000004,0.21150000000000002
+Megatron-LM (8.3B),Nvidia,2019-09-17,2019.6666666666667,8300000000.0,9.1e+21,Likely,No,True,NVIDIA Tesla V100 DGXS 32 GB,512.0,16.6,8.3,4.15
+Megatron-LM (1.2B),Nvidia,2019-09-17,2019.6666666666667,1200000000.0,1.1304e+21,Confident,No,,NVIDIA Tesla V100 SXM3 32 GB,1.0,2.4,1.2,0.6
+Megatron-BERT,Nvidia,2019-09-17,2019.6666666666667,3900000000.0,2.2e+22,Confident,No,True,NVIDIA Tesla V100S PCIe 32 GB,512.0,7.8,3.9,1.95
+UDSMProt,Fraunhofer Heinrich Hertz Institute,2019-09-04,2019.6666666666667,28303800.0,6.37e+17,Likely,Yes,,,,0.0566076,0.0283038,0.0141519
+"Mogrifier (d2, MoS2, MC) + dynamic eval","DeepMind,University of Oxford",2019-09-04,2019.6666666666667,35000000.0,,Confident,No,,,,0.07,0.035,0.0175
+trRosetta,"Nankai University,University of Washington,Tianjin University,Harvard University",2019-08-22,2019.5833333333333,,3.8047968e+19,Confident,Yes,,NVIDIA TITAN RTX,1.0,,,
+EN^2AS with performance reward,"Beijing Institute of Technology,University of Technology Sydney,Monash University",2019-07-22,2019.5,23000000.0,,,No,,,,0.046,0.023,0.0115
+Pluribus,Facebook AI Research,2019-07-11,2019.5,,6.6e+16,Likely,No,,,,,,
+BigBiGAN,Google,2019-07-04,2019.5,86000000.0,,,Yes,,,,0.172,0.086,0.043
+RoBERTa Large,"Facebook,University of Washington",2019-07-01,2019.5,355000000.0,8.5067e+21,Confident,Yes,True,NVIDIA Tesla V100 DGXS 32 GB,1024.0,0.71,0.355,0.1775
+Walking Minotaur robot,"University of California (UC) Berkeley,Google Brain",2019-06-19,2019.4166666666667,,,Unknown,No,,,,,,
+LaNet-L (CIFAR-10),"Brown University,Facebook",2019-06-17,2019.4166666666667,44100000.0,,Confident,Yes,,,,0.0882,0.0441,0.02205
+PG-SWGAN,ETH Zurich,2019-06-15,2019.4166666666667,,,Unknown,No,,,,,,
+FixRes ResNeXt-101 WSL,Facebook AI,2019-06-14,2019.4166666666667,829000000.0,,,Yes,,,,1.658,0.829,0.4145
+Char-CNN-BiLSTM,Capital One,2019-06-13,2019.4166666666667,,,Confident,No,,,,,,
+AWD-LSTM + MoS + Partial Shuffled,University of Texas at Austin,2019-06-10,2019.4166666666667,35000000.0,3.15e+17,Confident,Yes,,,,0.07,0.035,0.0175
+Transformer-XL Large + Phrase Induction,"Massachusetts Institute of Technology (MIT),University of Illinois Urbana-Champaign (UIUC)",2019-06-04,2019.4166666666667,256999999.99999997,3.7848651e+20,Speculative,No,,,,0.5139999999999999,0.25699999999999995,0.12849999999999998
+XLNet,"Carnegie Mellon University (CMU),Google Brain",2019-06-01,2019.4166666666667,340000000.0,6.19e+21,Confident,Yes,True,Google TPU v3,,0.68,0.34,0.17
+XLM,Facebook,2019-06-01,2019.4166666666667,665000000.0,,,Yes,,,,1.33,0.665,0.3325
+DLRM-2020,Facebook AI,2019-05-31,2019.3333333333333,100000000000.0,4e+18,Confident,No,,,,200.0,100.0,50.0
+EfficientNet-L2,Google,2019-05-28,2019.3333333333333,480000000.0,,,Yes,,,,0.96,0.48,0.24
+CPC v2,"DeepMind,University of California (UC) Berkeley",2019-05-22,2019.3333333333333,303000000.0,,,No,,,,0.606,0.303,0.1515
+AWD-LSTM-DRILL + dynamic evaluation† (WT2),IDIAP,2019-05-14,2019.3333333333333,34000000.0,4.08e+17,Likely,Yes,,,,0.068,0.034,0.017
+ResNeXt-101 Billion-scale,Facebook AI,2019-05-02,2019.3333333333333,193000000.0,,,Yes,,,,0.386,0.193,0.0965
+RaptorX-Contact,Toyota Technological Institute at Chicago,2019-05-02,2019.3333333333333,,,Unknown,No,,,,,,
+Neuro-Symbolic Concept Learner,"Massachusetts Institute of Technology (MIT),Tsinghua University,MIT-IBM Watson AI Lab,DeepMind",2019-04-26,2019.25,,,Unknown,No,,,,,,
+MuseNet,OpenAI,2019-04-25,2019.25,2038431744.0,2.208301056e+20,Likely,No,,,,4.076863488,2.038431744,1.019215872
+BERT-Large-CAS (PTB+WT2+WT103),Amazon,2019-04-20,2019.25,395000000.0,1.5405e+20,Likely,No,,,,0.79,0.395,0.1975
+Transformer-XL + RMS dynamic eval,University of Edinburgh,2019-04-17,2019.25,256999999.99999997,,Confident,No,,,,0.5139999999999999,0.25699999999999995,0.12849999999999998
+WeNet (Penn Treebank),Amazon,2019-04-08,2019.25,23000000.0,7.30000001e+17,Likely,No,,NVIDIA V100,1.0,0.046,0.023,0.0115
+True-Regularization+Finetune+Dynamic-Eval,"Mobvoi,Williams College",2019-04-08,2019.25,7000000.0,,Confident,No,,,,0.014,0.007,0.0035
+Cross-lingual alignment,"Tel Aviv University,Massachusetts Institute of Technology (MIT)",2019-04-04,2019.25,,2.56e+18,Speculative,Yes,,NVIDIA GeForce GTX 1080 Ti,,,,
+SciBERT,Allen Institute for AI,2019-03-26,2019.1666666666667,110000000.0,8.926848e+19,Confident,Yes,,Google TPU v3,4.0,0.22,0.11,0.055
+NMT Transformer 437M,"Google,Bar-Ilan University",2019-02-28,2019.0833333333333,437700000.0,,Confident,No,,,,0.8754,0.4377,0.21885
+KataGo,Jane Street,2019-02-27,2019.0833333333333,2500000.0,2.32e+19,Speculative,Yes,,NVIDIA Tesla V100 DGXS 16 GB,,0.005,0.0025,0.00125
+GPT-2 (1.5B),OpenAI,2019-02-14,2019.0833333333333,1500000000.0,1.920000000001e+21,Speculative,Yes,,Google TPU v3,,3.0,1.5,0.75
+SDE,"Carnegie Mellon University (CMU),Google Brain,Monash University",2019-02-09,2019.0833333333333,,,Unknown,No,,,,,,
+Hanabi 4 player,"DeepMind,University of Oxford,Carnegie Mellon University (CMU),Google Brain",2019-02-01,2019.0833333333333,764000.0,4.3e+18,Confident,No,,NVIDIA V100,,0.001528,0.000764,0.000382
+MT-DNN,Microsoft,2019-01-31,2019.0,330000000.0,,Confident,Yes,,,,0.66,0.33,0.165
+Transformer-XL (257M),"Carnegie Mellon University (CMU),Google Brain",2019-01-09,2019.0,256999999.99999997,3.7832771e+20,Speculative,Yes,,Google TPU v3,32.0,0.5139999999999999,0.25699999999999995,0.12849999999999998
+Transformer ELMo,"Allen Institute for AI,University of Washington",2019-01-01,2019.0,56000000.0,,Confident,No,,,,0.112,0.056,0.028
+StyleGAN,Nvidia,2018-12-12,2018.9166666666667,26200000.0,3.93e+16,Confident,Yes,,NVIDIA V100,8.0,0.0524,0.0262,0.0131
+SPN (ImageNet 128),"Google Brain,DeepMind",2018-12-04,2018.9166666666667,250000000.0,,Confident,No,,Google TPU v3,,0.5,0.25,0.125
+GPipe (Transformer),Google,2018-11-16,2018.8333333333333,6000000000.0,,Likely,,,,,12.0,6.0,3.0
+Multi-cell LSTM,University of Hyderabad,2018-11-15,2018.8333333333333,7200000.0,2006640000000000.0,Likely,No,,,,0.0144,0.0072,0.0036
+Fine-tuned-AWD-LSTM-DOC (fin),Samsung R&D Institute Russia,2018-11-12,2018.8333333333333,46000000.0,5.188e+16,Confident,No,,,,0.092,0.046,0.023
+Mesh-TensorFlow Transformer 4.9B (language),Google Brain,2018-11-05,2018.8333333333333,4900000000.0,1.617408e+20,Confident,No,,Google TPU v2,256.0,9.8,4.9,2.45
+Mesh-TensorFlow Transformer 2.9B (translation),Google Brain,2018-11-05,2018.8333333333333,2900000000.0,6.84288e+19,Likely,No,,Google TPU v2,64.0,5.8,2.9,1.45
+MemoReader,"Samsung,Korea University",2018-10-31,2018.75,,,Confident,No,,NVIDIA M40,,,,
+TrellisNet,"Carnegie Mellon University (CMU),Bosch Center for Artificial Intelligence,Intel Labs",2018-10-15,2018.75,180000000.0,2.78e+18,Confident,No,,,,0.36,0.18,0.09
+MetaMimic,Google,2018-10-11,2018.75,22000000.0,,,,,,,0.044,0.022,0.011
+BERT-Large,Google,2018-10-11,2018.75,340000000.0,2.85e+20,Confident,Yes,,Google TPU v2,64.0,0.68,0.34,0.17
+Transformer (Adaptive Input Embeddings) WT103,Facebook AI Research,2018-09-28,2018.6666666666667,247000000.0,4.47e+19,Confident,Yes,,NVIDIA V100,8.0,0.494,0.247,0.1235
+LSTM+NeuralCache,"KU Leuven,ESAT - PSI,Apple",2018-09-24,2018.6666666666667,2100000.0,982800000000000.0,Likely,No,,,,0.0042,0.0021,0.00105
+"AWD-LSTM-MoS + dynamic evaluation (WT2, 2018)","Peking University,Microsoft Research Asia",2018-09-18,2018.6666666666667,35000000.0,,Confident,No,,,,0.07,0.035,0.0175
+Transformer + Simple Recurrent Unit,"ASAPP,Cornell University,Google,Princeton University",2018-09-17,2018.6666666666667,90000000.0,1.1e+19,Confident,No,,NVIDIA V100,8.0,0.18,0.09,0.045
+NetSurfP-2.0,"Technical University of Denmark,University of Copenhagen,Universidad Nacional de San Martín,AIMST University",2018-09-10,2018.6666666666667,,,Unknown,No,,,,,,
+(ensemble): AWD-LSTM-DOC (fin) × 5 (WT2),"NTT Communication Science Laboratories,Tohoku University",2018-08-30,2018.5833333333333,185000000.0,6.66e+17,Confident,Yes,,,,0.37,0.185,0.0925
+Big Transformer for Back-Translation,"Facebook AI Research,Google Brain",2018-08-28,2018.5833333333333,,4.7808e+20,Likely,Yes,,NVIDIA Tesla V100 DGXS 16 GB,128.0,,,
+AWD-LSTM-MoS+PDR + dynamic evaluation (WT2),IBM,2018-08-14,2018.5833333333333,35000000.0,,Confident,No,,,,0.07,0.035,0.0175
+Big-Little Net (speech),IBM,2018-07-10,2018.5,3320000.0,4.290048e+17,Speculative,Yes,,,,0.00664,0.00332,0.00166
+Big-Little Net,IBM,2018-07-10,2018.5,77360000.0,2.46048e+17,Likely,Yes,,NVIDIA Tesla K80,,0.15472,0.07736,0.03868
+FTW (For The Win),DeepMind,2018-07-03,2018.5,126001330.0,3.49e+19,Speculative,No,,,,0.25200266,0.12600133,0.063000665
+MobileNetV2,Google,2018-06-18,2018.4166666666667,3400000.0,,,,,,,0.0068,0.0034,0.0017
+Relational Memory Core,"DeepMind,University College London (UCL)",2018-06-05,2018.4166666666667,,,Confident,No,,,,,,
+GPT-1,OpenAI,2018-06-01,2018.4166666666667,117000000.0,1.7578125e+19,Likely,Yes,,NVIDIA Quadro P600,8.0,0.234,0.117,0.0585
+aLSTM(depth-2)+RecurrentPolicy (WT2),"University of Manchester,Alan Turing Institute",2018-05-22,2018.3333333333333,32000000.0,7.296e+16,Confident,No,,,,0.064,0.032,0.016
+Dropout-LSTM+Noise(Bernoulli) (WT2),"Columbia University,New York University (NYU),Princeton University",2018-05-03,2018.3333333333333,51000000.0,1.27e+17,Likely,No,,,,0.102,0.051,0.0255
+ResNeXt-101 32x48d,Facebook,2018-05-02,2018.3333333333333,829000000.0,8.74395e+21,Confident,Yes,True,NVIDIA V100,336.0,1.658,0.829,0.4145
+YOLOv3,University of Washington,2018-04-08,2018.25,56933216.0,1.3416380824e+19,Likely,No,,"NVIDIA M40,NVIDIA GeForce GTX TITAN X",,0.113866432,0.056933216,0.028466608
+4 layer QRNN (h=2500),Salesforce Research,2018-03-22,2018.1666666666667,151000000.0,5.9158815e+17,Likely,No,,NVIDIA Quadro GP100,1.0,0.302,0.151,0.0755
+Chinese - English translation,Microsoft,2018-03-01,2018.1666666666667,,,Unknown,,,,,,,
+TCN (P-MNIST),"Carnegie Mellon University (CMU),Intel Labs",2018-02-15,2018.0833333333333,42000.0,,Confident,,,,,8.4e-05,4.2e-05,2.1e-05
+DeepLabV3+,Google,2018-02-07,2018.0833333333333,,,Unknown,,,,,,,
+IMPALA,DeepMind,2018-02-05,2018.0833333333333,1600000.0,1.68e+20,Confident,No,,NVIDIA P100,1.0,0.0032,0.0016,0.0008
+QRNN,Salesforce Research,2018-02-01,2018.0833333333333,135000000.0,6.8866472e+17,Likely,No,,NVIDIA V100,,0.27,0.135,0.0675
+ELMo,"University of Washington,Allen Institute for AI",2018-02-01,2018.0833333333333,94000000.0,3300100000000010.0,Speculative,,,,,0.188,0.094,0.047
+T-DMCA,Google Brain,2018-01-30,2018.0,,,Likely,No,,NVIDIA P100 PCIe 16GB,,,,
+AlphaZero,DeepMind,2017-12-05,2017.9166666666667,,1.0600000001e+20,Likely,No,,"Google TPU v2,Google TPU v1",5064.0,,,
+DL scaling speech,Baidu,2017-12-01,2017.9166666666667,193000000.0,,Likely,No,,,,0.386,0.193,0.0965
+DL scaling LM,Baidu,2017-12-01,2017.9166666666667,177000000.0,,Speculative,No,,,,0.354,0.177,0.0885
+DL scaling Image,Baidu,2017-12-01,2017.9166666666667,121000000.0,,Confident,No,,,,0.242,0.121,0.0605
+TriNet,"Visual Computing Institute,RWTH Aachen University",2017-11-21,2017.8333333333333,,,Unknown,,,,,,,
+"AWD-LSTM-MoS + dynamic evaluation (WT2, 2017)",Carnegie Mellon University (CMU),2017-11-10,2017.8333333333333,35000000.0,3.36e+18,Likely,No,,,,0.07,0.035,0.0175
+VQ-VAE,DeepMind,2017-11-02,2017.8333333333333,,,Unknown,No,,,,,,
+Fraternal dropout + AWD-LSTM 3-layer (WT2),"Jagiellonian University,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms),University of Montreal / Université de Montréal",2017-10-31,2017.75,34000000.0,3.06e+17,Likely,No,,,,0.068,0.034,0.017
+DCN+,Salesforce Research,2017-10-31,2017.75,,,Confident,No,,,,,,
+S-Norm,"University of Washington,Allen Institute for AI",2017-10-29,2017.75,,,Confident,,,,,,,
+PhraseCond,"Carnegie Mellon University (CMU),University of Pittsburgh",2017-10-28,2017.75,,,Confident,,,,,,,
+ProgressiveGAN,Nvidia,2017-10-27,2017.75,,,Unknown,,,,,,,
+AlphaGo Master,DeepMind,2017-10-19,2017.75,,3.4100000001e+20,Likely,No,,Google TPU v1,,,,
+AlphaGo Zero,DeepMind,2017-10-18,2017.75,46400244.0,6.49439910290227e+20,Confident,No,True,Google TPU v1,,0.092800488,0.046400244,0.023200122
+Rainbow DQN,DeepMind,2017-10-06,2017.75,,,Unknown,No,,,1.0,,,
+AWD-LSTM+WT+Cache+IOG (WT2),NTT Communication Science Laboratories,2017-09-26,2017.6666666666667,53000000.0,3180000000000000.0,Confident,No,,,,0.106,0.053,0.0265
+LSTM + dynamic eval,University of Edinburgh,2017-09-21,2017.6666666666667,50000000.0,,Likely,No,,,,0.1,0.05,0.025
+ISS,"Duke University,Microsoft",2017-09-15,2017.6666666666667,11100000.000000002,3400000000000000.0,Confident,No,,,,0.022200000000000004,0.011100000000000002,0.005550000000000001
+PyramidNet,Korea Advanced Institute of Science and Technology (KAIST),2017-09-06,2017.6666666666667,26000000.0,2340000000000000.0,Likely,Yes,,,,0.052,0.026,0.013
+SENet (ImageNet),"Chinese Academy of Sciences,University of Oxford",2017-09-05,2017.6666666666667,28100000.0,,,,,,,0.0562,0.0281,0.01405
+GL-LWGC-AWD-MoS-LSTM + dynamic evaluation (WT2),Ben-Gurion University of the Negev,2017-08-29,2017.5833333333333,38000000.0,4.56e+17,Confident,No,,,,0.076,0.038,0.019
+Libratus,Carnegie Mellon University (CMU),2017-08-19,2017.5833333333333,,5.51e+20,Likely,No,,,,,,
+NeuMF (Pinterest),"Shandong University,Texas A&M,National University of Singapore,Columbia University",2017-08-16,2017.5833333333333,,,Unknown,,,,,,,
+EI-REHN-1000D,Korea Advanced Institute of Science and Technology (KAIST),2017-08-14,2017.5833333333333,19000000.0,1.06e+16,Confident,No,,,,0.038,0.019,0.0095
+OpenAI TI7 DOTA 1v1,OpenAI,2017-08-11,2017.5833333333333,,6.046095222592002e+20,Confident,,True,,,,,
+RetinaNet-R101,Facebook AI Research,2017-08-07,2017.5833333333333,53000000.0,2.065392e+18,Confident,,,NVIDIA M40,8.0,0.106,0.053,0.0265
+RetinaNet-R50,Facebook AI Research,2017-08-07,2017.5833333333333,34000000.0,,,,,,,0.068,0.034,0.017
+AWD-LSTM - 3-layer LSTM (tied) + continuous cache pointer (WT2),Salesforce Research,2017-08-07,2017.5833333333333,33000000.0,2.97e+17,Confident,No,,,,0.066,0.033,0.0165
+GSM,"Peking University,Microsoft Research",2017-07-30,2017.5,,,Likely,,,,,,,
+ConvS2S (ensemble of 8 models),Meta AI,2017-07-25,2017.5,,5.64e+19,Likely,,,NVIDIA M40,,,,
+PSPNet,Chinese University of Hong Kong (CUHK),2017-07-21,2017.5,,,Unknown,,,,,,,
+NASNet-A,Google Brain,2017-07-21,2017.5,89000000.0,,,,,,,0.178,0.089,0.0445
+AWD-LSTM,"DeepMind,University of Oxford",2017-07-18,2017.5,24000000.0,,Confident,No,,,,0.048,0.024,0.012
+JFT,"Google Research,Carnegie Mellon University (CMU)",2017-07-10,2017.5,44654504.0,8.43e+20,Confident,,True,NVIDIA Tesla K80,50.0,0.089309008,0.044654504,0.022327252
+DeepLoc,"Technical University of Denmark,University of Copenhagen",2017-07-07,2017.5,,5.781024e+17,Likely,No,,NVIDIA GeForce GTX TITAN X,1.0,,,
+ShuffleNet v1,Megvii Inc,2017-07-03,2017.5,2430000.0,,,,,,,0.00486,0.00243,0.001215
+NoisyNet-Dueling,DeepMind,2017-06-30,2017.4166666666667,,,Unknown,No,,,,,,
+DeepLabV3,Google,2017-06-17,2017.4166666666667,,,Unknown,,,,,,,
+HRA,"Maluuba,Microsoft",2017-06-13,2017.4166666666667,,,Unknown,,,,,,,
+Transformer,"Google Research,Google Brain",2017-06-12,2017.4166666666667,213000000.0,7.4245248e+18,Confident,No,,NVIDIA P100,8.0,0.426,0.213,0.1065
+EDSR,Seoul National University,2017-06-10,2017.4166666666667,,,Unknown,,,,,,,
+Reading Twice for NLU,DeepMind,2017-06-08,2017.4166666666667,,,Unknown,,,,,,,
+PointNet++,Stanford University,2017-06-07,2017.4166666666667,,,Unknown,,,,,,,
+Inflated 3D ConvNet,"DeepMind,University of Oxford",2017-06-01,2017.4166666666667,,,Unknown,,,,,,,
+SRGAN,Twitter,2017-05-25,2017.3333333333333,,,Unknown,No,,,,,,
+Mnemonic Reader,"Fudan University,Microsoft Research",2017-05-08,2017.3333333333333,,,Confident,,,,,,,
+DeepLab (2017),"Johns Hopkins University,Google,University College London (UCL)",2017-04-27,2017.25,,,Unknown,,,,,,,
+MobileNet,Google,2017-04-17,2017.25,4200000.0,,,,,,,0.0084,0.0042,0.0021
+WGAN-GP,"Courant Institute of Mathematical Sciences,Mila - Quebec AI (originally Montreal Institute for Learning Algorithms)",2017-03-31,2017.1666666666667,,,Unknown,No,,,,,,
+Mask R-CNN,Facebook AI Research,2017-03-30,2017.1666666666667,,,Unknown,,,,,,,
+Prototypical networks,"University of Toronto,Twitter",2017-03-15,2017.1666666666667,,,Unknown,,,,,,,
+DnCNN,"Harbin Institute of Technology,Hong Kong Polytechnic University,ULSee Inc.,Xi’an Jiaotong University",2017-02-01,2017.0833333333333,,,Unknown,,,,,,,
+MoE-Multi,"Jagiellonian University,Google Brain",2017-01-23,2017.0,8700000000.0,9.393905664e+19,Confident,No,,NVIDIA Tesla K40t,64.0,17.4,8.7,4.35
+OR-WideResNet,"Duke University,University of Chinese Academy of Sciences",2017-01-07,2017.0,18200000.0,,Confident,,,NVIDIA Tesla K80,,0.0364,0.0182,0.0091
+DeepStack,"University of Alberta,Charles University,Czech Technical University",2017-01-06,2017.0,2500000.0,1.446336e+19,Speculative,,,,20.0,0.005,0.0025,0.00125
+YOLOv2,"University of Washington,Allen Institute for AI",2016-12-25,2016.9166666666667,51000000.0,,,Yes,,,,0.102,0.051,0.0255
+EnhanceNet,Max Planck Institute for Intelligent Systems,2016-12-23,2016.9166666666667,814464.0,1.3079231999999998e+17,Confident,Yes,,NVIDIA Tesla K40c,1.0,0.001628928,0.000814464,0.000407232
+3DMM-CNN,University of Southern California,2016-12-15,2016.9166666666667,44500000.0,,Confident,Yes,,NVIDIA GeForce GTX 590,1.0,0.089,0.0445,0.02225
+HR-ResNet101,Carnegie Mellon University (CMU),2016-12-13,2016.9166666666667,44500000.0,7.077e+18,Confident,Yes,,,,0.089,0.0445,0.02225
+GAN-Advancer,OpenAI,2016-12-05,2016.9166666666667,,,Unknown,No,,,,,,
+PointNet,Stanford University,2016-12-02,2016.9166666666667,,,Unknown,,,,,,,
+Elastic weight consolidation,DeepMind,2016-12-02,2016.9166666666667,,,Unknown,,,,,,,
+Image-to-image cGAN,University of California (UC) Berkeley,2016-11-21,2016.8333333333333,,,Unknown,,,,,,,
+PolyNet,Chinese University of Hong Kong (CUHK),2016-11-17,2016.8333333333333,92000000.0,6.4e+19,Likely,,,NVIDIA GeForce GTX TITAN X,32.0,0.184,0.092,0.046
+ResNeXt-101 (64×4d),"University of California San Diego,Facebook",2016-11-16,2016.8333333333333,83000000.0,1.2e+19,Confident,Yes,,,,0.166,0.083,0.0415
+ResNeXt-50,"University of California San Diego,Facebook",2016-11-16,2016.8333333333333,25000000.0,,Likely,Yes,,,,0.05,0.025,0.0125
+DAC-CSR,"Jiangnan University,University of Surrey",2016-11-16,2016.8333333333333,,,Confident,No,,,,,,
+DTN (Domain Transfer Network),Facebook AI Research,2016-11-07,2016.8333333333333,,,Unknown,No,,,,,,
+DLDL (PASCAL),University of Oxford,2016-11-06,2016.8333333333333,564000000.0,,Likely,Yes,,NVIDIA Tesla K40c,1.0,1.128,0.564,0.282
+NASv3 (CIFAR-10),Google Brain,2016-11-05,2016.8333333333333,37400000.0,2.2e+21,Likely,,True,,800.0,0.0748,0.0374,0.0187
+NAS with base 8 and shared embeddings,Google Brain,2016-11-05,2016.8333333333333,54000000.0,1.05e+16,Confident,No,,,,0.108,0.054,0.027
+BIDAF,"University of Washington,Allen Institute for AI",2016-11-05,2016.8333333333333,2600000.0,3.4686144e+18,Confident,Yes,,NVIDIA GeForce GTX TITAN X,8.0,0.0052,0.0026,0.0013
+VD-LSTM+REAL Large,"Salesforce Research,Stanford University",2016-11-04,2016.8333333333333,51000000.0,2.13e+16,Confident,No,,,,0.102,0.051,0.0255
+SPIDER2,"Griffith University,University of Iowa,Dezhou University",2016-10-28,2016.75,409536.0,1.822e+16,Likely,Yes,,,,0.000819072,0.000409536,0.000204768
+GAWWN,"University of Michigan,Max Planck Institute for Informatics",2016-10-08,2016.75,,,Confident,No,,,,,,
+Xception,Google,2016-10-07,2016.75,22855952.0,4.36e+20,Confident,,True,NVIDIA Tesla K80,60.0,0.045711904,0.022855952,0.011427976
+Pointer Sentinel-LSTM (medium),"MetaMind Inc,Salesforce",2016-09-26,2016.6666666666667,21000000.0,7490000000000000.0,Confident,No,,,,0.042,0.021,0.0105
+GNMT,Google,2016-09-26,2016.6666666666667,278000000.0,6.620000000001e+21,Likely,No,True,NVIDIA Tesla K80,,0.556,0.278,0.139
+Wide Residual Network,Université Paris-Est,2016-09-19,2016.6666666666667,,,Unknown,,,,,,,
+ResNet-1001,Microsoft,2016-09-17,2016.6666666666667,10200000.0,,,,,,,0.0204,0.0102,0.0051
+ResNet-200,Microsoft Research Asia,2016-09-17,2016.6666666666667,,2.9741645e+19,Speculative,No,,,,,,
+Youtube recommendation model,Google,2016-09-15,2016.6666666666667,,,Unknown,,,,,,,
+WaveNet,Google DeepMind,2016-09-12,2016.6666666666667,,,Unknown,,,,,,,
+MS-ensemble-speech-recognition,Microsoft,2016-09-12,2016.6666666666667,3172117056.0,,Likely,No,,,,6.344234112,3.172117056,1.586058528
+LF-MMI,"Johns Hopkins University,Cornell University",2016-09-08,2016.6666666666667,16600000.0,,Confident,No,,,,0.0332,0.0166,0.0083
+DenseNet-264,"Tsinghua University,Facebook AI Research,Cornell University",2016-08-25,2016.5833333333333,34000000.0,,Confident,Yes,,,,0.068,0.034,0.017
+SimpleNet,"Sensifai,Islamic Azad University,Technicolor R&I,Institute for Research in Fundamental Sciences (IPM)",2016-08-22,2016.5833333333333,5480000.0,,Confident,,,NVIDIA GeForce GTX 980,,0.01096,0.00548,0.00274
+Character-enriched word2vec,Facebook AI Research,2016-07-15,2016.5,,,Unknown,,,,,,,
+CCL,"SenseTime,Chinese University of Hong Kong (CUHK),Chinese Academy of Sciences",2016-06-27,2016.4166666666667,,,Confident,No,,,,,,
+R-FCN,"Tsinghua University,Microsoft Research",2016-06-21,2016.4166666666667,,7.1935776e+17,Confident,,,,,,,
+Segmental RNN,"University of Edinburgh,Carnegie Mellon University (CMU),University of Washington",2016-06-20,2016.4166666666667,,,Unknown,No,,,,,,
+CMS-RCNN,IEEE,2016-06-17,2016.4166666666667,138000000.0,,Likely,No,,,,0.276,0.138,0.069
+PixelCNN,Google DeepMind,2016-06-16,2016.4166666666667,,,Unknown,,,,32.0,,,
+LRR-4X,UC Irvine,2016-05-08,2016.3333333333333,138000000.0,,Likely,Yes,,,1.0,0.276,0.138,0.069
+Gated HORNN (3rd order),York University,2016-04-30,2016.25,8970000.0,,,No,,,,0.01794,0.00897,0.004485
+Dueling DQN,Google DeepMind,2016-04-05,2016.25,1700000.0,,Confident,No,,,,0.0034,0.0017,0.00085
+Template Adaptation,University of Oxford,2016-03-12,2016.1666666666667,138000000.0,,Likely,No,,,,0.276,0.138,0.069
+Named Entity Recognition model,Carnegie Mellon University (CMU),2016-03-04,2016.1666666666667,,9.69408e+16,Confident,,,NVIDIA GeForce GTX TITAN X,1.0,,,
+Double DQN,Google DeepMind,2016-03-02,2016.1666666666667,1500000.0,,Confident,No,,,,0.003,0.0015,0.00075
+SqueezeNet,"DeepScale,University of California (UC) Berkeley,Stanford University",2016-02-24,2016.0833333333333,1200000.0,,,,,,,0.0024,0.0012,0.0006
+Inceptionv4,Google,2016-02-23,2016.0833333333333,43000000.0,,,,,,,0.086,0.043,0.0215
+Inception-ResNet-V2,Google,2016-02-23,2016.0833333333333,56000000.0,,,,,,,0.112,0.056,0.028
+A3C FF hs,"Google,University of Montreal / Université de Montréal",2016-02-04,2016.0833333333333,,,Unknown,,,,,,,
+AlphaGo Lee,DeepMind,2016-01-27,2016.0,,1.9e+21,Speculative,No,True,,,,,
+"Variational (untied weights, MC) LSTM (Large)",University of Cambridge,2015-12-16,2015.9166666666667,66000000.0,5886144000000000.0,Confident,No,,,,0.132,0.066,0.033
+Advantage Learning,Google DeepMind,2015-12-15,2015.9166666666667,,,Unknown,,,,,,,
+ResNet-152 (ImageNet),Microsoft,2015-12-10,2015.9166666666667,60200000.0,1.041408e+19,Confident,,,,,0.1204,0.0602,0.0301
+ResNet-110 (CIFAR-10),Microsoft,2015-12-10,2015.9166666666667,1700000.0,,,,,,,0.0034,0.0017,0.00085
+ResNet-101 (ImageNet),Microsoft,2015-12-10,2015.9166666666667,44500000.0,7.004e+18,Confident,Yes,,,,0.089,0.0445,0.02225
+SSD,,2015-12-08,2015.9166666666667,,,Confident,Yes,,NVIDIA GeForce GTX TITAN X,,,,
+Inception v3,"Google,University College London (UCL)",2015-12-02,2015.9166666666667,23626728.0,1e+20,Likely,,True,,,0.047253456,0.023626728,0.011813364
+Netflix Recommender System,Netflix,2015-12-01,2015.9166666666667,,,Unknown,,,,,,,
+Multi-scale Dilated CNN,"Princeton University,Intel Labs",2015-11-23,2015.8333333333333,,,Unknown,,,,,,,
+3DDFA,"Chinese Academy of Sciences,Michigan State University",2015-11-23,2015.8333333333333,5355584.0,,Confident,No,,,,0.010711168,0.005355584,0.002677792
+SAF R-CNN,"Beijing Institute of Technology,Sun Yat-sen University,Panasonic R&D,National University of Singapore",2015-10-28,2015.75,138000000.0,1.2311081250000001e+19,Likely,No,True,NVIDIA GeForce GTX TITAN X,1.0,0.276,0.138,0.069
+AlphaGo Fan,DeepMind,2015-10-01,2015.75,8209984.0,3.8e+20,Likely,No,True,,,0.016419968,0.008209984,0.004104992
+Deep Deterministic Policy Gradients,Google DeepMind,2015-09-09,2015.6666666666667,,,Unknown,,,,,,,
+BPE,University of Edinburgh,2015-08-31,2015.5833333333333,,,,,,,,,,
+DCNN,"University of Maryland,Rutgers University",2015-08-07,2015.5833333333333,5006000.0,4.8098691e+17,Confident,No,,NVIDIA Tesla K40c,1.0,0.010012,0.005006,0.002503
+Deep CNN + COTS,IEEE,2015-07-26,2015.5,5006000.0,,Confident,No,,NVIDIA Tesla K40c,1.0,0.010012,0.005006,0.002503
+CompACT-Deep,University of California San Diego,2015-07-19,2015.5,,,Unknown,No,,NVIDIA Tesla K40m,1.0,,,
+BatchNorm,Google,2015-06-15,2015.4166666666667,13600000.0,,Confident,,,,,0.0272,0.0136,0.0068
+YOLO,"University of Washington,Allen Institute for AI,Facebook AI Research",2015-06-08,2015.4166666666667,271684800.0,,,,,,,0.5433696,0.2716848,0.1358424
+CFSS,"SenseTime,Chinese University of Hong Kong (CUHK),Shenzhen Institute of Advanced Technology",2015-06-07,2015.4166666666667,17408.0,,Likely,Yes,,,1.0,3.4816e-05,1.7408e-05,8.704e-06
+Faster R-CNN,Microsoft Research,2015-06-04,2015.4166666666667,,,Unknown,Yes,,,,,,
+U-Net,University of Freiburg,2015-05-18,2015.3333333333333,37676160.0,5.0832252e+16,Confident,Yes,,,1.0,0.07535232,0.03767616,0.01883808
+Fast R-CNN,Microsoft Research,2015-04-30,2015.25,,,Unknown,,,,,,,
+TC-DNN-BLSTM-DNN,Carnegie Mellon University (CMU),2015-04-06,2015.25,18413568.0,1.9410191999999997e+17,Confident,No,,NVIDIA Tesla K20m,1.0,0.036827136,0.018413568,0.009206784
+genCNN + dyn eval,"Chinese Academy of Sciences,Huawei Noah's Ark Lab,Dublin City University",2015-03-17,2015.1666666666667,8000000.0,3.4153451e+16,Speculative,No,,NVIDIA Tesla K40s,,0.016,0.008,0.004
+DQN-2015,Google,2015-02-25,2015.0833333333333,1693362.0,,,,,,,0.003386724,0.001693362,0.000846681
+TRPO,University of California (UC) Berkeley,2015-02-19,2015.0833333333333,33500.0,,Confident,No,,,,6.7e-05,3.35e-05,1.675e-05
+"MSRA (C, PReLU)",Microsoft Research,2015-02-06,2015.0833333333333,87048800.0,2.397403008e+19,Confident,,True,NVIDIA Tesla K40t,,0.1740976,0.0870488,0.0435244
+VGG-Face,University of Oxford,2015-01-01,2015.0,138000000.0,,Confident,No,,NVIDIA GeForce GTX Titan Black,4.0,0.276,0.138,0.069
+ADAM (CIFAR-10),"University of Amsterdam,OpenAI,University of Toronto",2014-12-22,2014.9166666666667,2370000.0,624979800000000.0,Confident,No,,,,0.00474,0.00237,0.001185
+Fractional Max-Pooling,University of Warwick,2014-12-18,2014.9166666666667,27000000.0,1e+17,Likely,,,NVIDIA GeForce GTX 780,,0.054,0.027,0.0135
+SNM-skip,Google,2014-12-03,2014.9166666666667,62000000000.0,2.97600000001e+20,Speculative,,True,,,124.0,62.0,31.0
+TA-CNN,Chinese University of Hong Kong (CUHK),2014-11-29,2014.8333333333333,706048.0,1.0854e+16,Likely,No,,,1.0,0.001412096,0.000706048,0.000353024
+Cascaded LNet-ANet,Chinese University of Hong Kong (CUHK),2014-11-28,2014.8333333333333,,,Unknown,,,,,,,
+Fully Convolutional Networks,University of California (UC) Berkeley,2014-11-14,2014.8333333333333,,,Unknown,,,,,,,
+SC-NLM,University of Toronto,2014-11-10,2014.8333333333333,,,Confident,,,,,,,
+LRCN,"UT Austin,University of Massachusetts Lowell,University of California (UC) Berkeley",2014-11-07,2014.8333333333333,142552000.0,,,,,,,0.285104,0.142552,0.071276
+Spatially-Sparse CNN,University of Warwick,2014-09-23,2014.6666666666667,,,Unknown,,,,,,,
+Deeply-supervised nets,Microsoft Research,2014-09-18,2014.6666666666667,,,,,,,,,,
+GoogLeNet / InceptionV1,"Google,University of Michigan,University of North Carolina",2014-09-17,2014.6666666666667,6797700.0,1.51e+18,Confident,,,,,0.0135954,0.0067977,0.00339885
+SPN-4+KN5,"Singapore University of Technology & Design,DSO National Laboratories",2014-09-14,2014.6666666666667,5000000.0,4.4e+16,Likely,No,,NVIDIA Tesla C2075,1.0,0.01,0.005,0.0025
+Seq2Seq LSTM,Google,2014-09-10,2014.6666666666667,1920000000.0,5.6e+19,Confident,,True,,,3.84,1.92,0.96
+VGG19,University of Oxford,2014-09-04,2014.6666666666667,144000000.0,1.1e+19,Likely,,True,,,0.288,0.144,0.072
+VGG16,University of Oxford,2014-09-04,2014.6666666666667,138000000.0,1.2291e+19,Confident,,True,NVIDIA GeForce GTX Titan Black,4.0,0.276,0.138,0.069
+RNNsearch-50*,"Jacobs University Bremen,University of Montreal / Université de Montréal",2014-09-01,2014.6666666666667,,1.5552e+18,Confident,,True,NVIDIA Quadro K6000,,,,
+NPD,IEEE,2014-08-06,2014.5833333333333,313856.0,,Confident,Yes,,,,0.000627712,0.000313856,0.000156928
+ACF-WIDER,Chinese Academy of Sciences,2014-07-15,2014.5,6144.0,76380000000000.0,Confident,No,,,1.0,1.2288e-05,6.144e-06,3.072e-06
+SmooCT,University College London (UCL),2014-07-01,2014.5,,6.9e+16,Likely,,,,,,,
+Multiresolution CNN,"Google,Stanford University",2014-06-23,2014.4166666666667,126125568.0,,,,,,,0.252251136,0.126125568,0.063062784
+DeepFace,"Tel Aviv University,Facebook",2014-06-23,2014.4166666666667,,,Unknown,,,,,,,
+RNN-WER,"DeepMind,University of Toronto",2014-06-22,2014.4166666666667,26500000.0,,Likely,,,,,0.053,0.0265,0.01325
+Fragment embedding,Stanford University,2014-06-21,2014.4166666666667,144496000.0,,Likely,,,,,0.288992,0.144496,0.072248
+SPPNet,"Microsoft,Xi’an Jiaotong University,University of Science and Technology of China (USTC)",2014-06-18,2014.4166666666667,,3.411072e+18,Confident,,True,NVIDIA GeForce GTX TITAN,,,,
+GANs,University of Montreal / Université de Montréal,2014-06-10,2014.4166666666667,,5.184e+17,Speculative,,,,,,,
+Two-stream ConvNets for action recognition,University of Oxford,2014-06-09,2014.4166666666667,,,Unknown,,,,,,,
+GRUs,"University of Montreal / Université de Montréal,Jacobs University,University of Maine",2014-06-03,2014.4166666666667,,,Unknown,,,,,,,
+Dropout: SVHN,University of Toronto,2014-06-01,2014.4166666666667,47795232.0,,Confident,No,,,,0.095590464,0.047795232,0.023897616
+AdaRNN,Beihang University,2014-06-01,2014.4166666666667,13040.0,,Confident,,,,,2.608e-05,1.304e-05,6.52e-06
+Paragraph Vector,Google,2014-05-14,2014.3333333333333,32000000.0,,Confident,,,,,0.064,0.032,0.016
+HyperNEAT,University of Texas at Austin,2014-03-05,2014.1666666666667,239712.0,,,,,,,0.000479424,0.000239712,0.000119856
+GloVe (32B),Stanford University,2014-01-01,2014.0,120000000.0,,,,,,,0.24,0.12,0.06
+GloVe (6B),Stanford University,2014-01-01,2014.0,120000000.0,,,,,,,0.24,0.12,0.06
+OverFeat,New York University (NYU),2013-12-21,2013.9166666666667,144000000.0,,Confident,,,NVIDIA Tesla K20X,,0.288,0.144,0.072
+Image generation,University of Amsterdam,2013-12-20,2013.9166666666667,784000.0,475200000000000.0,Confident,,,,,0.001568,0.000784,0.000392
+DQN,DeepMind,2013-12-19,2013.9166666666667,836096.0,2846883840000000.0,Confident,,,,,0.001672192,0.000836096,0.000418048
+Network in Network,National University of Singapore,2013-12-16,2013.9166666666667,,,Unknown,,,,,,,
+RNN for 1B words,Google,2013-12-11,2013.9166666666667,20000000000.0,,Speculative,,,,24.0,40.0,20.0,10.0
+TransE,"Universite de Technologie de Compiègne – CNRS,Google",2013-12-05,2013.9166666666667,942000000.0,1.340928e+18,Speculative,,True,,,1.884,0.942,0.471
+DeViSE,Google,2013-12-05,2013.9166666666667,,,Confident,,,,,,,
+Visualizing CNNs,New York University (NYU),2013-11-12,2013.8333333333333,,5.32e+17,Confident,,True,NVIDIA GeForce GTX 580,,,,
+R-CNN (T-net),University of California (UC) Berkeley,2013-11-11,2013.8333333333333,69003872.0,,,,,,,0.138007744,0.069003872,0.034501936
+Word2Vec (small),Google,2013-10-16,2013.75,207600000.0,,,,,,,0.4152,0.2076,0.1038
+Word2Vec (large),Google,2013-10-16,2013.75,692000000.0,3.888e+16,Likely,,,,,1.384,0.692,0.346
+RNTN,Stanford University,2013-10-01,2013.75,,1.422e+16,Likely,No,,,,,,
+RCTM,University of Oxford,2013-10-01,2013.75,,9331200000000000.0,Likely,,,,3.0,,,
+Hierarchical Scene Labeling (Stanford Background),New York University (NYU),2013-08-01,2013.5833333333333,51609600.0,2.3774688e+17,Confident,No,,,1.0,0.1032192,0.0516096,0.0258048
+ReLU-Speech,"Google,University of Toronto,New York University (NYU)",2013-05-26,2013.3333333333333,101706240.0,1.2773376e+17,Likely,,,,,0.20341248,0.10170624,0.05085312
+Multilingual DNN,Google,2013-05-26,2013.3333333333333,206899200.0,,Confident,,,,,0.4137984,0.2068992,0.1034496
+Selective Search,"University of Trento,University of Amsterdam",2013-04-02,2013.25,,,Unknown,,,,,,,
+PreTrans-3L-250H,University of Toronto,2013-03-22,2013.1666666666667,43000000.0,,,,,,,0.086,0.043,0.0215
+DistBelief NNLM,Google,2013-01-16,2013.0,,2.612736e+18,Likely,,True,,180.0,,,
+DNN EM segmentation,"IDSIA,SUPSI",2012-12-03,2012.9166666666667,218896.0,4.78e+17,Confident,No,True,NVIDIA GeForce GTX 580,4.0,0.000437792,0.000218896,0.000109448
+DistBelief Vision,Google,2012-12-03,2012.9166666666667,1700000000.0,,Likely,,,,,3.4,1.7,0.85
+DistBelief Speech,Google,2012-12-03,2012.9166666666667,47185920.0,3.114e+17,Speculative,,,,,0.09437184,0.04718592,0.02359296
+Bayesian automated hyperparameter tuning,"University of Toronto,University of Sherbrooke,Harvard University",2012-12-02,2012.9166666666667,,,Unknown,,,,,,,
+RNN+LDA+KN5+cache,"Microsoft,Brno University of Technology",2012-12-01,2012.9166666666667,9000000.0,,,No,,,,0.018,0.009,0.0045
+AlexNet,University of Toronto,2012-09-30,2012.6666666666667,60000000.0,4.7e+17,Confident,,True,NVIDIA GeForce GTX 580,,0.12,0.06,0.03
+LSTM LM,RWTH Aachen University,2012-09-09,2012.6666666666667,102720000.0,1.66e+16,Speculative,,,,,0.20544,0.10272,0.05136
+Context-dependent RNN,"Microsoft Research,Brno University of Technology",2012-07-27,2012.5,,,Unknown,,,,,,,
+Unsupervised High-level Feature Learner,Google,2012-07-12,2012.5,1000000000.0,6e+17,Likely,,True,,,2.0,1.0,0.5
+Dropout (TIMIT),University of Toronto,2012-06-03,2012.4166666666667,48840185.0,,,No,,NVIDIA GeForce GTX 580,,0.09768037,0.048840185,0.0244200925
+Dropout (MNIST),University of Toronto,2012-06-03,2012.4166666666667,5594010.0,6039370800000000.0,Confident,No,,NVIDIA GeForce GTX 580,,0.01118802,0.00559401,0.002797005
+Dropout (ImageNet),University of Toronto,2012-06-03,2012.4166666666667,,2.731968e+17,Confident,No,True,NVIDIA GeForce GTX 580,,,,
+Dropout (CIFAR),University of Toronto,2012-06-03,2012.4166666666667,,4268700000000000.0,Confident,No,,NVIDIA GeForce GTX 580,,,,
+NLP from scratch,"NEC Laboratories,Princeton University",2011-11-08,2011.8333333333333,5000000.0,,,,,,,0.01,0.005,0.0025
+CNN committee (traffic sign),IDSIA,2011-10-03,2011.75,1388800.0,991981425600000.0,Likely,No,,"NVIDIA GeForce GTX 580,NVIDIA GeForce GTX 480",4.0,0.0027776,0.0013888,0.0006944
+Adaptive Subgrad,"Technion - Israel Institute of Technology,Google,University of California (UC) Berkeley",2011-10-03,2011.75,,,Unknown,,,,,,,
+CNN Committee (NIST),IDSIA,2011-09-18,2011.6666666666667,128420.0,2.6e+16,Likely,No,,"NVIDIA GeForce GTX 580,NVIDIA GeForce GTX 480",4.0,0.00025684,0.00012842,6.421e-05
+CNN Committee (MNIST),IDSIA,2011-09-18,2011.6666666666667,120620.0,5.2e+16,Likely,No,True,"NVIDIA GeForce GTX 580,NVIDIA GeForce GTX 480",4.0,0.00024124,0.00012062,6.031e-05
+High Performance CNN (NORB),"IDSIA,SUPSI",2011-07-16,2011.5,4878300.0,2.57985e+16,Likely,No,,"NVIDIA GeForce GTX 480,NVIDIA GeForce GTX 580",4.0,0.0097566,0.0048783,0.00243915
+Recursive Neural Network,Stanford University,2011-06-28,2011.4166666666667,,,Confident,,,,,,,
+Vector Space Model,Stanford University,2011-06-19,2011.4166666666667,255000.0,,Confident,,,,,0.00051,0.000255,0.0001275
+Cross-Lingual POS Tagger,"Carnegie Mellon University (CMU),Google Research",2011-06-19,2011.4166666666667,,,Unknown,,,,,,,
+Deep Autoencoders,University of Toronto,2011-04-29,2011.25,139808256.0,3.672864e+16,Confident,,True,NVIDIA GeForce GTX 285,1.0,0.279616512,0.139808256,0.069904128
+Deep rectifier networks,University of Montreal / Université de Montréal,2011-04-13,2011.25,,,Unknown,,,,,,,
+YouTube Video Recommendation System,Google,2010-09-26,2010.6666666666667,,,,,,,,,,
+RNN LM,Johns Hopkins University,2010-09-26,2010.6666666666667,70265000.0,5.396e+16,Speculative,,True,,,0.14053,0.070265,0.0351325
+Pooling CNN (NORB),University of Bonn,2010-09-15,2010.6666666666667,268664.0,1456277227200000.0,Confident,No,,,,0.000537328,0.000268664,0.000134332
+Pooling CNN (Caltech 101),University of Bonn,2010-09-15,2010.6666666666667,294912.0,1221124128768000.0,Confident,No,,,,0.000589824,0.000294912,0.000147456
+ReLU (NORB),University of Toronto,2010-06-15,2010.4166666666667,16210006.0,,,,,,,0.032420012,0.016210006,0.008105003
+ReLU (LFW),University of Toronto,2010-06-15,2010.4166666666667,,,Unknown,,,,,,,
+iCCCP,Massachusetts Institute of Technology (MIT),2010-06-13,2010.4166666666667,,1080000000000000.0,Confident,No,,,1.0,,,
+Feedforward NN,University of Montreal / Université de Montréal,2010-05-13,2010.3333333333333,7082000.0,350000000000000.0,Confident,,,,,0.014164,0.007082,0.003541
+Stacked Denoising Autoencoders,"University of Montreal / Université de Montréal,University of Toronto",2010-01-03,2010.0,,,Unknown,,,,,,,
+Super-vector coding,"University of Illinois Urbana-Champaign (UIUC),NEC Laboratories,Rutgers University",2010-01-01,2010.0,1025.0,,Speculative,,,,,2.05e-06,1.025e-06,5.125e-07
+LCNP NORB,,2009-11-22,2009.8333333333333,16818176.0,2452090060800000.0,Confident,,,,,0.033636352,0.016818176,0.008409088
+LCNP MNIST,,2009-11-22,2009.8333333333333,11616256.0,4181852160000000.0,Confident,,True,,,0.023232512,0.011616256,0.005808128
+LCNP LabelMe,University of Bonn,2009-11-22,2009.8333333333333,13729792.0,3295150080000000.0,Confident,,True,,,0.027459584,0.013729792,0.006864896
+BellKor 2007,AT&T,2009-09-21,2009.6666666666667,,,,,,,,,,
+Two Stage Feature Extraction (MNIST),New York University (NYU),2009-09-01,2009.6666666666667,258800.0,20754000000000.0,Confident,No,,,,0.0005176,0.0002588,0.0001294
+MatrixFac for Recommenders,"Yahoo Research,AT&T",2009-08-07,2009.5833333333333,,,,,,,,,,
+Pragmatic Theory solution (Netflix 2009),Pragmatic Theory Inc.,2009-08-01,2009.5833333333333,,,Unknown,,,,,,,
+BigChaos OptiBlend,AT&T,2009-08-01,2009.5833333333333,,,,,,,,,,
+BellKor 2009,AT&T,2009-08-01,2009.5833333333333,,,,,,,,,,
+BellKor 2008,AT&T,2009-08-01,2009.5833333333333,,,,,,,,,,
+GPU DBNs,Stanford University,2009-06-15,2009.4166666666667,100000000.0,1000000000000000.0,Confident,,,,,0.2,0.1,0.05
+RBM Image Classifier,University of Toronto,2009-04-08,2009.25,80000000.0,,Likely,,,,,0.16,0.08,0.04
+BP-DBN,University of Toronto,2009-01-01,2009.0,18030592.0,,Confident,No,,NVIDIA Tesla S1070,1.0,0.036061184,0.018030592,0.009015296
+GNN,University of Siena,2008-12-09,2008.9166666666667,30.0,1614600000.0,Confident,Yes,,,1.0,6e-08,3e-08,1.5e-08
+HLBL,University of Toronto,2008-12-08,2008.9166666666667,1846400.0,,Confident,,,,,0.0036928,0.0018464,0.0009232
+BigChaos 2008,AT&T,2008-11-25,2008.8333333333333,,,,,,,,,,
+Sparse digit recognition SVM,University of Lubeck,2008-11-19,2008.8333333333333,,,Unknown,,,,,,,
+Denoising Autoencoders,University of Montreal / Université de Montréal,2008-07-05,2008.5,,,Unknown,,,,,,,
+Deep Multitask NLP Network,NEC Laboratories,2008-07-05,2008.5,1500000.0,,Speculative,,,,,0.003,0.0015,0.00075
+BLSTM for handwriting (2),"University of Bern,IDSIA,Technical University of Munich",2007-12-03,2007.9166666666667,100881.0,,,,,,,0.000201762,0.000100881,5.04405e-05
+Enhanced Neighborhood-Based Filtering,AT&T,2007-10-28,2007.75,,,Unknown,,,,,,,
+BLSTM for handwriting (1),"University of Bern,IDSIA,Technical University of Munich",2007-09-23,2007.6666666666667,,,Unknown,,,,,,,
+SB-LM,Google,2007-06-22,2007.4166666666667,300000000000.0,1.4494464e+18,Likely,,True,,1500.0,600.0,300.0,150.0
+KN-LM,Google,2007-06-22,2007.4166666666667,21000000000.0,7.7303808e+17,Likely,,True,,400.0,42.0,21.0,10.5
+λ-WASP,UT Austin,2007-06-01,2007.4166666666667,,,,,,,,,,
+Greedy layer-wise DNN training,University of Montreal / Université de Montréal,2006-12-04,2006.9166666666667,,,Unknown,,,,,,,
+Local Binary Patterns for facial recognition,"University of Oulu,IEEE",2006-12-01,2006.9166666666667,,,Unknown,,,,,,,
+Dimensionality Reduction,University of Toronto,2006-07-18,2006.5,3800000.0,,,,,,,0.0076,0.0038,0.0019
+Deep Belief Nets,"University of Toronto,National University of Singapore",2006-07-18,2006.5,1600000.0,,,,,,,0.0032,0.0016,0.0008
+SVM-CNN,New York University (NYU),2006-06-17,2006.4166666666667,90857.0,745200000000000.0,Confident,No,True,,1.0,0.000181714,9.0857e-05,4.54285e-05
+Spatial Pyramid Matching,"INRIA,University of Illinois Urbana-Champaign (UIUC),Ecole Normale Supèrieure",2006-06-17,2006.4166666666667,,,Unknown,,,,,,,
+Crazy Stone,INRIA,2006-05-29,2006.3333333333333,,,Unknown,No,,,,,,
+FAST,University of Cambridge,2006-05-07,2006.3333333333333,,,Unknown,,,,,,,
+TFE SVM,"Centre de Recherche en Automatique de Nancy (CRAN),CENPARMI",2006-02-02,2006.0833333333333,,,Unknown,,,,,,,
+RankNet,"Microsoft Research,Microsoft",2005-08-07,2005.5833333333333,5711.0,3482081588304.0,Confident,No,,,,1.1422e-05,5.711e-06,2.8555e-06
+Histograms of Oriented Gradients,INRIA,2005-06-25,2005.4166666666667,,,,,,,,,,
+Hierarchical LM,,2005-01-06,2005.0,,115848000000000.0,Confident,,True,,1.0,,,
+LMICA,,2004-12-01,2004.9166666666667,4096000.0,2782080000000000.0,Confident,,True,,,0.008192,0.004096,0.002048
+Invariant CNN,New York University (NYU),2004-06-27,2004.4166666666667,90575.0,974230000000.0,Confident,,,,,0.00018115,9.0575e-05,4.52875e-05
+NPLM (Brown),University of Montreal / Université de Montréal,2003-03-15,2003.1666666666667,4124233.0,132076260000000.0,Confident,,True,,,0.008248466,0.004124233,0.0020621165
+NPLM (AP News),University of Montreal / Université de Montréal,2003-03-15,2003.1666666666667,11904264.0,1666869200000000.0,Confident,,True,,,0.023808528,0.011904264,0.005952132
+LDA,Stanford University,2003-02-02,2003.0833333333333,,,Unknown,,,,,,,
+Statistical Shape Constellations,California Institute of Technology,2003-01-01,2003.0,,,Unknown,,,,,,,
+Thumbs Up?,"Cornell University,IBM",2002-05-28,2002.3333333333333,,,,,,,,,,
+Decision tree (classification),"Mitsubishi Electric Research Labs,Compaq CRL",2001-12-08,2001.9166666666667,12000.0,63000000000000.0,Likely,,True,,,2.4e-05,1.2e-05,6e-06
+Gradient Boosting Machine,Stanford University,2001-10-01,2001.75,,,Unknown,,,,,,,
+Immediate trihead,Brown University,2001-07-06,2001.5,,,Unknown,,,,,,,
+PoE MNIST,University College London (UCL),2000-11-28,2000.8333333333333,3925310.0,51810000000000.0,Confident,,True,,,0.00785062,0.00392531,0.001962655
+Neural LM,University of Montreal / Université de Montréal,2000-11-28,2000.8333333333333,6906980.0,6339000000000000.0,Confident,,True,,,0.01381396,0.00690698,0.00345349
+IBM Model 4,"University of Southern California,IBM,University of Pennsylvania",1999-07-02,1999.5,,,,,,,,,,
+RECONTRA-uncategorized,,1999-06-02,1999.4166666666667,112000.0,3864000000000.0,Likely,,,,,0.000224,0.000112,5.6e-05
+RECONTRA-categorized,,1999-06-02,1999.4166666666667,66780.0,8013600000000.0,Likely,,True,,,0.00013356,6.678e-05,3.339e-05
+LSTM with forget gates,IDSIA,1999-01-02,1999.0,276.0,,,,,,,5.52e-07,2.76e-07,1.38e-07
+LeNet-5,AT&T,1998-11-01,1998.8333333333333,60000.0,2810937600000.0,Confident,,True,,,0.00012,6e-05,3e-05
+LSTM,Technical University of Munich,1997-11-15,1997.8333333333333,10504.0,31512000000000.0,Confident,,True,,,2.1008e-05,1.0504e-05,5.252e-06
+Bidirectional RNN,Advanced Telecommunications Research Institute,1997-11-01,1997.8333333333333,13000.0,,,,,,,2.6e-05,1.3e-05,6.5e-06
+Deep Blue,IBM,1997-05-01,1997.3333333333333,8000.0,,Speculative,No,,,,1.6e-05,8e-06,4e-06
+SOM-CNN,,1997-01-31,1997.0,32015.0,31431600000.0,Confident,,,,,6.403e-05,3.2015e-05,1.60075e-05
+AdaBoost.M2 Digit Recognition,AT&T,1996-07-03,1996.5,,,Confident,,,,,,,
+System 11,Carnegie Mellon University (CMU),1996-06-18,1996.4166666666667,6452.0,25859616000.0,Confident,,,,,1.2904e-05,6.452e-06,3.226e-06
+MUSIC perceptron,,1996-06-03,1996.4166666666667,13607.0,881733600000.0,Confident,,True,,,2.7214e-05,1.3607e-05,6.8035e-06
+LISSOM,University of Texas at Austin,1995-11-27,1995.8333333333333,432800.0,195544800000.0,Likely,,,,,0.0008656,0.0004328,0.0002164
+Support Vector Machines,"AT&T,Bell Laboratories",1995-09-01,1995.6666666666667,100000000.0,,,,,,,0.2,0.1,0.05
+Predictive Coding NN,Technical University of Munich,1994-12-02,1994.9166666666667,206910.0,18621900000000.0,Confident,,True,,,0.00041382,0.00020691,0.000103455
+NeuroChess,,1994-12-02,1994.9166666666667,72251.0,858730812676.0,Speculative,,True,,,0.000144502,7.2251e-05,3.61255e-05
+Mixture of linear models,,1994-12-02,1994.9166666666667,384000.0,453600000000.0,Likely,,,,,0.000768,0.000384,0.000192
+JPMAX,,1994-12-02,1994.9166666666667,4446.0,80828280.0,Speculative,,,,,8.892e-06,4.446e-06,2.223e-06
+GroupLens,Massachusetts Institute of Technology (MIT),1994-10-22,1994.75,,,,,,,,,,
+Ceramic-MLP,Sapienza Università di Roma,1994-01-07,1994.0,1888.0,4531200000.0,Likely,,,,,3.776e-06,1.888e-06,9.44e-07
+ANN Eye Tracker,,1993-11-29,1993.8333333333333,5620.0,17534400000.0,Confident,,,,,1.124e-05,5.62e-06,2.81e-06
+Siamese-TDNN,Bell Laboratories,1993-08-01,1993.5833333333333,744.0,12869570138112.0,Likely,,True,,,1.488e-06,7.44e-07,3.72e-07
+IBM-5,IBM,1993-06-15,1993.4166666666667,1658364.0,,,,,,,0.003316728,0.001658364,0.000829182
+Boosting,Bell Laboratories,1992-11-30,1992.8333333333333,2578.0,,Likely,,,,,5.156e-06,2.578e-06,1.289e-06
+Cancer drug mechanism prediction,National Cancer Institute,1992-10-16,1992.75,594.0,53460000.0,Likely,,,,,1.188e-06,5.94e-07,2.97e-07
+Golem,Alan Turing Institute,1992-10-01,1992.75,,,Confident,,,,,,,
+TD-Gammon,IBM,1992-05-01,1992.3333333333333,25000.0,18232157622832.703,Speculative,,True,,,5e-05,2.5e-05,1.25e-05
+Weight Decay,,1991-12-02,1991.9166666666667,8386.0,75474000000.0,Confident,,True,,,1.6772e-05,8.386e-06,4.193e-06
+RAAM,,1990-11-01,1990.8333333333333,1536.0,,Confident,,,,,3.072e-06,1.536e-06,7.68e-07
+SexNet compression,,1990-10-01,1990.75,72940.0,78775200000.0,Confident,,True,,,0.00014588,7.294e-05,3.647e-05
+SexNet classification,,1990-10-01,1990.75,1640.0,,Likely,,,,,3.28e-06,1.64e-06,8.2e-07
+ISR network,Stanford University,1990-10-01,1990.75,,,Confident,,,,,,,
+Bankruptcy-NN,,1990-06-17,1990.4166666666667,36.0,3059337600.0,Confident,,,,,7.2e-08,3.6e-08,1.8e-08
+NETtalk reimplementation,Oregon State University,1990-06-01,1990.4166666666667,27480.0,35811936000.0,Confident,,True,,,5.496e-05,2.748e-05,1.374e-05
+Zip CNN,"AT&T,Bell Laboratories",1989-12-01,1989.9166666666667,9760.0,1496338054440.0,Confident,,True,,,1.952e-05,9.76e-06,4.88e-06
+Speaker-independent vowel classification,University of Washington,1989-11-27,1989.8333333333333,3040.0,7485696000.0,Confident,,,,,6.08e-06,3.04e-06,1.52e-06
+Handwritten digit recognition network,AT&T,1989-11-27,1989.8333333333333,2578.0,181440000000.0,Confident,,True,,,5.156e-06,2.578e-06,1.289e-06
+Truck backer-upper,Stanford University,1989-06-18,1989.4166666666667,805.0,,Confident,,,,,1.61e-06,8.05e-07,4.025e-07
+Invariant image recognition,Complutense University of Madrid,1989-06-18,1989.4166666666667,,27000000000.0,Confident,,True,,,,,
+Q-learning,University of London,1989-01-01,1989.0,,,Unknown,,,,,,,
+MLP baggage detector,Science Applications International Corporation / SAIC,1989-01-01,1989.0,,,Confident,,,,,,,
+MLN-ASR,McGill University,1988-08-01,1988.5833333333333,10000.0,296425000.0,Confident,,,,,2e-05,1e-05,5e-06
+Latent semantic analysis,"University of Chicago,Bell Laboratories,University of Western Ontario",1988-04-05,1988.25,,,Unknown,No,,,,,,
+Translation-invariant MLP,Carnegie Mellon University (CMU),1987-06-15,1987.4166666666667,816.0,18032947200.0,Confident,,True,,,1.632e-06,8.16e-07,4.08e-07
+NetTalk (transcription),Princeton University,1987-06-06,1987.4166666666667,18629.0,28328002560.0,Confident,,True,,,3.7258e-05,1.8629e-05,9.3145e-06
+NetTalk (dictionary),Princeton University,1987-06-06,1987.4166666666667,18629.0,27664065000.0,Confident,,True,,,3.7258e-05,1.8629e-05,9.3145e-06
+Optimized Multi-Scale Edge Detection,Massachusetts Institute of Technology (MIT),1986-11-01,1986.8333333333333,,,Unknown,,,,,,,
+MLP with back-propagation,"University of California San Diego,Carnegie Mellon University (CMU)",1986-10-01,1986.75,720.0,673920000.0,Confident,,True,,,1.44e-06,7.2e-07,3.6e-07
+Distributed representation NN,Carnegie Mellon University (CMU),1986-08-15,1986.5833333333333,432.0,388800000.0,Confident,,True,,,8.64e-07,4.32e-07,2.16e-07
+Error Propagation,"University of California San Diego,Carnegie Mellon University (CMU)",1986-01-03,1986.0,,,Unknown,,,,,,,
+Hierarchical Cognitron,NHK Broadcasting Science Research Laboratories,1984-04-01,1984.25,9315.0,,Speculative,,,,,1.863e-05,9.315e-06,4.6575e-06
+ASE+ACE,University of Massachusetts Amherst,1983-09-01,1983.6666666666667,324.0,324000000.0,Likely,,True,,,6.48e-07,3.24e-07,1.62e-07
+Hopfield network,California Institute of Technology,1982-04-01,1982.25,9900.0,,,,,,,1.98e-05,9.9e-06,4.95e-06
+Kohonen network,Helsinki University of Technology,1981-07-25,1981.5,4096.0,,,,,,,8.192e-06,4.096e-06,2.048e-06
+Neocognitron,NHK Broadcasting Science Research Laboratories,1980-04-01,1980.25,1140576.0,273738240.0,Confident,,True,,,0.002281152,0.001140576,0.000570288
+Transfer Learning,University of Zagreb,1976-07-01,1976.5,,,Unknown,No,,,,,,
+Cognitron,Biological Cybernetics,1975-09-01,1975.6666666666667,21600.0,5184000.0,Confident,,,,,4.32e-05,2.16e-05,1.08e-05
+Piecewise linear model,University of Kansas,1973-11-01,1973.8333333333333,357.0,,Confident,,,,,7.14e-07,3.57e-07,1.785e-07
+Decision tree adaline,Tokyo Medical and Dental University,1969-05-01,1969.3333333333333,2450.0,,Confident,,,,,4.9e-06,2.45e-06,1.225e-06
+GLEE,University of Edinburgh,1968-07-01,1968.5,,,Unknown,,,,,,,
+Boxes (pole),University of Edinburgh,1968-07-01,1968.5,,,Unknown,,,,,,,
+LTE speaker verification system,IBM,1966-11-01,1966.8333333333333,2061.0,105917060.0,Likely,,True,,,4.122e-06,2.061e-06,1.0305e-06
+Heuristic Reinforcement Learning,Purdue University,1965-10-01,1965.75,,1080000.0,Speculative,,,,,,,
+Print Recognition Logic,IBM,1963-01-01,1963.0,,22500000.0,Speculative,,True,,,,,
+MADALINE I,Stanford University,1962-07-01,1962.5,,,Unknown,,,,,,,
+Linear Decision Functions,Bell Laboratories,1962-06-01,1962.4166666666667,,1559250.0,Speculative,,True,,,,,
+ADALINE,Stanford University,1960-06-30,1960.4166666666667,17.0,6600.0,Confident,,True,,,3.4e-08,1.7e-08,8.5e-09
+Perceptron (1960),Cornell Aeronautical Laboratory,1960-03-30,1960.1666666666667,1000.0,720000000.0,Speculative,,True,,,2e-06,1e-06,5e-07
+Pattern recognition and reading by machine,Sandia Corporation,1959-12-01,1959.9166666666667,2625.0,,,,,,,5.25e-06,2.625e-06,1.3125e-06
+Samuel Neural Checkers,IBM,1959-07-01,1959.5,16.0,428400000.0,Likely,,True,,,3.2e-08,1.6e-08,8e-09
+Pandemonium (morse),Massachusetts Institute of Technology (MIT),1959-02-01,1959.0833333333333,,600000000.0,Speculative,,True,,,,,
+Perceptron Mark I,"Cornell Aeronautical Laboratory,Cornell University",1957-01-01,1957.0,1000.0,694894.9377361819,Likely,,True,,,2e-06,1e-06,5e-07
+Sequence-based pattern recognition,Massachusetts Institute of Technology (MIT),1955-03-01,1955.1666666666667,,,Unknown,,,,,,,
+Self Organizing System,Massachusetts Institute of Technology (MIT),1955-03-01,1955.1666666666667,225.0,,,,,,,4.5e-07,2.25e-07,1.125e-07
+Genetic algorithm,Institute for Advanced Study,1954-07-02,1954.5,,,Unknown,,,,,,,
+SNARC,Harvard University,1952-01-08,1952.0,40.0,,,,,,,8e-08,4e-08,2e-08
+Theseus,Bell Laboratories,1950-07-02,1950.5,40.0,40.0,Confident,,True,,,8e-08,4e-08,2e-08

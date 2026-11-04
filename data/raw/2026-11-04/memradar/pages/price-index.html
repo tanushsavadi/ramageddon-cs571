@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-797Q89S8GG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'analytics_storage': 'denied',
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+    });
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-797Q89S8GG');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){var t=localStorage.getItem('memradar-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}})();</script>
+  <title>RAM &amp; SSD Price Index: Memory Price Trends | MemRadar</title>
+  <meta name="description" content="Same-product RAM and SSD price changes on US Amazon.com listings. October 2026 vs a year earlier: DDR5 +323%, DDR4 +107%, NVMe +144%, SATA +142%.">
+  <link rel="canonical" href="https://memradar.com/price-index/">
+  <link rel="alternate" hreflang="en" href="https://memradar.com/price-index/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://memradar.com/zh/price-index/">
+  <link rel="alternate" hreflang="x-default" href="https://memradar.com/price-index/">
+  <link rel="alternate" type="application/rss+xml" title="MemRadar" href="/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MemRadar">
+  <meta property="og:url" content="https://memradar.com/price-index/">
+  <meta property="og:title" content="The MemRadar Memory Price Index">
+  <meta property="og:description" content="Same-product RAM and SSD price changes on US Amazon.com listings. October 2026 vs a year earlier: DDR5 +323%, DDR4 +107%, NVMe +144%, SATA +142%.">
+  <meta property="og:image" content="https://memradar.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The MemRadar Memory Price Index">
+  <meta name="twitter:description" content="Same-product RAM and SSD price changes on US Amazon.com listings. October 2026 vs a year earlier: DDR5 +323%, DDR4 +107%, NVMe +144%, SATA +142%.">
+  <meta name="twitter:image" content="https://memradar.com/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Dataset",
+      "@id": "https://memradar.com/data/#dataset",
+      "name": "MemRadar Memory Price Index",
+      "url": "https://memradar.com/data/",
+      "description": "Median price levels and median same-product price changes for DDR5, DDR4, NVMe SSD and SATA SSD segments, computed by MemRadar from the price history of Amazon.com listings in US dollars; price history for Amazon.com listings is licensed from Keepa. Before July 22, 2026 the stored history is Keepa's record of price changes; from that date MemRadar records the current price, via Keepa, several times a day. The index prefers Amazon's own offer when available, and when Amazon is not the seller a new-condition marketplace price on the same Amazon.com listing can be used; which source supplied each observation was not historically retained. Newegg prices are not included. The Price Index's monthly records are frozen once computed and never recomputed; the monthly CSV and the segment JSON are regenerated daily.",
+      "creator": {
+        "@type": "Organization",
+        "name": "MemRadar",
+        "url": "https://memradar.com/"
+      },
+      "isAccessibleForFree": true,
+      "license": "https://memradar.com/data/#how-to-cite",
+      "creditText": "MemRadar Memory Price Index, memradar.com/price-index/",
+      "temporalCoverage": "2019-11/2026-10",
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "United States"
+      },
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "DDR5 median price change"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "DDR4 median price change"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "NVMe SSD median price change"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "SATA SSD median price change"
+        }
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "Monthly price levels by segment (CSV)",
+          "contentUrl": "https://memradar.com/data/memradar-price-index-monthly.csv",
+          "encodingFormat": "text/csv"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Segment medians and period changes (JSON)",
+          "contentUrl": "https://memradar.com/data/raycast-v1-market.json",
+          "encodingFormat": "application/json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "October 2026 record: segment figures and rule (JSON)",
+          "contentUrl": "https://memradar.com/data/price-index/2026-10.json",
+          "encodingFormat": "application/json"
+        }
+      ],
+      "dateModified": "2026-11-03"
+    },
+    {
+      "@type": "WebPage",
+      "name": "The MemRadar Memory Price Index",
+      "url": "https://memradar.com/price-index/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://memradar.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Price Index",
+          "item": "https://memradar.com/price-index/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0f1623">
+  <link rel="stylesheet" href="../css/style.css?v=20261029">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo">
+        <span class="logo-mem">Mem</span><span class="logo-radar">Radar</span>
+      </a>
+      <nav>
+        <a href="/ram/" class="nav-link">RAM</a>
+        <a href="/ssd/" class="nav-link">SSDs</a>
+        <a href="/faq/" class="nav-link">FAQ</a>
+        <a href="/blog/" class="nav-link">Blog</a>
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNavPanel">
+          <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+        <a href="#" class="btn-alert">Set an Alert</a>
+        <button class="header-search-toggle" id="headerSearchToggle" aria-label="Search products" aria-expanded="false" aria-controls="headerSearchPanel">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
+        <div class="mobile-nav-panel" id="mobileNavPanel">
+          <a href="/ram/" class="mobile-nav-link">RAM</a>
+          <a href="/ssd/" class="mobile-nav-link">SSDs</a>
+          <a href="/faq/" class="mobile-nav-link">FAQ</a>
+          <a href="/blog/" class="mobile-nav-link">Blog</a>
+        </div>
+        <div class="header-search-panel" id="headerSearchPanel" hidden>
+          <input type="text" class="header-search-input" placeholder="Search RAM &amp; SSDs…" aria-label="Search products" autocomplete="off">
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="content-page pi-page pi-measure">
+      <p class="pi-lang-line"><a href="/zh/price-index/" hreflang="zh-Hans" lang="zh-Hans">中文</a></p>
+      <div class="page-header">
+        <h1>The MemRadar Memory Price Index</h1>
+        <p class="pim-monthline"><strong>October 2026 record</strong>, frozen November 1, 2026 <span class="pim-sep" aria-hidden="true">&middot;</span> <a href="/price-index/2026-10/">Full October 2026 record</a> <span class="pim-sep" aria-hidden="true">&middot;</span> <a href="/price-index/2026-09/">Previous: September 2026</a> <span class="pim-sep" aria-hidden="true">&middot;</span> <a href="/price-index/#pim-records">All records</a></p>
+      </div>
+
+      <section class="pim-record" aria-labelledby="pim-headline">
+        <p class="pim-headline" id="pim-headline">Among the same 29 kits of 32GB DDR5 memory, the median price rose from about $150 in October 2025 to about $590 in October 2026. Across 61 DDR5 kits tracked in both months, the median same-product price change from October 2025 to October 2026 was +323%.</p>
+        <ul class="pim-cards">
+        <li class="pim-card">
+          <p class="pim-card-seg">DDR5</p>
+          <p class="pim-card-pct pi-up">+323%</p>
+          <p class="pim-card-span">Oct 2025 to Oct 2026 &middot; n = 61 kits</p>
+          <p class="pim-card-note">Middle of 61 changes: CORSAIR Vengeance RGB DDR5 32GB 6000MHz CL36 Black, which went from $122.99 to $519.99</p>
+          <p class="pim-card-foot">vs. September 2026 (n 59): <span class="pim-mom pi-neutral">+5.3%</span></p>
+        </li>
+        <li class="pim-card">
+          <p class="pim-card-seg">DDR4</p>
+          <p class="pim-card-pct pi-up">+107%</p>
+          <p class="pim-card-span">Oct 2025 to Oct 2026 &middot; n = 27 kits</p>
+          <p class="pim-card-note">Middle of 27 changes: A-Tech 32GB DDR4 3200MHz, which went from $111.55 to $230.53</p>
+          <p class="pim-card-foot">vs. September 2026 (n 27): <span class="pim-mom pim-mom--flat">0.0%</span></p>
+        </li>
+        <li class="pim-card">
+          <p class="pim-card-seg">NVMe SSD</p>
+          <p class="pim-card-pct pi-up">+144%</p>
+          <p class="pim-card-span">Oct 2025 to Oct 2026 &middot; n = 68 drives</p>
+          <p class="pim-card-note pim-card-dollars">Median of the same 24 2TB drives: about $140 in October 2025, about $360 in October 2026</p>
+          <p class="pim-card-note">Includes heatsink versions of drives; excludes bundles with a service plan</p>
+          <p class="pim-card-foot">vs. September 2026 (n 64): <span class="pim-mom pim-mom--flat">0.0%</span></p>
+        </li>
+        <li class="pim-card">
+          <p class="pim-card-seg">SATA SSD</p>
+          <p class="pim-card-pct pi-up">+142%</p>
+          <p class="pim-card-span">Oct 2025 to Oct 2026 &middot; n = 25 drives</p>
+          <p class="pim-card-note">Sensitive: dropping any one drive moves this between +135% and +146%</p>
+          <p class="pim-card-foot">vs. September 2026 (n 25): <span class="pim-mom pim-mom--flat">0.0%</span></p>
+        </li>
+        </ul>
+      <p class="pim-def pim-dollar-note">Dollar figures are medians of the matched set: the same listings priced in both months, rounded to the nearest $10. Each covers one configuration (a 32GB kit or a 2TB drive), so it can differ from the percentage change for the whole segment.</p>
+      <p class="pim-def"><strong>What this measures.</strong> For each product with at least 20 days of price coverage in both months, we take its median daily price in October 2026 and compare it with its own median daily price in October 2025. The figure is the middle value across those products. Each comparison follows one listing (the same Amazon ASIN) across both months, so products launched in between are left out rather than mixed in.</p>
+      <p class="pim-def">History covers only products in MemRadar's catalog, which was assembled in July 2026; products discontinued before then are not represented. <a href="/methodology/#price-index">How the record is built, and what it cannot tell you.</a></p>
+      <div class="pim-cite" id="pimCitation">
+        <p class="pim-cite-title">Cite this record</p>
+        <dl class="pim-cite-forms">
+          <dt>Source</dt>
+          <dd><span class="pim-cite-line"><a href="/price-index/2026-10/" id="pimCiteSourceLink">MemRadar Memory Price Index, October 2026</a></span><button type="button" class="pim-copy" data-copy="source" data-plain="MemRadar Memory Price Index, October 2026, https://memradar.com/price-index/2026-10/" data-url="https://memradar.com/price-index/2026-10/" hidden>Copy source</button></dd>
+          <dt>Key finding</dt>
+          <dd><span class="pim-cite-line" id="pimCiteFinding">Across 61 matched DDR5 listings, the median same-product price change from October 2025 to October 2026 was +323%, according to MemRadar.</span><button type="button" class="pim-copy" data-copy="finding" hidden>Copy finding</button></dd>
+          <dt>Formal reference</dt>
+          <dd><span class="pim-cite-line pim-cite-formal" id="pimCiteFormal">MemRadar. &quot;Memory Price Index, October 2026 record.&quot; Frozen November 1, 2026. https://memradar.com/price-index/2026-10/</span></dd>
+        </dl>
+        <p class="pim-cite-actions"><span class="pim-copy-status" id="pimCopyStatus" aria-live="polite"></span><span>Download: <a href="/data/price-index/2026-10.json" download>record JSON</a> (segment figures, no listing data)</span></p>
+      <p class="pim-corrections">No corrections since this record was frozen on November 1, 2026.</p>
+      </div>
+      </section>
+      <!-- Index-only scope and seller rule, beside the record's "What this
+           measures" definition. Deliberately not in the shared pim.* record
+           block, so the month pages stay byte-identical. -->
+      <p class="pim-def"><strong>Where the prices come from.</strong> The index covers Amazon.com listings, in US dollars, and price history for those listings is licensed from <strong>Keepa</strong>. Newegg prices are shown elsewhere on MemRadar as a current-price comparison and are never part of the index.</p>
+      <p class="pim-def">The index prefers Amazon's own offer when available. When Amazon is not the seller, a new-condition marketplace price on the same Amazon.com listing can be used. MemRadar historically did not retain which price source supplied each observation. MemRadar does not use dedicated Lightning Deal, Prime-exclusive, or Warehouse price series and applies no coupon, Subscribe &amp; Save, or rebate adjustment.</p>
+      <!-- The trio (/ram/, /ssd/, /price-index/) answers one question for one
+           searcher, so each links the other two near the top rather than only
+           in the footer. Below the record, not above it: the record is what
+           the page is for. -->
+      <p class="pi-explore">Or browse the tracked products themselves: <a href="../ram/">RAM Price Tracker</a> &middot; <a href="../ssd/">SSD Price Tracker</a></p>
+
+      <section class="pim-chart-section" aria-labelledby="pim-chart-h">
+        <h2 id="pim-chart-h">RAM and SSD price change chart, October 2024 to October 2026</h2>
+        <figure class="pim-chart-wrap">
+          <div class="pim-chart-scroll">
+<svg xmlns="http://www.w3.org/2000/svg" class="pim-chart" viewBox="0 0 1200 620" role="img" aria-labelledby="pim-chart-title" aria-describedby="pim-chart-desc">
+<title id="pim-chart-title">RAM and SSD price change chart, October 2024 to October 2026</title>
+<desc id="pim-chart-desc">Median same-product price change against the same month a year earlier, for DDR5, DDR4, NVMe SSD, SATA SSD, one line each, with the number of products paired each month as bars and a dotted reference at n equals 20. The table that follows carries every value.</desc>
+<rect class="pim-surface" width="1200" height="620" fill="#FFFFFF"/>
+<g font-family="'Liberation Sans', Arial, Helvetica, sans-serif">
+<line class="pim-line pim-c-ddr5" x1="84" y1="30" x2="118" y2="30" stroke="#3A5BC7" stroke-width="3.5" stroke-linecap="round"/>
+<text class="pim-ink" x="126" y="35" font-size="16" font-weight="700" fill="#111827">DDR5</text>
+<line class="pim-line pim-c-ddr4" x1="202" y1="30" x2="236" y2="30" stroke="#C2410C" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="10 6"/>
+<text class="pim-ink" x="244" y="35" font-size="16" font-weight="700" fill="#111827">DDR4</text>
+<line class="pim-line pim-c-nvme_ssd" x1="320" y1="30" x2="354" y2="30" stroke="#0D9488" stroke-width="3.5" stroke-linecap="round"/>
+<text class="pim-ink" x="362" y="35" font-size="16" font-weight="700" fill="#111827">NVMe SSD</text>
+<line class="pim-line pim-c-sata_ssd" x1="480" y1="30" x2="514" y2="30" stroke="#7C3AED" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 6"/>
+<text class="pim-ink" x="522" y="35" font-size="16" font-weight="700" fill="#111827">SATA SSD</text>
+<text class="pim-muted" x="1050" y="35" font-size="15" text-anchor="end" fill="#4B5563">Median same-product change vs. the same month a year earlier</text>
+<line class="pim-grid" x1="84" y1="410.0" x2="1050" y2="410.0" stroke="#E5E7EB" stroke-width="1"/>
+<text class="pim-muted" x="72" y="415.0" font-size="15" text-anchor="end" fill="#4B5563">-50%</text>
+<line class="pim-rule" x1="84" y1="376.0" x2="1050" y2="376.0" stroke="#9CA3AF" stroke-width="1.5"/>
+<text class="pim-muted" x="72" y="381.0" font-size="15" text-anchor="end" fill="#4B5563">0%</text>
+<line class="pim-grid" x1="84" y1="342.0" x2="1050" y2="342.0" stroke="#E5E7EB" stroke-width="1"/>
+<text class="pim-muted" x="72" y="347.0" font-size="15" text-anchor="end" fill="#4B5563">+50%</text>
+<line class="pim-grid" x1="84" y1="308.0" x2="1050" y2="308.0" stroke="#E5E7EB" stroke-width="1"/>
+<text class="pim-muted" x="72" y="313.0" font-size="15" text-anchor="end" fill="#4B5563">+100%</text>
+<line class="pim-grid" x1="84" y1="274.0" x2="1050" y2="274.0" stroke="#E5E7EB" stroke-width="1"/>
+<text class="pim-muted" x="72" y="279.0" font-size="15" text-anchor="end" fill="#4B5563">+150%</text>
+<line class="pim-grid" x1="84" y1="240.0" x2="1050" y2="240.0" stroke="#E5E7EB" stroke-width="1"/>
+<text class="pim-muted" x="72" y="245.0" font-size="15" text-anchor="end" fill="#4B5563">+200%</text>
+<line class="pim-grid" x1="84" y1="206.0" x2="1050" y2="206.0" stroke="#E5E7EB" stroke-width="1"/>
+<text class="pim-muted" x="72" y="211.0" font-size="15" text-anchor="end" fill="#4B5563">+250%</text>
+<line class="pim-grid" x1="84" y1="172.0" x2="1050" y2="172.0" stroke="#E5E7EB" stroke-width="1"/>
+<text class="pim-muted" x="72" y="177.0" font-size="15" text-anchor="end" fill="#4B5563">+300%</text>
+<line class="pim-grid" x1="84" y1="138.0" x2="1050" y2="138.0" stroke="#E5E7EB" stroke-width="1"/>
+<text class="pim-muted" x="72" y="143.0" font-size="15" text-anchor="end" fill="#4B5563">+350%</text>
+<line class="pim-grid" x1="84" y1="104.0" x2="1050" y2="104.0" stroke="#E5E7EB" stroke-width="1"/>
+<text class="pim-muted" x="72" y="109.0" font-size="15" text-anchor="end" fill="#4B5563">+400%</text>
+<line class="pim-grid" x1="84" y1="70.0" x2="1050" y2="70.0" stroke="#E5E7EB" stroke-width="1"/>
+<text class="pim-muted" x="72" y="75.0" font-size="15" text-anchor="end" fill="#4B5563">+450%</text>
+<path class="pim-line pim-c-ddr5" d="M103.3,380.6L142.0,380.9L180.6,382.7L219.2,385.3L257.9,387.5L296.5,390.0L335.2,385.8L373.8,385.6L412.4,385.2L451.1,381.7L489.7,377.5L528.4,371.8L567.0,357.2L605.6,272.7L644.3,189.8L682.9,150.5L721.6,122.9L760.2,121.8L798.8,134.1L837.5,128.4L876.1,135.5L914.8,128.6L953.4,104.9L992.0,100.2L1030.7,156.5" fill="none" stroke="#3A5BC7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="pim-line pim-c-ddr4" d="M103.3,384.5L142.0,388.3L180.6,388.5L219.2,389.8L257.9,392.2L296.5,393.8L335.2,390.2L373.8,388.4L412.4,385.7L451.1,366.7L489.7,361.0L528.4,357.4L567.0,317.8L605.6,265.0L644.3,215.2L682.9,181.1L721.6,137.9L760.2,123.6L798.8,130.1L837.5,148.5L876.1,171.2L914.8,242.7L953.4,260.0L992.0,259.2L1030.7,303.5" fill="none" stroke="#C2410C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 6"/>
+<path class="pim-line pim-c-nvme_ssd" d="M103.3,365.5L142.0,371.1L180.6,373.7L219.2,381.0L257.9,381.1L296.5,382.0L335.2,381.4L373.8,380.2L412.4,382.6L451.1,379.9L489.7,379.3L528.4,379.0L567.0,375.5L605.6,363.0L644.3,340.8L682.9,313.0L721.6,284.7L760.2,279.2L798.8,270.6L837.5,275.6L876.1,282.6L914.8,289.5L953.4,280.1L992.0,272.7L1030.7,278.2" fill="none" stroke="#0D9488" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="pim-line pim-c-sata_ssd" d="M103.3,346.9L142.0,361.9L180.6,368.1L219.2,377.7L257.9,379.5L296.5,378.3L335.2,380.4L373.8,380.8L412.4,378.7L451.1,381.3L489.7,381.0L528.4,380.5L567.0,372.9L605.6,365.8L644.3,338.7L682.9,301.4L721.6,307.9L760.2,287.5L798.8,270.6L837.5,256.3L876.1,271.8L914.8,267.2L953.4,275.8L992.0,270.2L1030.7,279.2" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 6"/>
+<circle class="pim-dot pim-c-ddr5" cx="1030.7" cy="156.5" r="5" fill="#3A5BC7"/>
+<text class="pim-ink" x="1064" y="161.5" font-size="15" font-weight="700" fill="#111827">DDR5 +323%</text>
+<circle class="pim-dot pim-c-nvme_ssd" cx="1030.7" cy="278.2" r="5" fill="#0D9488"/>
+<text class="pim-ink" x="1064" y="283.2" font-size="15" font-weight="700" fill="#111827">NVMe SSD +144%</text>
+<circle class="pim-dot pim-c-sata_ssd" cx="1030.7" cy="279.2" r="5" fill="#7C3AED"/>
+<text class="pim-ink" x="1064" y="305.2" font-size="15" font-weight="700" fill="#111827">SATA SSD +142%</text>
+<circle class="pim-dot pim-c-ddr4" cx="1030.7" cy="303.5" r="5" fill="#C2410C"/>
+<text class="pim-ink" x="1064" y="327.2" font-size="15" font-weight="700" fill="#111827">DDR4 +107%</text>
+<text class="pim-muted" x="84" y="450" font-size="15" font-weight="700" fill="#4B5563">Products paired each month (n)</text>
+<rect class="pim-bar pim-c-ddr5" x="88.3" y="511.4" width="6.0" height="44.6" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="96.3" y="524.3" width="6.0" height="31.7" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="104.3" y="526.6" width="6.0" height="29.4" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="112.4" y="531.3" width="6.0" height="24.7" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="126.9" y="510.2" width="6.0" height="45.8" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="134.9" y="523.1" width="6.0" height="32.9" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="143.0" y="524.3" width="6.0" height="31.7" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="151.0" y="533.7" width="6.0" height="22.3" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="165.5" y="507.8" width="6.0" height="48.2" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="173.6" y="524.3" width="6.0" height="31.7" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="181.6" y="523.1" width="6.0" height="32.9" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="189.6" y="532.5" width="6.0" height="23.5" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="204.2" y="510.2" width="6.0" height="45.8" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="212.2" y="524.3" width="6.0" height="31.7" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="220.2" y="523.1" width="6.0" height="32.9" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="228.3" y="533.7" width="6.0" height="22.3" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="242.8" y="511.4" width="6.0" height="44.6" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="250.8" y="525.5" width="6.0" height="30.5" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="258.9" y="519.6" width="6.0" height="36.4" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="266.9" y="531.3" width="6.0" height="24.7" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="281.5" y="511.4" width="6.0" height="44.6" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="289.5" y="529.0" width="6.0" height="27.0" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="297.5" y="516.0" width="6.0" height="40.0" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="305.6" y="529.0" width="6.0" height="27.0" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="320.1" y="501.9" width="6.0" height="54.1" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="328.1" y="537.2" width="6.0" height="18.8" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="336.2" y="517.2" width="6.0" height="38.8" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="344.2" y="529.0" width="6.0" height="27.0" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="358.7" y="505.5" width="6.0" height="50.5" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="366.8" y="534.9" width="6.0" height="21.1" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="374.8" y="516.0" width="6.0" height="40.0" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="382.8" y="531.3" width="6.0" height="24.7" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="397.4" y="499.6" width="6.0" height="56.4" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="405.4" y="526.6" width="6.0" height="29.4" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="413.4" y="511.4" width="6.0" height="44.6" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="421.5" y="531.3" width="6.0" height="24.7" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="436.0" y="499.6" width="6.0" height="56.4" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="444.0" y="524.3" width="6.0" height="31.7" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="452.1" y="510.2" width="6.0" height="45.8" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="460.1" y="530.1" width="6.0" height="25.9" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="474.7" y="501.9" width="6.0" height="54.1" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="482.7" y="525.5" width="6.0" height="30.5" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="490.7" y="512.5" width="6.0" height="43.5" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="498.8" y="530.1" width="6.0" height="25.9" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="513.3" y="497.3" width="6.0" height="58.8" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="521.3" y="524.3" width="6.0" height="31.7" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="529.4" y="509.0" width="6.0" height="47.0" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="537.4" y="530.1" width="6.0" height="25.9" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="551.9" y="496.1" width="6.0" height="59.9" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="560.0" y="525.5" width="6.0" height="30.5" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="568.0" y="500.8" width="6.0" height="55.2" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="576.0" y="530.1" width="6.0" height="25.9" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="590.6" y="505.5" width="6.0" height="50.5" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="598.6" y="524.3" width="6.0" height="31.7" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="606.6" y="501.9" width="6.0" height="54.1" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="614.7" y="531.3" width="6.0" height="24.7" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="629.2" y="503.1" width="6.0" height="52.9" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="637.2" y="525.5" width="6.0" height="30.5" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="645.3" y="498.4" width="6.0" height="57.6" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="653.3" y="529.0" width="6.0" height="27.0" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="667.9" y="504.3" width="6.0" height="51.7" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="675.9" y="525.5" width="6.0" height="30.5" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="683.9" y="498.4" width="6.0" height="57.6" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="692.0" y="529.0" width="6.0" height="27.0" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="706.5" y="500.8" width="6.0" height="55.2" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="714.5" y="525.5" width="6.0" height="30.5" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="722.6" y="496.1" width="6.0" height="59.9" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="730.6" y="533.7" width="6.0" height="22.3" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="745.1" y="492.6" width="6.0" height="63.4" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="753.2" y="525.5" width="6.0" height="30.5" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="761.2" y="496.1" width="6.0" height="59.9" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="769.2" y="529.0" width="6.0" height="27.0" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="783.8" y="491.4" width="6.0" height="64.6" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="791.8" y="529.0" width="6.0" height="27.0" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="799.8" y="492.6" width="6.0" height="63.4" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="807.9" y="530.1" width="6.0" height="25.9" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="822.4" y="490.2" width="6.0" height="65.8" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="830.4" y="529.0" width="6.0" height="27.0" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="838.5" y="489.0" width="6.0" height="67.0" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="846.5" y="529.0" width="6.0" height="27.0" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="861.1" y="486.7" width="6.0" height="69.3" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="869.1" y="525.5" width="6.0" height="30.5" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="877.1" y="489.0" width="6.0" height="67.0" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="885.2" y="527.8" width="6.0" height="28.2" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="899.7" y="480.8" width="6.0" height="75.2" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="907.7" y="523.1" width="6.0" height="32.9" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="915.8" y="480.8" width="6.0" height="75.2" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="923.8" y="524.3" width="6.0" height="31.7" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="938.3" y="484.3" width="6.0" height="71.7" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="946.4" y="523.1" width="6.0" height="32.9" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="954.4" y="477.3" width="6.0" height="78.7" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="962.4" y="524.3" width="6.0" height="31.7" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="977.0" y="484.3" width="6.0" height="71.7" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="985.0" y="523.1" width="6.0" height="32.9" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="993.0" y="478.4" width="6.0" height="77.6" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="1001.1" y="524.3" width="6.0" height="31.7" fill="#7C3AED"/>
+<rect class="pim-bar pim-c-ddr5" x="1015.6" y="484.3" width="6.0" height="71.7" fill="#3A5BC7"/>
+<rect class="pim-bar pim-c-ddr4" x="1023.6" y="524.3" width="6.0" height="31.7" fill="#C2410C"/>
+<rect class="pim-bar pim-c-nvme_ssd" x="1031.7" y="476.1" width="6.0" height="79.9" fill="#0D9488"/>
+<rect class="pim-bar pim-c-sata_ssd" x="1039.7" y="526.6" width="6.0" height="29.4" fill="#7C3AED"/>
+<line class="pim-rule" x1="84" y1="556" x2="1050" y2="556" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-ref" x1="84" y1="532.5" x2="1050" y2="532.5" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<text class="pim-muted" x="1064" y="537.5" font-size="14" fill="#4B5563">n = 20</text>
+<text class="pim-muted" x="72" y="561.0" font-size="14" text-anchor="end" fill="#4B5563">0</text>
+<text class="pim-muted" x="72" y="467.0" font-size="14" text-anchor="end" fill="#4B5563">80</text>
+<line class="pim-rule" x1="103.3" y1="556" x2="103.3" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<text class="pim-muted" x="103.3" y="584" font-size="14" text-anchor="middle" fill="#4B5563">Oct 2024</text>
+<line class="pim-rule" x1="142.0" y1="556" x2="142.0" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-rule" x1="180.6" y1="556" x2="180.6" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-rule" x1="219.2" y1="556" x2="219.2" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<text class="pim-muted" x="219.2" y="584" font-size="14" text-anchor="middle" fill="#4B5563">Jan 2025</text>
+<line class="pim-rule" x1="257.9" y1="556" x2="257.9" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-rule" x1="296.5" y1="556" x2="296.5" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-rule" x1="335.2" y1="556" x2="335.2" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<text class="pim-muted" x="335.2" y="584" font-size="14" text-anchor="middle" fill="#4B5563">Apr 2025</text>
+<line class="pim-rule" x1="373.8" y1="556" x2="373.8" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-rule" x1="412.4" y1="556" x2="412.4" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-rule" x1="451.1" y1="556" x2="451.1" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<text class="pim-muted" x="451.1" y="584" font-size="14" text-anchor="middle" fill="#4B5563">Jul 2025</text>
+<line class="pim-rule" x1="489.7" y1="556" x2="489.7" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-rule" x1="528.4" y1="556" x2="528.4" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-rule" x1="567.0" y1="556" x2="567.0" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<text class="pim-muted" x="567.0" y="584" font-size="14" text-anchor="middle" fill="#4B5563">Oct 2025</text>
+<line class="pim-rule" x1="605.6" y1="556" x2="605.6" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-rule" x1="644.3" y1="556" x2="644.3" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-rule" x1="682.9" y1="556" x2="682.9" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<text class="pim-muted" x="682.9" y="584" font-size="14" text-anchor="middle" fill="#4B5563">Jan 2026</text>
+<line class="pim-rule" x1="721.6" y1="556" x2="721.6" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-rule" x1="760.2" y1="556" x2="760.2" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-rule" x1="798.8" y1="556" x2="798.8" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<text class="pim-muted" x="798.8" y="584" font-size="14" text-anchor="middle" fill="#4B5563">Apr 2026</text>
+<line class="pim-rule" x1="837.5" y1="556" x2="837.5" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-rule" x1="876.1" y1="556" x2="876.1" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-rule" x1="914.8" y1="556" x2="914.8" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<text class="pim-muted" x="914.8" y="584" font-size="14" text-anchor="middle" fill="#4B5563">Jul 2026</text>
+<line class="pim-rule" x1="953.4" y1="556" x2="953.4" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-rule" x1="992.0" y1="556" x2="992.0" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<line class="pim-rule" x1="1030.7" y1="556" x2="1030.7" y2="562" stroke="#9CA3AF" stroke-width="1.5"/>
+<text class="pim-muted" x="1030.7" y="584" font-size="14" text-anchor="middle" fill="#4B5563">Oct 2026</text>
+</g></svg>
+            <div class="pim-chart-axis" aria-hidden="true"><span style="top:66.13%">-50%</span><span style="top:60.65%">0%</span><span style="top:55.16%">+50%</span><span style="top:49.68%">+100%</span><span style="top:44.19%">+150%</span><span style="top:38.71%">+200%</span><span style="top:33.23%">+250%</span><span style="top:27.74%">+300%</span><span style="top:22.26%">+350%</span><span style="top:16.77%">+400%</span><span style="top:11.29%">+450%</span><span style="top:89.68%">0</span><span style="top:74.52%">80</span></div>
+          </div>
+          <figcaption class="pim-chart-caption">Median same-product price change against the same month a year earlier, for every archived monthly record. The bars show how many products were paired in each month; the dotted line marks n = 20, below which a figure is treated with caution. Every value is in the table below.</figcaption>
+        </figure>
+        <p class="pim-chart-hint">Scroll the chart sideways on a narrow screen.</p>
+        <h2 id="pim-records">All records</h2>
+        <p class="pim-table-note">Every archived month, newest first: the median same-product change against the same month a year earlier and the number of listings paired, per segment. The October 2024 to September 2026 launch series was reconstructed from stored price history and frozen on October 12, 2026. Later records are frozen after their month ends, once a price fetch timestamped after the month boundary has landed, and are never recomputed; a correction is added as a dated entry rather than rewriting a record. Months from September 2026 onward link to their permanent record with every paired product. * fewer than 20 listings qualified; treat with caution.</p>
+        <p class="pim-caption" id="pim-records-caption">Chart data: median change and n per segment, October 2024 to October 2026</p>
+        <div class="pi-table-wrap" tabindex="0" role="region" aria-labelledby="pim-records-caption">
+          <table class="pi-table pim-records" id="pim-records-table">
+            <thead><tr><th scope="col">Month</th><th scope="col">DDR5</th><th scope="col">n</th><th scope="col">DDR4</th><th scope="col">n</th><th scope="col">NVMe SSD</th><th scope="col">n</th><th scope="col">SATA SSD</th><th scope="col">n</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><a href="/price-index/2026-10/">October 2026</a></th><td>+322.79%</td><td>61</td><td>+106.66%</td><td>27</td><td>+143.82%</td><td>68</td><td>+142.28%</td><td>25</td></tr>
+            <tr><th scope="row"><a href="/price-index/2026-09/">September 2026</a></th><td>+405.54%</td><td>61</td><td>+171.72%</td><td>28</td><td>+151.90%</td><td>66</td><td>+155.57%</td><td>27</td></tr>
+            <tr><th scope="row">August 2026</th><td>+398.64%</td><td>61</td><td>+170.66%</td><td>28</td><td>+141.07%</td><td>67</td><td>+147.38%</td><td>27</td></tr>
+            <tr><th scope="row">July 2026</th><td>+363.84%</td><td>64</td><td>+195.96%</td><td>28</td><td>+127.22%</td><td>64</td><td>+160.03%</td><td>27</td></tr>
+            <tr><th scope="row">June 2026</th><td>+353.68%</td><td>59</td><td>+301.17%</td><td>26</td><td>+137.35%</td><td>57</td><td>+153.27%</td><td>24</td></tr>
+            <tr><th scope="row">May 2026</th><td>+364.12%</td><td>56</td><td>+334.60%</td><td>23</td><td>+147.67%</td><td>57</td><td>+176.04%</td><td>23</td></tr>
+            <tr><th scope="row">April 2026</th><td>+355.67%</td><td>55</td><td>+361.59%</td><td>23</td><td>+155.02%</td><td>54</td><td>+155.03%</td><td>22</td></tr>
+            <tr><th scope="row">March 2026</th><td>+373.78%</td><td>54</td><td>+371.20%</td><td>26</td><td>+142.37%</td><td>51</td><td>+130.09%</td><td>23</td></tr>
+            <tr><th scope="row">February 2026</th><td>+372.27%</td><td>47</td><td>+350.20%</td><td>26</td><td>+134.32%</td><td>51</td><td>+100.10%</td><td class="pim-dash">19*</td></tr>
+            <tr><th scope="row">January 2026</th><td>+331.64%</td><td>44</td><td>+286.63%</td><td>26</td><td>+92.68%</td><td>49</td><td>+109.66%</td><td>23</td></tr>
+            <tr><th scope="row">December 2025</th><td>+273.78%</td><td>45</td><td>+236.46%</td><td>26</td><td>+51.79%</td><td>49</td><td>+54.87%</td><td>23</td></tr>
+            <tr><th scope="row">November 2025</th><td>+151.98%</td><td>43</td><td>+163.30%</td><td>27</td><td>+19.15%</td><td>46</td><td>+15.00%</td><td>21</td></tr>
+            <tr><th scope="row">October 2025</th><td>+27.68%</td><td>51</td><td>+85.55%</td><td>26</td><td>+0.67%</td><td>47</td><td>+4.56%</td><td>22</td></tr>
+            <tr><th scope="row">September 2025</th><td>+6.14%</td><td>50</td><td>+27.28%</td><td>27</td><td>-4.37%</td><td>40</td><td>-6.67%</td><td>22</td></tr>
+            <tr><th scope="row">August 2025</th><td>-2.14%</td><td>46</td><td>+22.13%</td><td>26</td><td>-4.89%</td><td>37</td><td>-7.29%</td><td>22</td></tr>
+            <tr><th scope="row">July 2025</th><td>-8.35%</td><td>48</td><td>+13.70%</td><td>27</td><td>-5.72%</td><td>39</td><td>-7.78%</td><td>22</td></tr>
+            <tr><th scope="row">June 2025</th><td>-13.48%</td><td>48</td><td>-14.29%</td><td>25</td><td>-9.64%</td><td>38</td><td>-4.04%</td><td>21</td></tr>
+            <tr><th scope="row">May 2025</th><td>-14.15%</td><td>43</td><td>-18.19%</td><td class="pim-dash">18*</td><td>-6.17%</td><td>34</td><td>-7.00%</td><td>21</td></tr>
+            <tr><th scope="row">April 2025</th><td>-14.38%</td><td>46</td><td>-20.85%</td><td class="pim-dash">16*</td><td>-7.94%</td><td>33</td><td>-6.48%</td><td>23</td></tr>
+            <tr><th scope="row">March 2025</th><td>-20.57%</td><td>38</td><td>-26.24%</td><td>23</td><td>-8.77%</td><td>34</td><td>-3.37%</td><td>23</td></tr>
+            <tr><th scope="row">February 2025</th><td>-16.88%</td><td>38</td><td>-23.82%</td><td>26</td><td>-7.46%</td><td>31</td><td>-5.20%</td><td>21</td></tr>
+            <tr><th scope="row">January 2025</th><td>-13.64%</td><td>39</td><td>-20.26%</td><td>27</td><td>-7.42%</td><td>28</td><td>-2.49%</td><td class="pim-dash">19*</td></tr>
+            <tr><th scope="row">December 2024</th><td>-9.86%</td><td>41</td><td>-18.34%</td><td>27</td><td>+3.44%</td><td>28</td><td>+11.69%</td><td>20</td></tr>
+            <tr><th scope="row">November 2024</th><td>-7.20%</td><td>39</td><td>-18.03%</td><td>28</td><td>+7.14%</td><td>27</td><td>+20.78%</td><td class="pim-dash">19*</td></tr>
+            <tr><th scope="row">October 2024</th><td>-6.83%</td><td>38</td><td>-12.50%</td><td>27</td><td>+15.39%</td><td>25</td><td>+42.86%</td><td>21</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pi-scrollhint">Scroll the table sideways to see every column.</p>
+      </section>
+
+      <h2 id="pim-full">Full figures for this record</h2>
+      <p class="pim-caption" id="pim-full-caption">October 2025 to October 2026, per segment</p>
+      <div class="pi-table-wrap" tabindex="0" role="region" aria-labelledby="pim-full-caption">
+        <table class="pi-table pim-full">
+          <thead><tr><th scope="col">Segment</th><th scope="col">n</th><th scope="col">Median</th><th scope="col">p25 to p75</th><th scope="col">Share that rose</th><th scope="col">Leave-one-out low to high</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">DDR5</th><td>61</td><td>+322.79%</td><td>+249.08% to +401.95%</td><td>100%</td><td>+321.94% to +322.83%</td></tr>
+            <tr><th scope="row">DDR4</th><td>27</td><td>+106.66%</td><td>+89.73% to +122.46%</td><td>100%</td><td>+106.14% to +108.89%</td></tr>
+            <tr><th scope="row">NVMe SSD</th><td>68</td><td>+143.82%</td><td>+119.71% to +165.45%</td><td>100%</td><td>+143.76% to +143.89%</td></tr>
+            <tr><th scope="row">SATA SSD</th><td>25</td><td>+142.28%</td><td>+103.14% to +250.66%</td><td>100%</td><td>+135.22% to +146.15%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pi-scrollhint">Scroll the table sideways to see every column.</p>
+      <p class="pim-table-note">n is the number of listings paired. p25 and p75 are the quartiles of the per-product changes. Leave-one-out is the range the median takes when any single listing is dropped.</p>
+
+      <h2 id="pim-live">Live market reading</h2>
+      <p class="pim-live-note">What prices have done lately, normally recomputed once a day from each product's latest prices. Short periods only; for the year-over-year figure, use the monthly record above.</p>
+      <div class="pi-table-wrap" tabindex="0" role="region" aria-label="Live market reading table, scrollable">
+        <table class="pi-table" id="piTable">
+          <thead>
+            <tr><th scope="col">Segment</th><th scope="col" class="pim-th-primary">1 month</th><th scope="col">3 months</th><th scope="col">6 months</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">DDR5</th>
+              <td><span class="pi-cell pi-neutral" id="pi-ddr5-1m" data-seg="ddr5" data-period="1m">+3.4%</span><span class="pim-n" id="pi-ddr5-1m-n">n 76</span></td>
+              <td><span class="pi-cell pi-up" id="pi-ddr5-3m" data-seg="ddr5" data-period="3m">+22.2%</span><span class="pim-n" id="pi-ddr5-3m-n">n 76</span></td>
+              <td><span class="pi-cell pi-up" id="pi-ddr5-6m" data-seg="ddr5" data-period="6m">+26.0%</span><span class="pim-n" id="pi-ddr5-6m-n">n 69</span></td>
+            </tr>
+            <tr>
+              <th scope="row">DDR4</th>
+              <td><span class="pi-cell pi-down" id="pi-ddr4-1m" data-seg="ddr4" data-period="1m">-0.4%</span><span class="pim-n" id="pi-ddr4-1m-n">n 32</span></td>
+              <td><span class="pi-cell pi-neutral" id="pi-ddr4-3m" data-seg="ddr4" data-period="3m">+3.9%</span><span class="pim-n" id="pi-ddr4-3m-n">n 32</span></td>
+              <td><span class="pi-cell pi-down" id="pi-ddr4-6m" data-seg="ddr4" data-period="6m">-10.1%</span><span class="pim-n" id="pi-ddr4-6m-n">n 27</span></td>
+            </tr>
+            <tr>
+              <th scope="row">NVMe SSD</th>
+              <td><span class="pi-cell pi-neutral" id="pi-nvme_ssd-1m" data-seg="nvme_ssd" data-period="1m">+3.0%</span><span class="pim-n" id="pi-nvme_ssd-1m-n">n 79</span></td>
+              <td><span class="pi-cell pi-neutral" id="pi-nvme_ssd-3m" data-seg="nvme_ssd" data-period="3m">+9.4%</span><span class="pim-n" id="pi-nvme_ssd-3m-n">n 78</span></td>
+              <td><span class="pi-cell pi-neutral" id="pi-nvme_ssd-6m" data-seg="nvme_ssd" data-period="6m">+1.1%</span><span class="pim-n" id="pi-nvme_ssd-6m-n">n 68</span></td>
+            </tr>
+            <tr>
+              <th scope="row">SATA SSD</th>
+              <td><span class="pi-cell pi-neutral" id="pi-sata_ssd-1m" data-seg="sata_ssd" data-period="1m">+0.8%</span><span class="pim-n" id="pi-sata_ssd-1m-n">n 33</span></td>
+              <td><span class="pi-cell pi-neutral" id="pi-sata_ssd-3m" data-seg="sata_ssd" data-period="3m">+3.0%</span><span class="pim-n" id="pi-sata_ssd-3m-n">n 33</span></td>
+              <td><span class="pi-cell pi-up" id="pi-sata_ssd-6m" data-seg="sata_ssd" data-period="6m">+13.6%</span><span class="pim-n" id="pi-sata_ssd-6m-n">n 28</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pi-scrollhint">Scroll the table sideways to see every period.</p>
+      <p class="pi-asof" id="piAsOf">Last computed November 3, 2026 08:21 UTC</p>
+      <p class="pi-tablenote">Medians over per-period matched subsets; n is the subset size.</p>
+
+      <h2>Notable numbers</h2>
+      <ul class="pi-notables">
+        <li><strong>3 of 235 tracked products sit within 5% of their all-time low</strong>, the closest thing to a buying opportunity in the current market.</li>
+        <li><strong>The index draws on 80,169 product-days of stored prices</strong>, with the deepest series running back to 2015.</li>
+      </ul>
+
+      <h2>What a build's memory and storage costs</h2>
+      <p>This is a dollar basket of one DDR5 kit and two NVMe drives, so it moves differently from the per-segment medians above.</p>
+      <p>The index above measures change. This measures level: what a fixed basket of parts cost, added up. In <strong>October 2026</strong>, the memory and storage for a current build (a 32GB DDR5-6000 kit, a 1TB NVMe drive and a 2TB NVMe drive) cost <strong>$1,104</strong>. The same parts around a DDR4 board (a 32GB DDR4-3200 kit and a 1TB NVMe drive) cost <strong>$407</strong>.</p>
+      <p>Against the same month a year earlier, the current build is <span data-claim="buildcost-current-yoy" data-floor-pct="160">up more than 160%</span> and the DDR4 build is <span data-claim="buildcost-ddr4-yoy" data-floor-pct="90">up more than 90%</span>. These figures come from the same Amazon.com listing price history as the index. Each month's figure is fixed when published and corrected only with a dated note; the current month is not shown.</p>
+      <svg class="buildcost-spark" viewBox="0 0 560 120" role="img" aria-labelledby="pi-bc-t" preserveAspectRatio="none">
+          <title id="pi-bc-t">From $295.04 at the lowest to $1103.97 at the highest over the period</title>
+          <polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="6.0,94.2 18.2,97.0 30.4,99.0 42.5,99.8 54.7,102.9 66.9,107.0 79.1,112.0 91.2,114.0 103.4,112.4 115.6,112.2 127.8,111.1 140.0,108.1 152.1,105.0 164.3,102.9 176.5,103.3 188.7,102.3 200.8,104.7 213.0,102.3 225.2,104.8 237.4,107.1 249.6,107.6 261.7,109.7 273.9,110.2 286.1,108.0 298.3,106.4 310.4,108.9 322.6,107.3 334.8,106.9 347.0,109.8 359.2,109.4 371.3,110.6 383.5,107.5 395.7,111.1 407.9,103.1 420.0,84.1 432.2,49.3 444.4,35.3 456.6,21.7 468.8,21.5 480.9,12.9 493.1,17.9 505.3,25.8 517.5,25.7 529.6,17.1 541.8,12.3 554.0,6.0"/>
+        </svg>
+      <p><a href="/build-cost/">The full series, the basket definitions and what the figures do not tell you</a>, back to January 2023.</p>
+
+      <h2>Methodology</h2>
+      <p>The monthly record at the top is the index's year-over-year figure. It compares each listing with itself a year earlier, using the median of its daily prices in each month. For months after the launch series, a record is frozen after its month ends, once a price fetch timestamped after the month boundary has landed, and is never recomputed; the launch series from October 2024 to September 2026 was reconstructed from stored price history and frozen on October 12, 2026. A correction is listed with its date rather than rewriting the figure. The live market reading and the summary below cover the short-period figures.</p>
+      <p>The summary below covers the live reading. <a href="/methodology/">How MemRadar tracks prices</a> is the full reference: where the data comes from, how every figure is calculated, and what it cannot tell you.</p>
+      <p>Every figure is a <strong>median</strong>, not an average. A single mispriced listing at $1,900 drags a mean badly in a segment of thirty products; the median reports the typical price and stays stable as the catalog changes.</p>
+      <p>Each period compares <strong>the same set of products in both timeframes</strong>. A product only counts toward a period if we have both a current price and a price from that period's baseline window, and both medians are computed over that same subset. Products added recently cannot distort a one-year figure by appearing on only one side of it. Subset sizes differ between periods for this reason, and that is the honest result rather than a flaw.</p>
+      <p>Figures over longer windows rest on smaller, older product sets, since a product only counts if we tracked it that far back. As the catalog grows, a long-window figure can move when its cohort changes, independently of any price movement.</p>
+      <p>Price history for Amazon.com listings is licensed from <strong>Keepa</strong>. Newegg prices come from an official <strong>Rakuten Advertising</strong> product feed and are shown elsewhere on MemRadar as a current-price comparison; they are never part of the index. Prices refresh every few hours and the live reading is normally recomputed once a day. The catalog holds 235 products, 119 memory and 116 storage, with the deepest price history running back to 2015.</p>
+
+      <h2 id="citing">Citing this data</h2>
+      <p>This page has two kinds of Price Index figures, and each should be cited differently.</p>
+      <p><strong>The monthly record</strong>, the year-over-year figure: use the source line or the formal reference in <a href="#pimCitation">the record's citation box above</a>. Both name the record and link its permanent page, and the formal reference carries the date it was frozen, so the figure can be checked after the next record is published.</p>
+      <p><strong>The live market reading</strong>, the one-, three- and six-month figures: attribute it as the live reading, with the date it was computed, since it is recomputed and the figures move.</p>
+      <p class="pi-citation">Source: MemRadar Memory Price Index, live market reading computed <span id="piCitedDate">November 3, 2026 08:21 UTC</span>, memradar.com/price-index/</p>
+      <p>If you are citing this data for a story, our <a href="/data/">data page for journalists and researchers</a> carries current findings, citation guidance, and custom cuts on request.</p>
+      <p>A monthly series of segment medians is available as a <a href="/data/memradar-price-index-monthly.csv" download>CSV download</a>; it reports price levels, not the period changes in the table above.</p>
+      <p>For questions about methodology or figures, email <a href="mailto:hello@memradar.com">hello@memradar.com</a>.</p>
+
+      <h2>Explore the data</h2>
+      <p>Browse every tracked product on the <a href="../ram/">RAM price tracker</a> and the <a href="../ssd/">SSD price tracker</a>, or look at individual histories:</p>
+      <ul class="pi-links">
+        <li><a href="../ram/g-skill-ripjawsv-series-ddr4-ram-32gb-3200mhz/">G.SKILL RipjawsV Series DDR4 RAM 32GB</a>, tracked since 2015</li>
+        <li><a href="../ssd/samsung-960-evo-series-250gb-pcie-nvme/">Samsung 960 EVO Series - 250GB PCIe NVMe</a>, tracked since 2016</li>
+        <li><a href="../ssd/samsung-ssd-860-evo-2tb-2-5-inch-sata/">Samsung SSD 860 EVO 2TB 2.5 Inch SATA</a>, tracked since 2018</li>
+        <li><a href="../ram/crucial-64gb-ddr5-ram-kit-4800mhz/">Crucial 64GB DDR5 RAM Kit</a>, tracked since 2021</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <p class="footer-brand"><strong>MemRadar</strong> · RAM &amp; SSD price tracking for PC builders.</p>
+        <nav class="footer-nav" aria-label="Footer">
+          <div class="footer-col">
+            <h2 class="footer-col-title">Track prices</h2>
+            <ul>
+              <li><a href="/ram/">RAM</a></li>
+              <li><a href="/ssd/">SSDs</a></li>
+              <li><a href="/price-index/">Price Index</a></li>
+              <li><a href="/raycast/">Raycast extension</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title">Research</h2>
+            <ul>
+              <li><a href="/guides/">Guides</a></li>
+              <li><a href="/blog/">Blog</a></li>
+              <li><a href="/glossary/">Glossary</a></li>
+              <li><a href="/methodology/">Methodology</a></li>
+              <li><a href="/data/">Data</a></li>
+              <li><a href="/build-cost/">Build cost</a></li>
+              <li><a href="/feed.xml">RSS</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title">Site</h2>
+            <ul>
+              <li><a href="/about.html">About</a></li>
+              <li><a href="/faq/">FAQ</a></li>
+              <li><a href="/contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title">Legal</h2>
+            <ul>
+              <li><a href="/affiliate.html">Affiliate Disclosure</a></li>
+              <li><a href="/privacy.html">Privacy</a></li>
+              <li><a href="/terms.html">Terms</a></li>
+            </ul>
+          </div>
+        </nav>
+        <div class="footer-social">
+          <a href="https://bsky.app/profile/memradar.bsky.social" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="MemRadar on Bluesky">
+            <svg class="footer-social-icon" width="18" height="18" viewBox="0 0 568 501" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M123.121 33.6637C188.241 82.5526 258.281 181.681 284 234.873C309.719 181.681 379.759 82.5526 444.879 33.6637C491.866 -1.61183 568 -28.9064 568 57.9464C568 75.2916 558.055 203.659 552.222 224.501C531.947 296.954 458.067 315.434 392.347 304.249C507.222 323.8 536.444 388.56 473.333 453.32C353.473 576.312 301.061 422.461 287.631 383.039C285.169 375.812 284.017 372.431 284 375.306C283.983 372.431 282.831 375.812 280.369 383.039C266.939 422.461 214.527 576.312 94.6667 453.32C31.5556 388.56 60.7778 323.8 175.653 304.249C109.933 315.434 36.0535 296.954 15.7778 224.501C9.94525 203.659 0 75.2916 0 57.9464C0 -28.9064 76.1345 -1.61183 123.121 33.6637Z"/></svg>
+          </a>
+        </div>
+        <p class="footer-legal">MemRadar participates in Newegg's affiliate program via Rakuten Advertising. Links to Newegg may be affiliate links. If you purchase through them, we may earn a small commission at no extra cost to you. Links to Amazon are not affiliate links.</p>
+        <p class="footer-copyright">© <span class="footer-year">2026</span> MemRadar</p>
+        <script>document.querySelectorAll(".footer-year").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js?v=20261029"></script>
+  <script src="../js/theme.js?v=20261029"></script>
+  <script src="../js/mobile-nav.js?v=20261029"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="../js/supabase-client.js?v=20261029"></script>
+  <script src="../js/pim-cite.js?v=20261029"></script>
+  <script src="../js/price-index.js?v=20261029"></script>
+  <script src="../js/search.js?v=20261029"></script>
+</body>
+</html>

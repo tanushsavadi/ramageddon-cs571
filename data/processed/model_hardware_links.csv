@@ -1,0 +1,388 @@
+model,hardware_mention,hardware_quantity,match,hardware_name,family_level_name
+MAI-Base-2,NVIDIA GB200,16000.0,exact,NVIDIA GB200,False
+Mistral Large 4,NVIDIA GB200,3800.0,exact,NVIDIA GB200,False
+GPT-6 Astra,NVIDIA GB200,100000.0,exact,NVIDIA GB200,False
+Motif-3,NVIDIA B200,768.0,exact,NVIDIA B200,False
+Inkling,NVIDIA GB300 (Blackwell Ultra),,exact,NVIDIA GB300 (Blackwell Ultra),False
+Solar Open2 250B,NVIDIA B200,1656.0,exact,NVIDIA B200,False
+Solar Open2 250B,NVIDIA H200,1656.0,unmatched,,False
+Composer 2.5,NVIDIA B300 (Blackwell Ultra),,exact,NVIDIA B300 (Blackwell Ultra),False
+GPT-5.5,NVIDIA GB200,,exact,NVIDIA GB200,False
+GPT-5.5,NVIDIA GB300 (Blackwell Ultra),,exact,NVIDIA GB300 (Blackwell Ultra),False
+MolmoAct 2,NVIDIA H100 SXM5 80GB,64.0,exact,NVIDIA H100 SXM5 80GB,False
+Composer 2,NVIDIA B300 (Blackwell Ultra),,exact,NVIDIA B300 (Blackwell Ultra),False
+SWE 1.6,NVIDIA GB200,2000.0,exact,NVIDIA GB200,False
+GLM-5,Huawei Ascend 910C,,exact,Huawei Ascend 910C,False
+Kimi K2.5,NVIDIA H800 SXM5,,exact,NVIDIA H800 SXM5,False
+K-EXAONE,NVIDIA B200 GPUs,512.0,unmatched,,False
+VAETKI,Nvidia H100 80G,1016.0,unmatched,,False
+A.X K1,NVIDIA H200,1536.0,unmatched,,False
+Nemotron 3-Nano-30B-A3B,NVIDIA H100 SXM5 80GB,,exact,NVIDIA H100 SXM5 80GB,False
+Olmo 3,NVIDIA H100 SXM5 80GB,1024.0,exact,NVIDIA H100 SXM5 80GB,False
+Gemini 3 Pro,Google TPU v7 Ironwood,,exact,Google TPU v7 Ironwood,False
+Gemini Robotics-ER 1.5,Google TPU v4,,exact,Google TPU v4,False
+Gemini Robotics-ER 1.5,Google TPU v5e,,exact,Google TPU v5e,False
+Gemini Robotics-ER 1.5,Google TPU v6e Trillium,,exact,Google TPU v6e Trillium,False
+gpt-oss-120b,NVIDIA H100 SXM5 80GB,,exact,NVIDIA H100 SXM5 80GB,False
+gpt-oss-20b,NVIDIA H100 SXM5 80GB,,exact,NVIDIA H100 SXM5 80GB,False
+MindLink-72B,NVIDIA A800 PCIe 80 GB,,exact,NVIDIA A800 PCIe 80 GB,False
+EXAONE 4.0 (32B),NVIDIA H200 SXM,512.0,exact,NVIDIA H200 SXM,False
+Kimi K2,NVIDIA H800 SXM5,,exact,NVIDIA H800 SXM5,False
+FGN,Google TPU v5p,,exact,Google TPU v5p,False
+FGN,Google TPU v6e Trillium,,exact,Google TPU v6e Trillium,False
+Seed1.5-VL,NVIDIA H800 SXM5,,exact,NVIDIA H800 SXM5,False
+Pangu Ultra,Huawei Ascend 910B,8192.0,exact,Huawei Ascend 910B,True
+Llama 4 Behemoth (preview),NVIDIA H100 SXM5 80GB,32000.0,exact,NVIDIA H100 SXM5 80GB,False
+DeepSeek-V3 (Mar 2025),NVIDIA H800 SXM5,2048.0,exact,NVIDIA H800 SXM5,False
+Diffusion Renderer,NVIDIA A100,32.0,exact,NVIDIA A100,True
+EXAONE Deep 32B,NVIDIA H100 SXM5 80GB,512.0,exact,NVIDIA H100 SXM5 80GB,False
+Grok 3,NVIDIA H100 SXM5 80GB,80000.0,exact,NVIDIA H100 SXM5 80GB,False
+Eagle 2,NVIDIA H100 SXM5 80GB,256.0,exact,NVIDIA H100 SXM5 80GB,False
+STORM-B/8,NVIDIA A100,16.0,exact,NVIDIA A100,True
+DeepSeek-V3,NVIDIA H800 SXM5,2048.0,exact,NVIDIA H800 SXM5,False
+Apollo 7B,NVIDIA A100,128.0,exact,NVIDIA A100,True
+Llama 3.3 70B,NVIDIA H100 SXM5 80GB,,exact,NVIDIA H100 SXM5 80GB,False
+NVILA 15B,NVIDIA H100 SXM5 80GB,128.0,exact,NVIDIA H100 SXM5 80GB,False
+Amazon Nova Pro,Amazon Trainium1,,exact,Amazon Trainium1,False
+Amazon Nova Pro,NVIDIA A100,,exact,NVIDIA A100,True
+Amazon Nova Pro,NVIDIA H100 SXM5 80GB,,exact,NVIDIA H100 SXM5 80GB,False
+Fugatto 1,NVIDIA A100,32.0,exact,NVIDIA A100,True
+NVLM-X 72B,NVIDIA H100 SXM5 80GB,128.0,exact,NVIDIA H100 SXM5 80GB,False
+NVLM-H 72B,NVIDIA H100 SXM5 80GB,128.0,exact,NVIDIA H100 SXM5 80GB,False
+NVLM-D 72B,NVIDIA H100 SXM5 80GB,128.0,exact,NVIDIA H100 SXM5 80GB,False
+Yi-Lightning,NVIDIA H100 SXM5 80GB,2000.0,exact,NVIDIA H100 SXM5 80GB,False
+CHAI-1,NVIDIA A100,128.0,exact,NVIDIA A100,True
+RDT-1B,NVIDIA H100 PCIe,48.0,exact,NVIDIA H100 PCIe,False
+Movie Gen Video,NVIDIA H100 SXM5 80GB,6144.0,exact,NVIDIA H100 SXM5 80GB,False
+Llama 3.2 11B,NVIDIA H100 SXM5 80GB,,exact,NVIDIA H100 SXM5 80GB,False
+Oryx 34B,NVIDIA A800 SXM,64.0,exact,NVIDIA A800 SXM,False
+Jamba 1.5-Large,NVIDIA H100 SXM5 80GB,,exact,NVIDIA H100 SXM5 80GB,False
+Grok-2,NVIDIA H100 SXM5 80GB,,exact,NVIDIA H100 SXM5 80GB,False
+AFM-server,Google TPU v4,8192.0,exact,Google TPU v4,False
+AFM-on-device,Google TPU v5p,2048.0,exact,Google TPU v5p,False
+Llama 3.1-405B,NVIDIA H100 SXM5 80GB,16384.0,exact,NVIDIA H100 SXM5 80GB,False
+Cambrian-1-34B,Google TPU v4,512.0,exact,Google TPU v4,False
+Nemotron-4 340B,NVIDIA H100 SXM5 80GB,6144.0,exact,NVIDIA H100 SXM5 80GB,False
+OpenVLA,NVIDIA A100,64.0,exact,NVIDIA A100,True
+ALLaM adapted 70B,NVIDIA A100,,exact,NVIDIA A100,True
+Octo-Base,Google TPU v4,128.0,exact,Google TPU v4,False
+AlphaFold 3,NVIDIA A100,256.0,exact,NVIDIA A100,True
+VILA1.5-13B,NVIDIA A100,128.0,exact,NVIDIA A100,True
+GenCast,Google TPU v5e,32.0,exact,Google TPU v5e,False
+Llama 3-70B,NVIDIA H100 SXM5 80GB,,exact,NVIDIA H100 SXM5 80GB,False
+Reka Core,NVIDIA A100,,exact,NVIDIA A100,True
+Reka Core,NVIDIA H100 SXM5 80GB,,exact,NVIDIA H100 SXM5 80GB,False
+DBRX,NVIDIA H100 SXM5 80GB,,exact,NVIDIA H100 SXM5 80GB,False
+ManiGaussian,NVIDIA GeForce RTX 4090,2.0,exact,NVIDIA GeForce RTX 4090,False
+Inflection-2.5,NVIDIA H100 SXM5 80GB,,exact,NVIDIA H100 SXM5 80GB,False
+Mistral Large,NVIDIA H100 SXM5 80GB,,exact,NVIDIA H100 SXM5 80GB,False
+MegaScale (Production),NVIDIA A100,12288.0,exact,NVIDIA A100,True
+Gemini 1.5 Pro,Google TPU v4,,exact,Google TPU v4,False
+Aya,Google TPU v4,128.0,exact,Google TPU v4,False
+AlphaGeometry,Google TPU v3,,exact,Google TPU v3,False
+CoRe,NVIDIA A100 SXM4 40 GB,,exact,NVIDIA A100 SXM4 40 GB,False
+GQA-8-XXL,Google TPU v3,,exact,Google TPU v3,False
+nekomata-14b,Amazon Trainium1,256.0,exact,Amazon Trainium1,False
+Gemini Nano-2,Google TPU v5e,,exact,Google TPU v5e,False
+Gemini Nano-1,Google TPU v5e,,exact,Google TPU v5e,False
+VILA-13B,NVIDIA A100 SXM4 80 GB,128.0,exact,NVIDIA A100 SXM4 80 GB,False
+SeamlessM4T,NVIDIA V100,,exact,NVIDIA V100,False
+Llama Guard,NVIDIA A100 SXM4 80 GB,,exact,NVIDIA A100 SXM4 80 GB,False
+Gemini 1.0 Ultra,Google TPU v4,57000.0,exact,Google TPU v4,False
+Gemini 1.0 Pro,Google TPU v4,,exact,Google TPU v4,False
+GNoME for crystal discovery,Google TPU v4,4.0,exact,Google TPU v4,False
+Inflection-2,NVIDIA H100 SXM5 80GB,5000.0,exact,NVIDIA H100 SXM5 80GB,False
+Nemotron-3-8B,NVIDIA A100,1024.0,exact,NVIDIA A100,True
+Volcano 13B,NVIDIA A100 SXM4 80 GB,,exact,NVIDIA A100 SXM4 80 GB,False
+SPHINX (Llama 2 13B),NVIDIA A100 SXM4 40 GB,32.0,exact,NVIDIA A100 SXM4 40 GB,False
+RoFormer,NVIDIA V100,4.0,exact,NVIDIA V100,False
+MultiBand Diffusion,NVIDIA V100,,exact,NVIDIA V100,False
+LLaVA 1.5,NVIDIA A100,8.0,exact,NVIDIA A100,True
+BLUUMI,AMD Radeon Instinct MI250X,,exact,AMD Radeon Instinct MI250X,False
+Yi-34B,NVIDIA A100,128.0,exact,NVIDIA A100,True
+Skywork-13B,NVIDIA A800 PCIe 40 GB,512.0,exact,NVIDIA A800 PCIe 40 GB,False
+CODEFUSION (Python),NVIDIA V100,4.0,exact,NVIDIA V100,False
+Ferret (13B),NVIDIA A100,8.0,exact,NVIDIA A100,True
+RoseTTAFold All-Atom (RFAA),NVIDIA RTX A6000,,exact,NVIDIA RTX A6000,False
+FinGPT-13B,NVIDIA GeForce RTX 3090,1.0,exact,NVIDIA GeForce RTX 3090,True
+CTM (CIFAR-10),NVIDIA V100,4.0,exact,NVIDIA V100,False
+Amazon Titan,NVIDIA A100,13760.0,exact,NVIDIA A100,True
+Show-1,NVIDIA A100,,exact,NVIDIA A100,True
+Robot Parkour,NVIDIA GeForce RTX 3090,,exact,NVIDIA GeForce RTX 3090,True
+Falcon-180B,NVIDIA A100 SXM4 40 GB,4096.0,exact,NVIDIA A100 SXM4 40 GB,False
+Swift,NVIDIA GeForce RTX 3090,1.0,exact,NVIDIA GeForce RTX 3090,True
+Jais,Cerebras CS-2,16.0,unmatched,,False
+PeptideBERT,NVIDIA GeForce GTX 1080 Ti,1.0,exact,NVIDIA GeForce GTX 1080 Ti,False
+GGNN,NVIDIA A100 SXM4 80 GB,2.0,exact,NVIDIA A100 SXM4 80 GB,False
+AudioLM,Google TPU v4,,exact,Google TPU v4,False
+Llama 2-70B,NVIDIA A100 SXM4 80 GB,1000.0,exact,NVIDIA A100 SXM4 80 GB,False
+Llama 2-7B,NVIDIA A100 SXM4 80 GB,,exact,NVIDIA A100 SXM4 80 GB,False
+GPT3-2.7B (FlashAttention-2),NVIDIA A100 SXM4 80 GB,8.0,exact,NVIDIA A100 SXM4 80 GB,False
+xTrimoPGLM -100B,NVIDIA A100 SXM4 40 GB,768.0,exact,NVIDIA A100 SXM4 40 GB,False
+InternLM,NVIDIA A100 SXM4 80 GB,,exact,NVIDIA A100 SXM4 80 GB,False
+Pangu-Weather,NVIDIA V100,192.0,exact,NVIDIA V100,False
+HyenaDNA,NVIDIA A100,8.0,exact,NVIDIA A100,True
+GPT-4 (Jun 2023),NVIDIA A100 SXM4 40 GB,25000.0,exact,NVIDIA A100 SXM4 40 GB,False
+Goat-7B,NVIDIA A10 PCIe,,exact,NVIDIA A10 PCIe,False
+CodeT5+,NVIDIA A100,,exact,NVIDIA A100,True
+CoEdiT-xxl,NVIDIA A100,,exact,NVIDIA A100,True
+InstructBLIP,NVIDIA A100 SXM4 40 GB,16.0,exact,NVIDIA A100 SXM4 40 GB,False
+PaLM 2,Google TPU v4,,exact,Google TPU v4,False
+StarCoder,NVIDIA A100 SXM4 80 GB,512.0,exact,NVIDIA A100 SXM4 80 GB,False
+ImageBind,NVIDIA V100,,exact,NVIDIA V100,False
+ImageBind,NVIDIA A100,,exact,NVIDIA A100,True
+LLaVA,NVIDIA A100,8.0,exact,NVIDIA A100,True
+DINOv2,NVIDIA A100 SXM4 40 GB,,exact,NVIDIA A100 SXM4 40 GB,False
+Incoder-6.7B,NVIDIA V100,,exact,NVIDIA V100,False
+Segment Anything Model,NVIDIA A100,256.0,exact,NVIDIA A100,True
+BloombergGPT,NVIDIA A100,512.0,exact,NVIDIA A100,True
+VideoMAE V2,NVIDIA A100 SXM4 80 GB,64.0,exact,NVIDIA A100 SXM4 80 GB,False
+SigLIP 400M,Google TPU v4,32.0,exact,Google TPU v4,False
+PanGu-Σ,Huawei Ascend 910,512.0,exact,Huawei Ascend 910,True
+GPT-4 (Mar 2023),NVIDIA A100 SXM4 40 GB,25000.0,exact,NVIDIA A100 SXM4 40 GB,False
+Falcon-40B,NVIDIA A100,384.0,exact,NVIDIA A100,True
+AudioGen,NVIDIA A100,,exact,NVIDIA A100,True
+DiT-XL/2,Google TPU v3,,exact,Google TPU v3,False
+LLaMA-65B,NVIDIA A100,2048.0,exact,NVIDIA A100,True
+ViT-22B,Google TPU v4,1024.0,exact,Google TPU v4,False
+BLIP-2 (Q-Former),NVIDIA A100 SXM4 40 GB,16.0,exact,NVIDIA A100 SXM4 40 GB,False
+DDPM-IP (CelebA),NVIDIA V100,,exact,NVIDIA V100,False
+Ankh_large,Google TPU v4,64.0,exact,Google TPU v4,False
+Nucleotide Transformer,NVIDIA A100,128.0,exact,NVIDIA A100,True
+DreamerV3,NVIDIA V100,16.0,exact,NVIDIA V100,False
+VALL-E,NVIDIA V100,,exact,NVIDIA V100,False
+Hybrid H3-2.7B,NVIDIA A100 SXM4 80 GB,8.0,exact,NVIDIA A100 SXM4 80 GB,False
+CaLM,NVIDIA Quadro RTX 4000,4.0,exact,NVIDIA Quadro RTX 4000,False
+Vega v2,NVIDIA A100,320.0,exact,NVIDIA A100,True
+DiT-XL/2 + Discriminator Guidance,NVIDIA A100,,exact,NVIDIA A100,True
+Discriminator Guidance,NVIDIA A100 PCIe,,exact,NVIDIA A100 PCIe,False
+AR-LDM,NVIDIA A100,,exact,NVIDIA A100,True
+Fusion in Encoder,NVIDIA A100 SXM4 80 GB,,exact,NVIDIA A100 SXM4 80 GB,False
+Galactica,NVIDIA A100 SXM4 80 GB,128.0,exact,NVIDIA A100 SXM4 80 GB,False
+EVA-01,NVIDIA A100 SXM4 40 GB,128.0,exact,NVIDIA A100 SXM4 40 GB,False
+eDiff-I,NVIDIA A100,,exact,NVIDIA A100,True
+EnCodec,NVIDIA A100,,exact,NVIDIA A100,True
+U-PaLM (540B),Google TPU v4,512.0,exact,Google TPU v4,False
+Flan-PaLM 540B,Google TPU v4,512.0,exact,Google TPU v4,False
+AlphaTensor,Google TPU v3,64.0,exact,Google TPU v3,False
+DiffDock,NVIDIA RTX A6000,,exact,NVIDIA RTX A6000,False
+SauTech,NVIDIA A100,8.0,exact,NVIDIA A100,True
+PaLI,Google TPU v4,1024.0,exact,Google TPU v4,False
+BlenderBot 3,NVIDIA A100 SXM4 40 GB,128.0,exact,NVIDIA A100 SXM4 40 GB,False
+GLM-130B,NVIDIA A100 SXM4 40 GB,768.0,exact,NVIDIA A100 SXM4 40 GB,False
+AlexaTM 20B,NVIDIA A100,128.0,exact,NVIDIA A100,True
+OmegaPLM,NVIDIA A100 SXM4 80 GB,,exact,NVIDIA A100 SXM4 80 GB,False
+ESM2-15B,NVIDIA V100,512.0,exact,NVIDIA V100,False
+BLOOM-176B,NVIDIA A100 SXM4 80 GB,384.0,exact,NVIDIA A100 SXM4 80 GB,False
+NLLB,NVIDIA A100 SXM4 80 GB,,exact,NVIDIA A100 SXM4 80 GB,False
+CodeT5-large,NVIDIA A100,,exact,NVIDIA A100,True
+Minerva (540B),Google TPU v4,1024.0,exact,Google TPU v4,False
+ProGen2-xlarge,Google TPU v3,,exact,Google TPU v3,False
+Parti,Google TPU v4,,exact,Google TPU v4,False
+CoCa,Google TPU v4,2048.0,exact,Google TPU v4,False
+DITTO,NVIDIA V100,8.0,exact,NVIDIA V100,False
+Diffusion-GAN,NVIDIA V100,,exact,NVIDIA V100,False
+Tranception,NVIDIA A100,64.0,exact,NVIDIA A100,True
+GPT-2 Medium (FlashAttention),NVIDIA A100 SXM4 40 GB,8.0,exact,NVIDIA A100 SXM4 40 GB,False
+Imagen,Google TPU v4,256.0,exact,Google TPU v4,False
+Gato,Google TPU v3,256.0,exact,Google TPU v3,False
+UL2,Google TPU v4,512.0,exact,Google TPU v4,False
+OPT-175B,NVIDIA A100 SXM4 80 GB,1024.0,exact,NVIDIA A100 SXM4 80 GB,False
+Flamingo,Google TPU v4,1536.0,exact,Google TPU v4,False
+Sparse all-MLP,NVIDIA V100,,exact,NVIDIA V100,False
+Stable Diffusion (LDM-KL-8-G),NVIDIA A100,256.0,exact,NVIDIA A100,True
+PaLM (540B),Google TPU v4,6144.0,exact,Google TPU v4,False
+Chinchilla,Google TPU v4,,exact,Google TPU v4,False
+Chinchilla,Google TPU v3,,exact,Google TPU v3,False
+GPT-3.5 (davinci-002),NVIDIA A100 SXM4 40 GB,,exact,NVIDIA A100 SXM4 40 GB,False
+Statement Curriculum Learning,NVIDIA A100,,exact,NVIDIA A100,True
+PolyCoder,NVIDIA Quadro RTX 8000,,exact,NVIDIA Quadro RTX 8000,False
+FourCastNet,NVIDIA A100,64.0,exact,NVIDIA A100,True
+ProteinBERT,NVIDIA Quadro RTX 5000,1.0,exact,NVIDIA Quadro RTX 5000,False
+LaMDA,Google TPU v3,1024.0,exact,Google TPU v3,False
+GPT-NeoX-20B,NVIDIA A100 SXM4 40 GB,96.0,exact,NVIDIA A100 SXM4 40 GB,False
+AlphaCode,Google TPU v4,3750.0,exact,Google TPU v4,False
+Detic,NVIDIA V100,32.0,exact,NVIDIA V100,False
+ERNIE 3.0 Titan,NVIDIA Tesla V100 DGXS 32 GB,1920.0,exact,NVIDIA Tesla V100 DGXS 32 GB,False
+ERNIE 3.0 Titan,Huawei Ascend 910,1920.0,exact,Huawei Ascend 910,True
+XGLM-7.5B,NVIDIA A100,256.0,exact,NVIDIA A100,True
+LDM-1.45B,NVIDIA A100,,exact,NVIDIA A100,True
+LongT5,Google TPU v3,128.0,exact,Google TPU v3,False
+GLaM,Google TPU v4,1024.0,exact,Google TPU v4,False
+Gopher (280B),Google TPU v3,4096.0,exact,Google TPU v3,False
+NÜWA,NVIDIA A100,,exact,NVIDIA A100,True
+Florence,NVIDIA A100 SXM4 40 GB,512.0,exact,NVIDIA A100 SXM4 40 GB,False
+BASIC-L,Google TPU v4,,exact,Google TPU v4,False
+Swin Transformer V2 (SwinV2-G),NVIDIA A100 SXM4 40 GB,,exact,NVIDIA A100 SXM4 40 GB,False
+AliceMind-MMU,NVIDIA A100,8.0,exact,NVIDIA A100,True
+ViT-G/14 (LiT),Google TPU v3,,exact,Google TPU v3,False
+Projected GAN,NVIDIA V100,,exact,NVIDIA V100,False
+Projected GAN,NVIDIA Quadro RTX 6000,,exact,NVIDIA Quadro RTX 6000,False
+CodeT5-base,NVIDIA A100,,exact,NVIDIA A100,True
+S4,NVIDIA A100,8.0,exact,NVIDIA A100,True
+Megatron-Turing NLG 530B,NVIDIA A100 SXM4 80 GB,4480.0,exact,NVIDIA A100 SXM4 80 GB,False
+AlphaFold-Multimer,Google TPU v3,64.0,exact,Google TPU v3,False
+Turing ULRv5,NVIDIA A100,256.0,exact,NVIDIA A100,True
+TrOCR,NVIDIA V100,32.0,exact,NVIDIA V100,False
+PLATO-XL,NVIDIA V100,256.0,exact,NVIDIA V100,False
+HyperCLOVA 204B,NVIDIA A100,,exact,NVIDIA A100,True
+PermuteFormer,NVIDIA V100,8.0,exact,NVIDIA V100,False
+FLAN 137B,Google TPU v3,,exact,Google TPU v3,False
+DNABERT,NVIDIA GeForce RTX 2080 Ti 11GB,,exact,NVIDIA GeForce RTX 2080 Ti 11GB,False
+Jurassic-1-Jumbo,NVIDIA A100,,exact,NVIDIA A100,True
+YOLOX-X,NVIDIA V100,8.0,exact,NVIDIA V100,False
+SEER,NVIDIA V100,512.0,exact,NVIDIA V100,False
+GOAT,Google TPU v3,,exact,Google TPU v3,False
+ERNIE 3.0,NVIDIA V100,384.0,exact,NVIDIA V100,False
+Adaptive Input Transformer + RD,NVIDIA V100,8.0,exact,NVIDIA V100,False
+Fold2Seq,NVIDIA Tesla K80,2.0,exact,NVIDIA Tesla K80,False
+EfficientNetV2-XL,Google TPU v3,16.0,exact,Google TPU v3,False
+StyleGAN3-T,NVIDIA V100,8.0,exact,NVIDIA V100,False
+StyleGAN3-R,NVIDIA V100,8.0,exact,NVIDIA V100,False
+Denoising Diffusion Probabilistic Models (LSUN Bedroom),Google TPU v3,,exact,Google TPU v3,False
+ALIGN,Google TPU v3,512.0,exact,Google TPU v3,False
+DeBERTa,NVIDIA V100,256.0,exact,NVIDIA V100,False
+EMDR,NVIDIA A100,,exact,NVIDIA A100,True
+CoAtNet,Google TPU v3,,exact,Google TPU v3,False
+ViT-G/14,Google TPU v3,2048.0,exact,Google TPU v3,False
+ByT5-XXL,Google TPU v3,,exact,Google TPU v3,False
+CogView,NVIDIA Tesla V100 DGXS 16 GB,512.0,exact,NVIDIA Tesla V100 DGXS 16 GB,False
+MedBERT,NVIDIA Tesla V100 DGXS 32 GB,1.0,exact,NVIDIA Tesla V100 DGXS 32 GB,False
+ADM,NVIDIA V100,,exact,NVIDIA V100,False
+ProtBERT-BFD,Google TPU v3,1024.0,exact,Google TPU v3,False
+PLUG,NVIDIA A100,128.0,exact,NVIDIA A100,True
+M6-T,NVIDIA Tesla V100 DGXS 32 GB,480.0,exact,NVIDIA Tesla V100 DGXS 32 GB,False
+Meta Pseudo Labels,Google TPU v3,1024.0,exact,Google TPU v3,False
+SRU++ Large,NVIDIA V100,,exact,NVIDIA V100,False
+MSA Transformer,NVIDIA Tesla V100 DGXS 32 GB,32.0,exact,NVIDIA Tesla V100 DGXS 32 GB,False
+DLWP,NVIDIA Tesla V100 DGXS 32 GB,1.0,exact,NVIDIA Tesla V100 DGXS 32 GB,False
+DeiT-B,NVIDIA V100,,exact,NVIDIA V100,False
+Switch,Google TPU v3,1024.0,exact,Google TPU v3,False
+DALL-E,NVIDIA Tesla V100 DGXS 16 GB,1024.0,exact,NVIDIA Tesla V100 DGXS 16 GB,False
+CLIP (ViT L/14@336px),NVIDIA V100,256.0,exact,NVIDIA V100,False
+CT-MoS (WT2),NVIDIA GeForce GTX 1080 Ti,4.0,exact,NVIDIA GeForce GTX 1080 Ti,False
+DensePhrases,NVIDIA TITAN Xp,8.0,exact,NVIDIA TITAN Xp,False
+ESM1b,NVIDIA V100,128.0,exact,NVIDIA V100,False
+CPM-Large,NVIDIA V100,64.0,exact,NVIDIA V100,False
+AlphaFold 2,Google TPU v3,,exact,Google TPU v3,False
+wave2vec 2.0 LARGE,NVIDIA Tesla V100 DGXS 32 GB,,exact,NVIDIA Tesla V100 DGXS 32 GB,False
+ViT-Huge/14,Google TPU v3,,exact,Google TPU v3,False
+German ELECTRA Large,Google TPU v3,64.0,exact,Google TPU v3,False
+Conformer + Wav2vec 2.0 + Noisy Student,Google TPU v3,256.0,exact,Google TPU v3,False
+LUKE,NVIDIA V100,16.0,exact,NVIDIA V100,False
+ProBERTa,NVIDIA V100,4.0,exact,NVIDIA V100,False
+DeLighT,NVIDIA V100,8.0,exact,NVIDIA V100,False
+GShard (dense),Google TPU v3,1024.0,exact,Google TPU v3,False
+GPT-3 175B (davinci),NVIDIA Tesla V100 DGXS 32 GB,10000.0,exact,NVIDIA Tesla V100 DGXS 32 GB,False
+DETR,NVIDIA V100,,exact,NVIDIA V100,False
+Retrieval-Augmented Generator,NVIDIA Tesla V100 PCIe 32 GB,,exact,NVIDIA Tesla V100 PCIe 32 GB,False
+NAS+ESS (23M),NVIDIA GeForce GTX 1080 Ti,1.0,exact,NVIDIA GeForce GTX 1080 Ti,False
+UnifiedQA,Google TPU v3,8.0,exact,Google TPU v3,False
+Once for All,NVIDIA V100,,exact,NVIDIA V100,False
+MetNet,Google TPU v3,256.0,exact,Google TPU v3,False
+TransformerXL + spectrum control,NVIDIA V100,4.0,exact,NVIDIA V100,False
+FFN SwiGLU,Google TPU v2,16.0,exact,Google TPU v2,False
+Turing-NLG,NVIDIA Tesla V100 DGXS 32 GB,256.0,exact,NVIDIA Tesla V100 DGXS 32 GB,False
+SimCLR,Google TPU v3,,exact,Google TPU v3,False
+ALBERT-xxlarge,Google TPU v3,512.0,exact,Google TPU v3,False
+TaLK Convolution,NVIDIA GeForce RTX 2080 Ti 11GB,8.0,exact,NVIDIA GeForce RTX 2080 Ti 11GB,False
+Theseus 6/768,NVIDIA V100,,exact,NVIDIA V100,False
+Meena,Google TPU v3,1024.0,exact,Google TPU v3,False
+ContextNet + Noisy Student,Google TPU v3,,exact,Google TPU v3,False
+Big Transfer (BiT-L),Google TPU v3,,exact,Google TPU v3,False
+DD-PPO,NVIDIA V100,64.0,exact,NVIDIA V100,False
+OpenAI Five Rerun,NVIDIA P100,512.0,exact,NVIDIA P100,True
+OpenAI Five,NVIDIA P100,1536.0,exact,NVIDIA P100,True
+StyleGAN2,NVIDIA V100,8.0,exact,NVIDIA V100,False
+Noisy Student (L2),Google TPU v3,1024.0,exact,Google TPU v3,False
+CamemBERT,NVIDIA V100,,exact,NVIDIA V100,False
+XLM-RoBERTa,NVIDIA Tesla V100 DGXS 32 GB,500.0,exact,NVIDIA Tesla V100 DGXS 32 GB,False
+AlphaStar,Google TPU v3,384.0,exact,Google TPU v3,False
+T5-11B,Google TPU v3,512.0,exact,Google TPU v3,False
+T5-3B,Google TPU v3,,exact,Google TPU v3,False
+DistilBERT,NVIDIA Tesla V100 DGXS 16 GB,,exact,NVIDIA Tesla V100 DGXS 16 GB,False
+AlphaX-1,NVIDIA GeForce GTX 1080 Ti,,exact,NVIDIA GeForce GTX 1080 Ti,False
+ALBERT,Google TPU v3,,exact,Google TPU v3,False
+Megatron-LM (8.3B),NVIDIA Tesla V100 DGXS 32 GB,512.0,exact,NVIDIA Tesla V100 DGXS 32 GB,False
+Megatron-LM (1.2B),NVIDIA Tesla V100 SXM3 32 GB,1.0,exact,NVIDIA Tesla V100 SXM3 32 GB,False
+Megatron-BERT,NVIDIA Tesla V100S PCIe 32 GB,512.0,exact,NVIDIA Tesla V100S PCIe 32 GB,False
+trRosetta,NVIDIA TITAN RTX,1.0,unmatched,,False
+RoBERTa Large,NVIDIA Tesla V100 DGXS 32 GB,1024.0,exact,NVIDIA Tesla V100 DGXS 32 GB,False
+XLNet,Google TPU v3,,exact,Google TPU v3,False
+WeNet (Penn Treebank),NVIDIA V100,1.0,exact,NVIDIA V100,False
+Cross-lingual alignment,NVIDIA GeForce GTX 1080 Ti,,exact,NVIDIA GeForce GTX 1080 Ti,False
+SciBERT,Google TPU v3,4.0,exact,Google TPU v3,False
+KataGo,NVIDIA Tesla V100 DGXS 16 GB,,exact,NVIDIA Tesla V100 DGXS 16 GB,False
+GPT-2 (1.5B),Google TPU v3,,exact,Google TPU v3,False
+Hanabi 4 player,NVIDIA V100,,exact,NVIDIA V100,False
+Transformer-XL (257M),Google TPU v3,32.0,exact,Google TPU v3,False
+StyleGAN,NVIDIA V100,8.0,exact,NVIDIA V100,False
+SPN (ImageNet 128),Google TPU v3,,exact,Google TPU v3,False
+Mesh-TensorFlow Transformer 4.9B (language),Google TPU v2,256.0,exact,Google TPU v2,False
+Mesh-TensorFlow Transformer 2.9B (translation),Google TPU v2,64.0,exact,Google TPU v2,False
+MemoReader,NVIDIA M40,,exact,NVIDIA M40,False
+BERT-Large,Google TPU v2,64.0,exact,Google TPU v2,False
+Transformer (Adaptive Input Embeddings) WT103,NVIDIA V100,8.0,exact,NVIDIA V100,False
+Transformer + Simple Recurrent Unit,NVIDIA V100,8.0,exact,NVIDIA V100,False
+Big Transformer for Back-Translation,NVIDIA Tesla V100 DGXS 16 GB,128.0,exact,NVIDIA Tesla V100 DGXS 16 GB,False
+Big-Little Net,NVIDIA Tesla K80,,exact,NVIDIA Tesla K80,False
+GPT-1,NVIDIA Quadro P600,8.0,exact,NVIDIA Quadro P600,False
+ResNeXt-101 32x48d,NVIDIA V100,336.0,exact,NVIDIA V100,False
+YOLOv3,NVIDIA M40,,exact,NVIDIA M40,False
+YOLOv3,NVIDIA GeForce GTX TITAN X,,exact,NVIDIA GeForce GTX TITAN X,False
+4 layer QRNN (h=2500),NVIDIA Quadro GP100,1.0,unmatched,,False
+IMPALA,NVIDIA P100,1.0,exact,NVIDIA P100,True
+QRNN,NVIDIA V100,,exact,NVIDIA V100,False
+T-DMCA,NVIDIA P100 PCIe 16GB,,exact,NVIDIA P100 PCIe 16GB,False
+AlphaZero,Google TPU v2,5064.0,exact,Google TPU v2,False
+AlphaZero,Google TPU v1,5064.0,exact,Google TPU v1,False
+AlphaGo Master,Google TPU v1,,exact,Google TPU v1,False
+AlphaGo Zero,Google TPU v1,,exact,Google TPU v1,False
+RetinaNet-R101,NVIDIA M40,8.0,exact,NVIDIA M40,False
+ConvS2S (ensemble of 8 models),NVIDIA M40,,exact,NVIDIA M40,False
+JFT,NVIDIA Tesla K80,50.0,exact,NVIDIA Tesla K80,False
+DeepLoc,NVIDIA GeForce GTX TITAN X,1.0,exact,NVIDIA GeForce GTX TITAN X,False
+Transformer,NVIDIA P100,8.0,exact,NVIDIA P100,True
+MoE-Multi,NVIDIA Tesla K40t,64.0,exact,NVIDIA Tesla K40t,False
+OR-WideResNet,NVIDIA Tesla K80,,exact,NVIDIA Tesla K80,False
+EnhanceNet,NVIDIA Tesla K40c,1.0,unmatched,,False
+3DMM-CNN,NVIDIA GeForce GTX 590,1.0,unmatched,,False
+PolyNet,NVIDIA GeForce GTX TITAN X,32.0,exact,NVIDIA GeForce GTX TITAN X,False
+DLDL (PASCAL),NVIDIA Tesla K40c,1.0,unmatched,,False
+BIDAF,NVIDIA GeForce GTX TITAN X,8.0,exact,NVIDIA GeForce GTX TITAN X,False
+Xception,NVIDIA Tesla K80,60.0,exact,NVIDIA Tesla K80,False
+GNMT,NVIDIA Tesla K80,,exact,NVIDIA Tesla K80,False
+SimpleNet,NVIDIA GeForce GTX 980,,exact,NVIDIA GeForce GTX 980,False
+Named Entity Recognition model,NVIDIA GeForce GTX TITAN X,1.0,exact,NVIDIA GeForce GTX TITAN X,False
+SSD,NVIDIA GeForce GTX TITAN X,,exact,NVIDIA GeForce GTX TITAN X,False
+SAF R-CNN,NVIDIA GeForce GTX TITAN X,1.0,exact,NVIDIA GeForce GTX TITAN X,False
+DCNN,NVIDIA Tesla K40c,1.0,unmatched,,False
+Deep CNN + COTS,NVIDIA Tesla K40c,1.0,unmatched,,False
+CompACT-Deep,NVIDIA Tesla K40m,1.0,unmatched,,False
+TC-DNN-BLSTM-DNN,NVIDIA Tesla K20m,1.0,unmatched,,False
+genCNN + dyn eval,NVIDIA Tesla K40s,,exact,NVIDIA Tesla K40s,False
+"MSRA (C, PReLU)",NVIDIA Tesla K40t,,exact,NVIDIA Tesla K40t,False
+VGG-Face,NVIDIA GeForce GTX Titan Black,4.0,exact,NVIDIA GeForce GTX Titan Black,False
+Fractional Max-Pooling,NVIDIA GeForce GTX 780,,exact,NVIDIA GeForce GTX 780,False
+SPN-4+KN5,NVIDIA Tesla C2075,1.0,unmatched,,False
+VGG16,NVIDIA GeForce GTX Titan Black,4.0,exact,NVIDIA GeForce GTX Titan Black,False
+RNNsearch-50*,NVIDIA Quadro K6000,,exact,NVIDIA Quadro K6000,False
+SPPNet,NVIDIA GeForce GTX TITAN,,exact,NVIDIA GeForce GTX TITAN,True
+OverFeat,NVIDIA Tesla K20X,,exact,NVIDIA Tesla K20X,False
+Visualizing CNNs,NVIDIA GeForce GTX 580,,exact,NVIDIA GeForce GTX 580,False
+DNN EM segmentation,NVIDIA GeForce GTX 580,4.0,exact,NVIDIA GeForce GTX 580,False
+AlexNet,NVIDIA GeForce GTX 580,,exact,NVIDIA GeForce GTX 580,False
+Dropout (TIMIT),NVIDIA GeForce GTX 580,,exact,NVIDIA GeForce GTX 580,False
+Dropout (MNIST),NVIDIA GeForce GTX 580,,exact,NVIDIA GeForce GTX 580,False
+Dropout (ImageNet),NVIDIA GeForce GTX 580,,exact,NVIDIA GeForce GTX 580,False
+Dropout (CIFAR),NVIDIA GeForce GTX 580,,exact,NVIDIA GeForce GTX 580,False
+CNN committee (traffic sign),NVIDIA GeForce GTX 580,4.0,exact,NVIDIA GeForce GTX 580,False
+CNN committee (traffic sign),NVIDIA GeForce GTX 480,4.0,unmatched,,False
+CNN Committee (NIST),NVIDIA GeForce GTX 580,4.0,exact,NVIDIA GeForce GTX 580,False
+CNN Committee (NIST),NVIDIA GeForce GTX 480,4.0,unmatched,,False
+CNN Committee (MNIST),NVIDIA GeForce GTX 580,4.0,exact,NVIDIA GeForce GTX 580,False
+CNN Committee (MNIST),NVIDIA GeForce GTX 480,4.0,unmatched,,False
+High Performance CNN (NORB),NVIDIA GeForce GTX 480,4.0,unmatched,,False
+High Performance CNN (NORB),NVIDIA GeForce GTX 580,4.0,exact,NVIDIA GeForce GTX 580,False
+Deep Autoencoders,NVIDIA GeForce GTX 285,1.0,unmatched,,False
+BP-DBN,NVIDIA Tesla S1070,1.0,unmatched,,False

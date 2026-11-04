@@ -8,7 +8,7 @@ Every number below comes from data/processed/, docs/audits/growth_rates.md or fi
 <header class="title-block">
 <h1>RAMageddon: When Moore Met the Memory Wall</h1>
 <p class="subtitle">COMPSCI 571 Semester Project, Deliverable 1: Data, Users, Tasks, and Data/Task Abstraction</p>
-<p class="team">Team: Tanush Savadi, TEAMMATE 2, TEAMMATE 3</p>
+<p class="team">Team: Tanush Savadi, Gaurang Patil, Aarya Doshi</p>
 </header>
 
 For decades, Moore's Law (transistor counts doubling roughly every two years [8]) has been shorthand for steady hardware progress. Computer architects have also warned about a "memory wall": processors get faster more quickly than memory can feed them [7]. One widely cited estimate for AI hardware puts peak server FLOP/s growth at 3.0× every two years over the last 20 years, against 1.6× for DRAM bandwidth [5]. **Our question is whether AI accelerator compute has really outpaced memory bandwidth, and whether the answer changes with numerical precision** (FP32, dense FP16/BF16, FP8, FP4). A second, smaller view looks at the recent jump in consumer memory prices.

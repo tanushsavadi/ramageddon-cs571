@@ -1,6 +1,6 @@
 # RAMageddon: When Moore Met the Memory Wall
 
-COMPSCI 571 (Fall 2026) semester visualization project.
+COMPSCI 571 (Fall 2026) semester visualization project by Tanush Savadi, Gaurang Patil and Aarya Doshi.
 
 **Question.** Has AI accelerator compute improved faster than memory bandwidth, and does the answer change with numerical
 precision (FP32, dense FP16/BF16, FP8, FP4)? A secondary view looks at the 2025–26 rise in consumer DDR4/DDR5 prices.
@@ -14,7 +14,7 @@ workload is memory-bound (see the roofline caveat in the report). Details: `docs
 
 | Milestone | Due | Status |
 | --- | --- | --- |
-| Deliverable 1: data, users, tasks, abstraction | Nov 5, 2026 | `deliverables/d1/RAMageddon_D1_FINAL.pdf` (4 pages). Team names still to fill in; see `docs/d1-rubric-checklist.md` |
+| Deliverable 1: data, users, tasks, abstraction | Nov 5, 2026 | `deliverables/d1/RAMageddon_D1_FINAL.pdf` (4 pages), ready to submit; see `docs/d1-rubric-checklist.md` |
 | Deliverable 2: dashboard prototype | Nov 24, 2026 | not started |
 | Final dashboard and demo | Dec 8, 2026 | not started |
 

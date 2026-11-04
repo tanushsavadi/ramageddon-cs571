@@ -81,6 +81,6 @@ abstract-task labels are judgment calls.
 
 ## Open items before submission
 
-- [ ] Replace `TEAMMATE 2` and `TEAMMATE 3` in `deliverables/d1/report_source.md` with real names, then rebuild.
+- [x] Team names filled in (Tanush Savadi, Gaurang Patil, Aarya Doshi).
 - [ ] Optional: verify MetaX MXC500 bandwidth and the 8 non-NVIDIA rows the sparsity screen flags against vendor datasheets (before Deliverable 2).
 - [ ] Get the *Marks and Channels* and *Visualization Dashboards* decks for Deliverable 2. They were not available for this deliverable.

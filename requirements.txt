@@ -1,0 +1,2 @@
+matplotlib==3.10.7
+markdown==3.9

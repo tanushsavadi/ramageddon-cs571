@@ -1,5 +1,6 @@
 import { loadData } from './data.mjs';
 import { createStore } from './state.mjs';
+import { DASHBOARD_VIEWS, dashboardView, mountShare, readSharedState } from './share.mjs';
 import { mountControls } from './controls.mjs';
 import { mount as mountExplorer } from './views/explorer.mjs';
 import { mountRoofline } from './views/roofline.mjs';
@@ -7,13 +8,11 @@ import { mount as mountGrowth } from './views/growth.mjs';
 import { mount as mountComparison } from './views/comparison.mjs';
 import { mount as mountPrices } from './views/prices.mjs';
 
-const sections = ['hardware', 'comparison', 'prices'];
 const $ = id => document.getElementById(id);
 
 function navigate() {
-  const hash = location.hash.slice(1);
-  const view = sections.includes(hash) ? hash : 'hardware';
-  for (const id of sections) $(id).hidden = id !== view;
+  const view = dashboardView(location.hash);
+  for (const id of DASHBOARD_VIEWS) $(id).hidden = id !== view;
   for (const link of document.querySelectorAll('.navigation a')) {
     if (link.hash === `#${view}`) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -25,6 +24,9 @@ async function start() {
   const data = await loadData(d3);
   const demo = new URLSearchParams(location.search).get('demo') === '1';
   const { actions, getState, subscribe } = createStore(data.chipsById, demo);
+  const shared = readSharedState(location.search, data);
+  if (shared) actions.setHardware(shared);
+  mountShare($('share-control'), { getState });
   const hardware = { accelerators: data.accelerators, chipsById: data.chipsById };
   const comparison = { ...hardware, models: data.models, modelsByName: data.modelsByName, official: data.official };
   const updateControls = mountControls($('hardware-controls'), { d3, data: hardware, actions });

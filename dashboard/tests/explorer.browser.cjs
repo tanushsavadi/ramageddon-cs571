@@ -12,22 +12,27 @@ const dateRange = { from: 'From release year', through: 'Through release year' }
 
 async function capture(page, name) {
   if (!figures) return;
-  const region = await page.locator('#explorer-view').boundingBox();
-  const scrollY = await page.evaluate(() => window.scrollY);
-  const height = Math.ceil(region.y + scrollY + region.height + 12);
-  const viewport = page.viewportSize();
-  await mkdir(figures, { recursive: true });
-  if (height > viewport.height) await page.setViewportSize({ ...viewport, height });
   await page.evaluate(() => window.scrollTo(0, 0));
+  const controls = await page.locator('#hardware-controls').boundingBox();
+  const region = await page.locator('#explorer-view').boundingBox();
+  const viewport = page.viewportSize();
+  const x = Math.floor(region.x - 8);
+  const y = Math.floor(controls.y - 8);
+  const height = Math.ceil(region.y + region.height + 8 - y);
+  await mkdir(figures, { recursive: true });
+  if (y + height > viewport.height) await page.setViewportSize({ ...viewport, height: y + height });
   await page.screenshot({
     path: join(figures, `explorer-${name}.png`),
-    clip: { x: 0, y: 0, width: viewport.width, height },
+    clip: { x, y, width: Math.ceil(region.width + 16), height },
   });
-  if (height > viewport.height) await page.setViewportSize(viewport);
+  if (y + height > viewport.height) await page.setViewportSize(viewport);
 }
 
 async function verifyDesktop(browser) {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1120 } });
+  const page = await browser.newPage({
+    viewport: { width: 1200, height: 1120 },
+    deviceScaleFactor: 2,
+  });
   const faults = [];
   const csvRequests = [];
   page.on('pageerror', error => faults.push(error.message));
@@ -42,7 +47,7 @@ async function verifyDesktop(browser) {
   page.on('requestfailed', request => faults.push(request.url()));
 
   const precision = name => page.getByRole('button', { name, exact: true });
-  const pick = page.getByRole('combobox', { name: 'Find a chip' });
+  const search = page.getByRole('searchbox', { name: 'Find a chip' });
   const point = id => page.locator(`.chip-mark[data-id="${id}"]`);
   const details = page.locator('.chip-detail');
   const coverage = page.locator('[data-coverage]');
@@ -57,8 +62,9 @@ async function verifyDesktop(browser) {
   assert.ok(csvRequests.every(([, status]) => status === 200));
   assert.match(await count.innerText(), /63 of 130/);
   assert.equal(await page.locator('.chip-mark').count(), 63);
-  assert.match(await coverage.innerText(), /63 missing metric · 4 excluded specs · 18 undated/);
+  assert.match(await coverage.innerText(), /63 missing metric · 4 excluded memory specs · 18 undated/);
   assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.13×.*n = 51/);
+  assert.match(await page.locator('[data-window]').innerText(), /2017–2026/);
   const ticks = await ratioAxis();
 
   await point(h100).focus();
@@ -75,13 +81,22 @@ async function verifyDesktop(browser) {
   await page.mouse.click(...center);
   assert.equal(await point(h200).getAttribute('aria-pressed'), 'true');
   await page.mouse.move(1, 1);
+  assert.match(await page.locator('.point-label text').textContent(), /NVIDIA H200 SXM/);
   await capture(page, 'overview');
+
+  await precision('Lowest float per chip').click();
+  assert.deepEqual(await ratioAxis(), ticks);
+  assert.match(await page.locator('[data-precision-note]').innerText(), /Mixed precision/);
+  assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.67×.*n = 87/);
+  await capture(page, 'lowest');
 
   await precision('FP4').click();
   assert.deepEqual(await ratioAxis(), ticks);
   assert.equal(await point(h100).count(), 0);
   assert.match(await page.locator('.shortlist').innerText(), /Metric unavailable for this chip/);
   assert.match(await count.innerText(), /10 of 130/);
+  assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.32×.*n = 10/);
+  assert.match(await page.locator('[data-window]').innerText(), /2024–2026/);
 
   const metric = page.getByRole('combobox', { name: 'Plot metric' });
   await metric.selectOption('capacity');
@@ -90,8 +105,10 @@ async function verifyDesktop(browser) {
   await metric.selectOption('bandwidth');
   assert.match(await point(h100).getAttribute('aria-label'), /3\.35 TB\/s/);
   assert.equal(await point('metax-mxc500-pcie').count(), 0);
-  await pick.selectOption('metax-mxc500-pcie');
+  await search.fill('c500 pcie');
+  await search.press('Enter');
   assert.match(await details.innerText(), /Off-chip bandwidth\s+Excluded/);
+  assert.equal(await details.getByRole('heading').evaluate(node => node === document.activeElement), true);
   await metric.selectOption('compute');
   assert.equal(await point(h100).count(), 0);
   await metric.selectOption('ratio');
@@ -101,6 +118,11 @@ async function verifyDesktop(browser) {
   await page.getByRole('button', { name: 'Clear all' }).click();
   assert.match(await page.locator('.plot-empty').innerText(), /No chips match/);
   assert.equal(await page.locator('.chip-mark').count(), 0);
+  await vendors.click();
+  await page.getByRole('button', { name: 'Restore default filters' }).click();
+  assert.equal(await point(h100).getAttribute('aria-pressed'), 'true');
+  await vendors.click();
+  await page.getByRole('button', { name: 'Clear all' }).click();
   await page.getByRole('checkbox', { name: 'NVIDIA', exact: true }).check();
   assert.ok(await page.locator('.chip-mark').count() > 0);
   assert.ok((await page.locator('.chip-mark').evaluateAll(nodes => nodes.map(node => node.dataset.id)))
@@ -121,12 +143,41 @@ async function verifyDesktop(browser) {
   await precision('FP8').click();
   assert.deepEqual(await ratioAxis(), ticks);
   assert.match(await count.innerText(), /19 of 130/);
+  assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.40×.*n = 18/);
   await page.getByRole('checkbox', { name: 'Include screened rows' }).uncheck();
   assert.match(await count.innerText(), /12 of 122/);
   assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.00×.*n = 11/);
-  await pick.selectOption(h200);
+  assert.match(await coverage.innerText(), /8 dated screened rows left out/);
+  await search.fill('google tpu v8i');
+  await search.press('Enter');
+  assert.match(await details.innerText(), /Screened row hidden/);
+  await page.getByRole('button', { name: 'NVIDIA H200 SXM', exact: true }).click();
   await page.mouse.move(1, 1);
   await capture(page, 'precision');
+
+  await page.getByRole('button', { name: 'Reset filters' }).click();
+  await page.getByRole('combobox', { name: dateRange.from }).selectOption('2022');
+  await page.getByRole('combobox', { name: dateRange.through }).selectOption('2024');
+  assert.deepEqual(await page.locator('.axis-x .tick text').allTextContents(), ['2022', '2023', '2024']);
+  await metric.selectOption('capacity');
+  assert.match(await page.locator('.rank-context').innerText(), /Median 64 GB among 45/);
+  const top = page.locator('.rank-table tbody tr').first();
+  assert.match(await top.innerText(), /AMD Instinct MI325X\s+2024\s+256/);
+  await top.getByRole('button').click();
+  assert.match(await details.innerText(), /192 GB above the median of 64 GB/);
+  await capture(page, 'capacity');
+  await metric.selectOption('ratio');
+  await page.getByRole('button', { name: 'By manufacturer' }).click();
+  assert.equal(await page.locator('.explorer-svg').isVisible(), false);
+  assert.match(await page.locator('.vendor-context').innerText(), /2022–2024.*Dense FP16\/BF16/);
+  const spread = page.getByRole('table', { name: 'Metric ranges by manufacturer' });
+  assert.match(await spread.getByRole('row', { name: /^NVIDIA / }).innerText(), /NVIDIA\s+15[\s\S]+209\.5/);
+  assert.match(await spread.getByRole('row', { name: /^Biren / }).innerText(), /Biren\s+1[\s\S]+624\.4/);
+  assert.equal(await spread.getByRole('row').count(), 10);
+  await capture(page, 'manufacturers');
+  await page.getByRole('button', { name: 'Over time' }).click();
+  assert.deepEqual(await ratioAxis(), ticks);
+  assert.equal(await point(h100).getAttribute('aria-pressed'), 'true');
 
   await page.getByRole('link', { name: 'Open chip comparison' }).click();
   assert.match(await page.getByRole('link', {name: /^Chip comparison/}).innerText(), /2/);
@@ -138,7 +189,10 @@ async function verifyDesktop(browser) {
   assert.equal(await point(h100).getAttribute('aria-pressed'), 'true');
   await page.getByRole('button', { name: 'Remove NVIDIA H100 SXM5 80GB' }).click();
   assert.equal(await point(h100).getAttribute('aria-pressed'), 'false');
-  await pick.selectOption('nvidia-rubin-cpx');
+  await search.fill('nonexistent-accelerator');
+  assert.match(await page.locator('[data-search-status]').innerText(), /No chips match/);
+  await search.fill('cpx rubin');
+  await page.getByRole('button', { name: 'NVIDIA Rubin CPX', exact: true }).click();
   assert.match(await details.innerText(), /Release date unavailable/);
   await page.getByRole('button', { name: 'Add to comparison' }).click();
   assert.match(await page.locator('.shortlist').innerText(), /NVIDIA Rubin CPX/);
@@ -148,8 +202,8 @@ async function verifyDesktop(browser) {
   await page.close();
 }
 
-async function verifyMobile(browser) {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+async function verifyMobile(browser, viewportWidth) {
+  const page = await browser.newPage({ viewport: { width: viewportWidth, height: 844 }, isMobile: true, hasTouch: true });
   await page.goto(base);
   await page.locator('.plot-count').waitFor({ state: 'visible' });
   await page.waitForFunction(() => document.querySelector('.explorer-svg').viewBox.baseVal.width < 400);
@@ -157,7 +211,7 @@ async function verifyMobile(browser) {
   await page.getByRole('button', { name: 'FP8', exact: true }).tap();
   assert.match(await page.locator('.plot-count').innerText(), /19 of 130/);
   const chart = await page.locator('.explorer-svg').boundingBox();
-  assert.ok(chart.width <= 390);
+  assert.ok(chart.width <= viewportWidth);
   const h200Mark = page.locator(`.chip-mark[data-id="${h200}"]`);
   await h200Mark.scrollIntoViewIfNeeded();
   const { x, y, width, height } = await h200Mark.locator('.chip-dot').boundingBox();
@@ -165,7 +219,9 @@ async function verifyMobile(browser) {
   assert.equal(await h200Mark.getAttribute('aria-pressed'), 'true');
   assert.match(await page.locator('.chip-detail').innerText(), /NVIDIA H200 SXM/);
   await page.getByRole('button', { name: 'Clear', exact: true }).tap();
-  if (figures) await page.locator('#explorer-view').screenshot({ path: join(figures, 'explorer-mobile.png') });
+  await page.getByRole('button', { name: 'By manufacturer' }).tap();
+  assert.equal(await page.getByRole('table', { name: 'Metric ranges by manufacturer' }).isVisible(), true);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await page.close();
 }
 
@@ -185,9 +241,10 @@ async function main() {
   });
   try {
     await verifyDesktop(browser);
-    await verifyMobile(browser);
+    await verifyMobile(browser, 390);
+    await verifyMobile(browser, 320);
     await verifyMissingFile(browser);
-    console.log('Chrome passed data loading, desktop interactions, mobile width and data-error checks.');
+    console.log('Chrome passed desktop interactions, 390 px and 320 px touch flows, and data-load error handling.');
   } finally {
     await browser.close();
   }

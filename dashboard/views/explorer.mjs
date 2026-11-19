@@ -1,13 +1,13 @@
 import { METRICS, PRECISIONS } from '../state.mjs';
-import { domainValues, explorerSample, hiddenReason, metricValue } from './explorer-data.mjs';
+import { domainValues, explorerSample, hiddenReason, manufacturerSpread, memorySummary, metricValue } from './explorer-data.mjs';
 
 const vendors = new Map([
-  ['NVIDIA', '#265d9b'],
-  ['Huawei', '#a94730'],
-  ['Google', '#08766d'],
-  ['AMD', '#764795'],
-  ['Cambricon', '#86601f'],
-  ['Other', '#64748b'],
+  ['NVIDIA', '#0072b2'],
+  ['Huawei', '#c34d00'],
+  ['Google', '#007c61'],
+  ['AMD', '#9d4083'],
+  ['Cambricon', '#806000'],
+  ['Other', '#596475'],
 ]);
 const group = chip => vendors.has(chip.manufacturer) ? chip.manufacturer : 'Other';
 
@@ -18,11 +18,14 @@ const officialCompute = {
 };
 
 const metricCopy = {
-  ratio: 'Peak compute ÷ off-chip memory bandwidth. A higher value means more arithmetic per byte is needed to reach peak compute.',
-  bandwidth: 'Off-chip memory bandwidth measures how much data can move per second.',
-  capacity: 'Off-chip memory capacity shows how much data fits on a device.',
-  compute: 'Peak arithmetic throughput at the selected precision, in trillions of operations per second.',
+  ratio: 'Peak compute divided by off-chip memory bandwidth. A higher ratio means a workload needs more arithmetic per byte to reach peak compute.',
+  bandwidth: 'Peak transfer rate between the accelerator and its off-chip memory.',
+  capacity: 'Amount of data that fits in the accelerator’s off-chip memory.',
+  compute: 'Reported peak arithmetic throughput at the selected precision.',
 };
+
+const memoryMetrics = new Set(['bandwidth', 'capacity']);
+const yearText = ([first, last]) => first === last ? String(first) : `${first}–${last}`;
 
 const chartMargins = { top: 14, left: 67, right: 20, bottom: 49 };
 
@@ -56,42 +59,82 @@ export function mount(container, { d3, data, actions }) {
   container.innerHTML = `
     <div class="explorer-heading">
       <div>
-        <h2 id="explorer-title">Hardware explorer</h2>
+        <h2 id="explorer-title"></h2>
         <p class="note" data-metric-copy></p>
       </div>
       <div class="explorer-meta">
         <p class="plot-count" role="status"></p>
-        <p class="note" data-fit-summary></p>
+        <p class="note" data-window></p>
       </div>
+    </div>
+    <div class="explorer-toolbar">
+      <div class="explorer-modes" role="group" aria-label="Group observations">
+        <button type="button" data-mode="time" aria-pressed="true">Over time</button>
+        <button type="button" data-mode="vendor" aria-pressed="false">By manufacturer</button>
+      </div>
+      <p class="note" data-precision-note></p>
     </div>
     <div class="explorer-grid">
       <div class="explorer-chart">
-        <div class="plot-frame">
-          <svg class="chart explorer-svg" role="group" aria-labelledby="explorer-title" aria-describedby="plot-instructions"></svg>
-          <p class="plot-empty" hidden>No chips match this metric and filter combination.</p>
+        <div class="plot-empty" hidden>
+          <p>No chips match this metric and filter combination.</p>
+          <button type="button" class="quiet-button" data-explorer-reset>Restore default filters</button>
         </div>
-        <div class="plot-legends">
-          <ul class="vendor-legend" aria-label="Manufacturers in the plot"></ul>
-          <ul class="mark-legend" aria-label="Point and fit markings">
-            <li data-screened-legend><span class="legend-dot screened"></span>Screened spec</li>
-            <li><span class="legend-dot selected"></span>Selected chip</li>
-            <li data-fit-legend><span class="legend-trend"></span>Log-linear fit · 95% band</li>
-          </ul>
+        <div class="time-view">
+          <div class="fit-header" hidden>
+            <p data-fit-summary></p>
+            <p class="note" data-fit-interval></p>
+          </div>
+          <div class="plot-frame">
+            <svg class="chart explorer-svg" role="group" aria-labelledby="explorer-title" aria-describedby="plot-instructions"></svg>
+          </div>
+          <div class="plot-legends">
+            <ul class="vendor-legend" aria-label="Manufacturers in the plot"></ul>
+            <ul class="mark-legend" aria-label="Point and fit markings">
+              <li data-screened-legend><span class="legend-dot screened"></span>Compute screened</li>
+              <li data-selection-legend><span class="legend-dot selected"></span>Selected chip</li>
+              <li data-fit-legend><span class="legend-trend"></span>Log-linear fit · 95% band</li>
+            </ul>
+          </div>
+          <p class="note" id="plot-instructions">Hover or focus to inspect. Click or tap to select. On the chart, use arrow keys to move and Enter to select.</p>
         </div>
-        <p class="note" id="plot-instructions">Hover or focus a point for details. Use arrow keys to move and Enter to select.</p>
+        <div class="vendor-view" hidden>
+          <p class="note vendor-context"></p>
+          <table class="spread-table">
+            <caption class="explorer-sr-only">Metric ranges by manufacturer</caption>
+            <thead><tr>
+              <th scope="col">Vendor</th>
+              <th scope="col">Chips</th>
+              <th scope="col">Min–max <span class="spread-unit"></span><div class="spread-axis" aria-hidden="true"></div></th>
+              <th scope="col">Median</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
         <p class="note coverage" data-coverage></p>
-        <p class="note" data-precision-note></p>
         <details class="fit-method">
-          <summary>Sample and fit details</summary>
-          <p class="note">Points show named variants. The unweighted ratio fit counts spec-identical variants once and uses month-resolution dates. Its approximate 95% band describes the fitted mean and may extend past the fixed axis limits. These are theoretical peaks. Workload bottlenecks depend on the workload's arithmetic intensity.</p>
+          <summary>How to read the sample and fit</summary>
+          <p class="note">Points and summaries count named variants. The unweighted ratio fit counts spec-identical variants once, uses month-resolution dates and reports an approximate 95% band for the fitted mean. The screened-row toggle removes whole rows flagged for unusual FP8-to-FP16 rates. Reported dates can refer to announcements. A workload’s bottleneck depends on its own arithmetic intensity and measured performance.</p>
         </details>
+        <section class="memory-ranking" aria-labelledby="rank-heading" hidden>
+          <h3 id="rank-heading"></h3>
+          <p class="note rank-context"></p>
+          <table class="rank-table">
+            <thead><tr><th scope="col">Chip</th><th scope="col">Year</th><th scope="col" data-rank-unit></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
       </div>
       <aside class="chip-sidebar" aria-label="Inspect and select chips">
-        <label class="field">Find a chip <select class="chip-picker"></select></label>
-        <button type="button" class="pick-chip quiet-button" disabled>Add to comparison</button>
-        <div class="chip-detail" aria-label="Inspected chip">
-          <p class="note">Choose a chip or hover over a point to see its specifications.</p>
+        <label class="field">Find a chip <input type="search" class="chip-search" placeholder="e.g. H200, MI300X" aria-controls="chip-search-results"></label>
+        <div class="chip-search-panel" hidden>
+          <p class="note" data-search-status role="status"></p>
+          <ul id="chip-search-results"></ul>
         </div>
+        <div class="chip-detail" aria-label="Inspected chip">
+          <p class="note">Find a chip by name or inspect a point to see its specifications.</p>
+        </div>
+        <button type="button" class="pick-chip quiet-button" hidden>Add to comparison</button>
         <div class="shortlist">
           <div class="shortlist-heading"><h3>Selected chips</h3><button type="button" class="quiet-button clear-chips">Clear</button></div>
           <p class="note shortlist-empty">Choose chips to build a comparison.</p>
@@ -114,7 +157,10 @@ export function mount(container, { d3, data, actions }) {
   const fitLine = fitLayer.append('path').attr('class', 'fit-line');
   const pointLayer = chart.append('g');
   const selectionLayer = chart.append('g').attr('aria-hidden', 'true');
-  const picker = root.select('.chip-picker');
+  const inspectedLayer = chart.append('g').attr('class', 'point-label').attr('aria-hidden', 'true');
+  const inspectedLabel = inspectedLayer.append('text');
+  const inspectedRing = inspectedLayer.append('circle').attr('r', 7.4);
+  const search = root.select('.chip-search');
   const detail = root.select('.chip-detail');
   const pick = root.select('.pick-chip');
 
@@ -135,12 +181,13 @@ export function mount(container, { d3, data, actions }) {
     const [low, high] = d3.extent(domainValues(allDated, metric));
     return [metric, [low / 1.25, high * 1.25]];
   }));
-  picker.selectAll('option').data([
-    { chip_id: '', name: 'Choose a chip' }, ...data.accelerators.toSorted((a, b) => a.name.localeCompare(b.name)),
-  ]).join('option').attr('value', chip => chip.chip_id).text(chip => chip.name);
+  const searchable = data.accelerators.toSorted((a, b) => a.name.localeCompare(b.name))
+    .map(chip => ({ chip, terms: `${chip.name} ${chip.chip_id}`.toLowerCase() }));
 
   let state;
   let sample;
+  let memory;
+  let mode = 'time';
   let width = 760;
   let inspectedId = null;
   let pointerId = null;
@@ -148,12 +195,13 @@ export function mount(container, { d3, data, actions }) {
   let keyboardChipId = null;
 
   function renderDetail() {
-    const chip = data.chipsById.get(pointerId ?? focusId ?? inspectedId);
-    const pickerId = picker.property('value');
-    pick.property('disabled', !pickerId).text(state.selectedChipIds.includes(pickerId) ? 'Remove from comparison' : 'Add to comparison');
+    const id = pointerId ?? focusId ?? inspectedId;
+    const chip = data.chipsById.get(id);
+    pick.property('hidden', !chip || id !== inspectedId)
+      .text(state.selectedChipIds.includes(id) ? 'Remove from comparison' : 'Add to comparison');
     detail.selectAll('*').remove();
     if (!chip) {
-      detail.append('p').attr('class', 'note').text('Choose a chip or hover over a point to see its specifications.');
+      detail.append('p').attr('class', 'note').text('Find a chip by name or inspect a point to see its specifications.');
       return;
     }
 
@@ -162,7 +210,7 @@ export function mount(container, { d3, data, actions }) {
     const bandwidth = metricValue(chip, 'bandwidth', state.precision);
     const capacity = metricValue(chip, 'capacity', state.precision);
     const ratio = metricValue(chip, 'ratio', state.precision);
-    detail.append('h3').text(chip.name);
+    detail.append('h3').attr('tabindex', -1).text(chip.name);
     detail.append('p').attr('class', 'note').text([
       chip.manufacturer ?? 'Unknown manufacturer',
       chip.releaseDate ? dateFormat(chip.releaseDate) : 'Undated',
@@ -182,6 +230,15 @@ export function mount(container, { d3, data, actions }) {
     }
 
     const reason = hiddenReason(chip, state);
+    if (!reason && memory?.ranked.length >= 3) {
+      const metric = METRICS[state.metric];
+      const difference = metricValue(chip, state.metric, state.precision) - memory.median;
+      const comparison = difference === 0
+        ? 'At the median'
+        : `${pretty(Math.abs(difference), metric.unit)} ${difference > 0 ? 'above' : 'below'} the median`;
+      detail.append('p').attr('class', 'memory-difference')
+        .text(`${comparison} of ${pretty(memory.median, metric.unit)} (n = ${memory.ranked.length} plotted variants).`);
+    }
     const official = chip.official_configs[0];
     const hasVendorCheck = official && (official.bandwidth_tbps > 0 || official.fp16_bf16_dense_tflops > 0 || official.fp8_dense_tflops > 0 || official.fp4_dense_tflops > 0);
     detail.append('p').attr('class', 'spec-status')
@@ -195,17 +252,67 @@ export function mount(container, { d3, data, actions }) {
     }
   }
 
-  function inspect(id) {
+  function inspect(id, focusDetail = false) {
     inspectedId = id;
-    picker.property('value', id ?? '');
+    pointerId = null;
+    focusId = null;
     renderDetail();
+    drawChart();
+    if (focusDetail) detail.select('h3').node()?.focus();
   }
 
-  picker.on('change', event => inspect(event.target.value || null));
-  pick.on('click', () => actions.toggleChip(picker.property('value')));
-  root.select('.clear-chips').on('click', actions.clearSelection);
+  function chooseSearchResult(chip) {
+    search.property('value', '');
+    renderSearch();
+    inspect(chip.chip_id, true);
+  }
+
+  let searchMatches = [];
+  function renderSearch() {
+    const query = search.property('value').trim().toLowerCase();
+    const words = query.split(/\s+/);
+    searchMatches = query ? searchable.filter(({ terms }) => words.every(word => terms.includes(word))) : [];
+    root.select('.chip-search-panel').property('hidden', !query);
+    const shown = searchMatches.slice(0, 6);
+    root.select('[data-search-status]').text(searchMatches.length
+      ? `${shown.length} of ${searchMatches.length} matches · all release dates`
+      : 'No chips match that name.');
+    root.select('#chip-search-results').selectAll('li').data(shown, ({ chip }) => chip.chip_id)
+      .join(enter => {
+        const item = enter.append('li');
+        item.append('button').attr('type', 'button').attr('class', 'quiet-button');
+        return item;
+      }).select('button').text(({ chip }) => chip.name)
+      .on('click', (_, { chip }) => chooseSearchResult(chip));
+  }
+
+  search.on('input search', renderSearch).on('keydown', event => {
+    if (event.key === 'Enter' && searchMatches.length) {
+      event.preventDefault();
+      chooseSearchResult(searchMatches[0].chip);
+    }
+  });
+  pick.on('click', () => {
+    if (inspectedId) actions.toggleChip(inspectedId);
+  });
+  root.select('.clear-chips').on('click', () => {
+    actions.clearSelection();
+    search.node().focus();
+  });
+  root.select('[data-explorer-reset]').on('click', () => {
+    actions.resetFilters();
+    root.select(`[data-mode="${mode}"]`).node().focus();
+  });
+  root.selectAll('[data-mode]').on('click', event => {
+    mode = event.currentTarget.dataset.mode;
+    focusId = null;
+    pointerId = null;
+    renderView();
+    renderDetail();
+  });
 
   function drawChart() {
+    if (mode !== 'time') return;
     const height = width < 515 ? 322 : 370;
     const m = { ...chartMargins, left: width < 515 ? 57 : chartMargins.left };
     const right = width - m.right;
@@ -221,7 +328,6 @@ export function mount(container, { d3, data, actions }) {
     }
     const x = d3.scaleUtc().domain([from, through]).range([m.left, right]);
     const y = d3.scaleLog().domain(metricDomains[state.metric]).range([bottom, m.top]);
-    const withinPlot = y.copy().clamp(true);
     const metric = METRICS[state.metric];
     const { fit, points } = sample;
 
@@ -229,10 +335,10 @@ export function mount(container, { d3, data, actions }) {
     clip.attr('x', m.left).attr('y', m.top).attr('width', right - m.left).attr('height', bottom - m.top);
     const oneYear = first !== null && first === last;
     const yearStep = Math.max(1, Math.ceil((through.getUTCFullYear() - from.getUTCFullYear()) / (width < 515 ? 5 : 10)));
-    const dateTicks = oneYear ? d3.utcMonth.every(width < 515 ? 3 : 2).range(from, through) : d3.utcYear.every(yearStep);
+    const dateInterval = oneYear ? d3.utcMonth.every(width < 515 ? 3 : 2) : d3.utcYear.every(yearStep);
     const dates = d3.axisBottom(x).tickSizeOuter(0).tickFormat(d3.utcFormat(oneYear ? '%b' : '%Y'));
-    if (oneYear) dates.tickValues(dateTicks);
-    else dates.ticks(dateTicks);
+    if (last === null) dates.ticks(dateInterval);
+    else dates.tickValues(dateInterval.range(from, through));
     axisX.attr('transform', `translate(0,${bottom})`).call(dates);
     const yTicks = y.ticks().filter(value => {
       const leading = value / 10 ** Math.floor(Math.log10(value));
@@ -253,11 +359,25 @@ export function mount(container, { d3, data, actions }) {
         return { date: monthDate(year), ...fit.meanAt(year) };
       }) : [];
     fitLine.attr('d', d3.line().x(d => x(d.date)).y(d => y(d.estimate))(fitted));
-    fitBand.attr('d', d3.area().x(d => x(d.date)).y0(d => withinPlot(d.low)).y1(d => withinPlot(d.high))(fitted));
+    fitBand.attr('d', d3.area().x(d => x(d.date)).y0(d => y(d.low)).y1(d => y(d.high))(fitted));
 
     const ids = points.map(({ chip }) => chip.chip_id);
+    chart.classed('has-pointer-chip', Boolean(pointerId));
     if (!ids.includes(keyboardChipId)) keyboardChipId = ids[0] ?? null;
     const selected = new Set(state.selectedChipIds);
+    const inspected = points.find(({ chip }) => chip.chip_id === inspectedId);
+    inspectedLayer.attr('display', inspected ? null : 'none');
+    if (inspected) {
+      const cx = x(inspected.chip.releaseDate);
+      const cy = y(inspected.value);
+      inspectedRing.attr('cx', cx).attr('cy', cy);
+      inspectedLabel.attr('display', null).text(inspected.chip.name);
+      const textWidth = inspectedLabel.node().getComputedTextLength();
+      inspectedLabel.attr('display', textWidth > width - 20 ? 'none' : null)
+        .attr('text-anchor', 'middle')
+        .attr('x', Math.min(width - textWidth / 2 - 9, Math.max(cx, textWidth / 2 + 9)))
+        .attr('y', cy < m.top + 26 ? cy + 23 : cy - 13);
+    }
     selectionLayer.selectAll('circle').data(points.filter(({ chip }) => selected.has(chip.chip_id)), d => d.chip.chip_id)
       .join('circle').attr('class', 'selected-outline').attr('r', 7.4)
       .attr('cx', ({ chip }) => x(chip.releaseDate)).attr('cy', ({ value }) => y(value));
@@ -271,7 +391,7 @@ export function mount(container, { d3, data, actions }) {
       .attr('data-id', ({ chip }) => chip.chip_id)
       .attr('tabindex', ({ chip }) => chip.chip_id === keyboardChipId ? 0 : -1)
       .attr('aria-pressed', ({ chip }) => selected.has(chip.chip_id))
-      .attr('aria-label', ({ chip, value }) => `${chip.name}, ${pretty(value, metric.unit)}, ${dateFormat(chip.releaseDate)}${chip.uncertain_compute ? ', screened spec' : ''}`)
+      .attr('aria-label', ({ chip, value }) => `${chip.name}, ${pretty(value, metric.unit)}, ${dateFormat(chip.releaseDate)}${chip.uncertain_compute ? ', compute screened' : ''}`)
       .attr('transform', ({ chip, value }) => `translate(${x(chip.releaseDate)},${y(value)})`)
       .style('--vendor', ({ chip }) => vendors.get(group(chip)))
       .classed('is-screened', ({ chip }) => chip.uncertain_compute)
@@ -339,13 +459,94 @@ export function mount(container, { d3, data, actions }) {
       item.append('button').attr('class', 'remove-chip quiet-button').attr('type', 'button').text('×');
       return item;
     });
-    items.select('.inspect-chip').text(chip => chip.name).on('click', (_, chip) => inspect(chip.chip_id));
-    items.select('small').text(chip => hiddenReason(chip, state) ?? '');
+    items.select('.inspect-chip').text(chip => chip.name).on('click', (_, chip) => inspect(chip.chip_id, true));
+    items.select('small').text(chip => hiddenReason(chip, state) ??
+      pretty(metricValue(chip, state.metric, state.precision), METRICS[state.metric].unit));
     items.select('.remove-chip').attr('aria-label', chip => `Remove ${chip.name}`)
       .on('click', (_, chip) => {
         actions.toggleChip(chip.chip_id);
-        picker.node().focus();
+        search.node().focus();
       });
+  }
+
+  function renderMemoryRanking() {
+    const ranking = root.select('.memory-ranking');
+    const show = mode === 'time' && Boolean(memory?.ranked.length);
+    ranking.property('hidden', !show);
+    if (!show) return;
+    const { label, unit } = METRICS[state.metric];
+    const count = memory.ranked.length;
+    ranking.select('h3').text(`Highest ${label.toLowerCase()}`);
+    const comparison = count >= 3
+      ? `Median ${pretty(memory.median, unit)} among ${count} plotted variants in the current filters.`
+      : `${count} plotted ${count === 1 ? 'variant' : 'variants'} in the current filters.`;
+    ranking.select('.rank-context').text(count > 5 ? comparison + ' Five highest shown.' : comparison);
+    ranking.select('[data-rank-unit]').text(unit);
+    const rows = ranking.select('tbody').selectAll('tr').data(memory.ranked.slice(0, 5), ({ chip }) => chip.chip_id)
+      .join(enter => {
+        const row = enter.append('tr');
+        row.append('th').attr('scope', 'row').append('button').attr('type', 'button').attr('class', 'quiet-button');
+        row.append('td').attr('class', 'rank-year');
+        row.append('td').attr('class', 'rank-value');
+        return row;
+      });
+    rows.select('button').text(({ chip }) => chip.name).on('click', (_, { chip }) => inspect(chip.chip_id, true));
+    rows.select('.rank-year').text(({ chip }) => chip.releaseDate.getUTCFullYear());
+    rows.select('.rank-value').text(({ value }) => formatValue(value));
+  }
+
+  function renderManufacturerSpread() {
+    const view = root.select('.vendor-view');
+    const { metric, precision, dateRange } = state;
+    const unit = METRICS[metric].unit;
+    const format = memoryMetrics.has(metric) ? '' : ` · ${PRECISIONS[precision].label}`;
+    const period = dateRange.some(year => year !== null)
+      ? `${dateRange[0] ?? 'Earliest'}–${dateRange[1] ?? 'Latest'}`
+      : 'All release years';
+    view.select('.vendor-context').text(`${period}${format} · Segment and manufacturer filters apply. One dot marks the median. The line spans the lowest to highest observed value.`);
+    view.select('.spread-unit').text(`(${unit}, log scale)`);
+    const scale = d3.scaleLog().domain(metricDomains[metric]).range([0, 100]);
+    const position = value => `${scale(value)}%`;
+    view.select('.spread-axis').selectAll('span').data(scale.ticks().filter(value => Number.isInteger(Math.log10(value))))
+      .join('span').style('left', position).text(tickLabel);
+    const rows = view.select('tbody').selectAll('tr').data(manufacturerSpread(sample.points), row => row.name)
+      .join(enter => {
+        const row = enter.append('tr');
+        row.append('th').attr('scope', 'row');
+        row.append('td').attr('class', 'spread-count');
+        const range = row.append('td').attr('class', 'spread-value').append('div').attr('class', 'spread-range');
+        range.append('span').attr('class', 'spread-line').attr('aria-hidden', 'true');
+        range.append('span').attr('class', 'spread-dot').attr('aria-hidden', 'true');
+        range.append('span').attr('class', 'explorer-sr-only');
+        row.append('td').attr('class', 'spread-median');
+        return row;
+      });
+    rows.select('th').text(row => row.name);
+    rows.select('.spread-count').text(row => row.count);
+    rows.select('.spread-value').attr('title', row => `${pretty(row.min, unit)} to ${pretty(row.max, unit)}`);
+    rows.select('.spread-value .explorer-sr-only').text(row => `${pretty(row.min, unit)} to ${pretty(row.max, unit)}`);
+    rows.select('.spread-line').style('left', row => position(row.min))
+      .style('width', row => `${scale(row.max) - scale(row.min)}%`);
+    rows.select('.spread-dot').style('left', row => position(row.median));
+    rows.select('.spread-median').text(row => formatValue(row.median));
+  }
+
+  function renderView() {
+    const { points, fit } = sample;
+    const showTime = mode === 'time' && Boolean(points.length);
+    const showVendors = mode === 'vendor' && Boolean(points.length);
+    root.selectAll('[data-mode]').attr('aria-pressed', function () { return this.dataset.mode === mode; });
+    root.select('#explorer-title').text(`${METRICS[state.metric].label} ${mode === 'time' ? 'over time' : 'by manufacturer'}`);
+    root.select('.plot-empty').property('hidden', Boolean(points.length));
+    root.select('.time-view').property('hidden', !showTime);
+    root.select('.vendor-view').property('hidden', !showVendors);
+    root.select('.fit-header').property('hidden', state.metric !== 'ratio');
+    root.select('[data-fit-legend]').property('hidden', !fit);
+    root.select('[data-screened-legend]').property('hidden', !points.some(({ chip }) => chip.uncertain_compute));
+    root.select('[data-selection-legend]').property('hidden', !points.some(({ chip }) => state.selectedChipIds.includes(chip.chip_id)));
+    if (showVendors) renderManufacturerSpread();
+    renderMemoryRanking();
+    drawChart();
   }
 
   new ResizeObserver(([entry]) => {
@@ -353,19 +554,19 @@ export function mount(container, { d3, data, actions }) {
     if (!sample || !available || available === width) return;
     width = available;
     drawChart();
-  }).observe(root.select('.plot-frame').node());
+  }).observe(root.select('.explorer-chart').node());
 
   return next => {
     state = next;
     sample = explorerSample(data.accelerators, state);
-    const { counts, fit, fitCount, points } = sample;
+    const { counts, fit, fitCount, points, screenedOmitted } = sample;
+    memory = memoryMetrics.has(state.metric) ? memorySummary(points) : null;
     if (!points.some(({ chip }) => chip.chip_id === pointerId)) pointerId = null;
     if (!points.some(({ chip }) => chip.chip_id === focusId)) focusId = null;
     root.select('[data-metric-copy]').text(metricCopy[state.metric]);
-    root.select('.plot-count').text(`${points.length} of ${counts.candidates} dated chips plotted`);
-    root.select('.plot-empty').property('hidden', Boolean(points.length));
-    root.select('[data-fit-legend]').property('hidden', !fit);
-    root.select('[data-screened-legend]').property('hidden', !points.some(({ chip }) => chip.uncertain_compute));
+    root.select('.plot-count').text(`${points.length} of ${counts.candidates} dated variants shown`);
+    const years = points.length ? [points[0], points.at(-1)].map(({ chip }) => chip.releaseDate.getUTCFullYear()) : [];
+    root.select('[data-window]').text(points.length ? `Observed releases · ${yearText(years)}` : '');
     const groupCounts = d3.rollup(points, rows => rows.length, ({ chip }) => group(chip));
     const legend = root.select('.vendor-legend').selectAll('li').data(
       [...vendors].filter(([name]) => groupCounts.has(name)), ([name]) => name,
@@ -377,34 +578,32 @@ export function mount(container, { d3, data, actions }) {
     });
     legend.select('.legend-dot').style('--vendor', ([, color]) => color);
     legend.select('.legend-name').text(([name]) => `${name} ${groupCounts.get(name)}`);
-    const countsNote = [
-      `${sample.vendors} manufacturers represented`,
+    const coverage = [
       `${counts.missing} missing metric`,
-      `${counts.excluded} excluded specs`,
-      `${counts.undated} undated before the year filter`,
-    ].join(' · ');
-    root.select('[data-coverage]').text(countsNote);
+      `${counts.excluded} excluded memory specs`,
+      `${counts.undated} undated before year filter`,
+    ];
+    if (!state.includeUncertain) coverage.push(`${screenedOmitted} dated screened rows left out`);
+    root.select('[data-coverage]').text(coverage.join(' · '));
     const formatFactor = value => value >= 1e4 || (value > 0 && value < 0.01)
       ? value.toExponential(2) : value.toFixed(2);
     const fitSummary = fit
-      ? `Fit ${formatFactor(fit.growth)}× per 2 years · n = ${fitCount}`
+      ? `Fit ${formatFactor(fit.growth)}× per 2 years · n = ${fitCount} · ${yearText(fit.span.map(Math.floor))}`
       : `Fit unavailable · n = ${fitCount}`;
-    root.select('[data-fit-summary]').text(fitSummary).property('hidden', state.metric !== 'ratio');
-    let description = '';
-    if (state.metric === 'ratio') {
-      description = fit
-        ? `Approx. 95% CI for growth ${formatFactor(fit.interval[0])}–${formatFactor(fit.interval[1])}× per 2 years.`
-        : 'A trend needs at least three chips across different release months.';
-    }
-    if (['ratio', 'compute'].includes(state.metric) && state.precision === 'lowest') {
-      description += ' Lowest float mixes each chip’s highest-throughput reported floating-point format.';
-    }
-    if (['ratio', 'compute'].includes(state.metric) && ['fp8', 'fp4'].includes(state.precision)) {
-      description += ' Low-precision coverage is limited and some specifications are uncertain.';
-    }
-    root.select('[data-precision-note]').text(description.trim()).property('hidden', !description.trim());
+    root.select('[data-fit-summary]').text(fitSummary);
+    const interval = fit
+      ? `Approx. 95% growth interval ${formatFactor(fit.interval[0])}–${formatFactor(fit.interval[1])}×`
+      : 'A trend needs three distinct specifications across at least two release months.';
+    const shortSpan = fit && fit.span[1] - fit.span[0] < 2 ? ' · Observed fit spans less than two years' : '';
+    root.select('[data-fit-interval]').text(interval + shortSpan);
+    let precisionNote = `Fixed precision · ${PRECISIONS[state.precision].label} · Reporting coverage varies by format`;
+    if (memory) precisionNote = 'Memory values are independent of numerical precision';
+    else if (state.precision === 'lowest') precisionNote = 'Mixed precision · Fastest reported floating-point format per chip';
+    else if (['fp8', 'fp4'].includes(state.precision)) precisionNote =
+      `Fixed precision · ${PRECISIONS[state.precision].label} · Shorter coverage and uncertain compute specs`;
+    root.select('[data-precision-note]').text(precisionNote);
+    renderView();
     renderDetail();
     renderShortlist();
-    drawChart();
   };
 }

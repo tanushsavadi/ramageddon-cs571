@@ -6,6 +6,8 @@ live demo is Dec 8. The dashboard asks how peak AI accelerator compute and memor
 at different numerical precisions. The ML infrastructure planner uses your view to compare a shortlist at a
 workload-relevant precision and check what model weights would fit. The semiconductor analyst uses other views.
 
+See the [r2 handoff](post-evaluation.md) for configuration, bandwidth and weights checks.
+
 ## Start from the shared foundation
 
 Clone `https://github.com/tanushsavadi/ramageddon-cs571.git` or update a clean checkout. Fetch `origin`

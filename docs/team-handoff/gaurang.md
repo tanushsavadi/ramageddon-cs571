@@ -6,6 +6,8 @@ COMPSCI 571 project by Tanush Savadi, Gaurang Patil and Aarya Doshi. Deliverable
 compute has grown faster than memory bandwidth at each precision. Our planner compares chips for workload
 and storage decisions. The independent price tab lets the analyst quote matched-product retail changes.
 
+See the [r2 handoff](post-evaluation.md) for the new default and shared-sample expectations.
+
 ## Start from the shared foundation
 
 Clone `https://github.com/tanushsavadi/ramageddon-cs571.git` or update a clean checkout.
@@ -76,8 +78,8 @@ sample/format choice visible. A filtered sample can be too small for a meaningfu
 status and distinguish uncertainty intervals on fitted growth from uncertainty about specifications.
 
 Compare against `docs/audits/growth_rates.md`, `data/processed/audit_growth_sample.csv` and
-`figures/fig_numbers.json`. Reproduce data counts 65/51/18/10/87 and ratio factors
-0.98/1.13/1.40/1.32/1.67 for the default audited segment and filter settings. With screened rows out, FP8
+`data/processed/audit_hardware_revision.csv`. Reproduce fit counts 64/50/18/11/86 and ratio factors
+1.03/1.16/1.30/1.22/1.72 for the default audited segment and filter settings. With screened rows out, FP8
 uses 11 chips and is approximately 1.00×. Tests should also show a shared-sample result, empty/same-date
 behavior, and common membership for compute, bandwidth and ratio. Highlight limitations from vendor
 imbalance, different release windows and theoretical peak values.

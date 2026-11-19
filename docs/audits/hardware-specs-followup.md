@@ -1,8 +1,8 @@
 # Screened hardware specification follow-up · Nov 19, 2026
 
 We checked per-accelerator peak values against vendor sources. The FP8-to-FP16 screen is a prompt to
-verify a row. Several flagged ratios are genuine architectural differences. D2 continues to use the
-November 4 snapshot and the original screen.
+verify a row. Several flagged ratios are genuine architectural differences. This is the pre-correction
+follow-up. See the [r2 audit](hardware-revision-2.md) for decisions applied to the prototype.
 
 | Frozen record | What the vendor evidence supports | Review decision |
 | --- | --- | --- |

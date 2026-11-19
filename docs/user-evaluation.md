@@ -24,15 +24,15 @@ the participant script.
 
 | # | Prompt | Expected answer and completion |
 | --- | --- | --- |
-| 1 | At dense FP16/BF16, how much did compute per byte change per two years? How does your answer change when you use each chip's lowest float setting? | 1.13× (n = 51) vs 1.67× (n = 87). Explain that the second option mixes reported formats and uses different chips. Accept “small fitted rise” at FP16 and “larger fitted rise” in mixed precision with that caveat. |
-| 2 | For the 2022–2024 datacenter/other releases, find the chip with the most off-chip memory and compare it with typical capacity in the same filtered sample. | AMD MI325X, 256 GB, versus a 64 GB median across 45 variants, or 192 GB higher. |
+| 1 | At dense FP16/BF16, how much did compute per byte change per two years? How does your answer change when you use each chip's fastest reported float setting? | 1.16× (n = 50) vs 1.72× (n = 86). Explain that the second option mixes reported formats and uses different chips. Accept “small fitted rise” at FP16 and “larger fitted rise” in mixed precision with that caveat. |
+| 2 | For the 2022–2024 datacenter/other releases, find the chip with the most off-chip memory and compare it with typical capacity in the same filtered sample. | AMD MI325X, 256 GB, versus a 80 GB median across 44 variants, or 176 GB higher. |
 | 3 | At dense FP16/BF16, find the NVIDIA H100 SXM5 80GB and H200 SXM. How did the ratio and bandwidth change? Add both to a comparison and open it. | 295.4 → 206.1 FLOP/byte and 3.35 → 4.8 TB/s; both have 989.5 TFLOP/s in the snapshot. Both IDs should reach comparison. |
-| 4 | At dense FP16/BF16 for 2022–2024, compare the spread for NVIDIA and AMD. How much can you infer about Biren? | NVIDIA has 15 variants and a wider observed range than AMD's four. Biren is represented by one variant, about 624.4 FLOP/byte, so its row describes that chip alone. |
+| 4 | At dense FP16/BF16 for 2022–2024, compare the spread for NVIDIA and AMD. How much can you infer about Biren? | NVIDIA has 15 variants and a wider observed range than AMD's three. Biren is represented by one variant, about 624.4 FLOP/byte, so its row describes that chip alone. |
 | 5 | Starting in chip comparison with H100 SXM5 80GB selected, estimate the minimum number of those chips to hold DeepSeek-V3 weights at 16 and 8 bits. | 1,342 GB and 671 GB; 17 and 9 H100s. Participant should describe a weights-only lower bound. |
 | 6 | Starting on RAM price context, find the October 2026 DDR5 year-over-year change and the number of matched products. | +322.79% (accept approximately +323%), 61 products. |
 
 Tasks 1–4 use checked explorer outputs, including the shortlist state and route for task 3. The numeric keys
-for tasks 5 and 6 come from the frozen data. Before recruiting, pilot all six on the integrated build and
+for tasks 5 and 6 come from the processed model weights and retail tables. Before recruiting, pilot all six on the integrated build and
 confirm the destination for task 3, both estimator settings, and the price interaction. Adjust prompts if
 a path has changed, then use the same prompts and starting states for all participants.
 

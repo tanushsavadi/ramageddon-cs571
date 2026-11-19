@@ -8,7 +8,7 @@ are the content sources. Use the labels below for the submission page tags and u
 
 ## Page 1 · Q1 Views and visual representations (4) and Q2 Interaction and navigation (4)
 
-Open with one sentence on the question, the frozen snapshot and the two personas.
+Open with one sentence on the question, the November 4 snapshot with the r2 hardware correction and the two personas.
 
 **Q1.** Give each view one or two sentences on its items, marks, channels, scales and reference values.
 Cover accelerator release date and log metric position, manufacturer and specification status, growth
@@ -43,7 +43,7 @@ The one-page Gradescope assignment requires one team PDF, up to two pages of tex
 tagged by question. A URL is optional. If something is unfinished, use an explicitly labeled sketch or mockup
 and describe the planned interaction in its caption.
 
-Use the same integrated Git commit and the frozen data for all captures. Start the local server from the README
+Use the same integrated Git commit and the same corrected data revision for all captures. Start the local server from the README
 and use a desktop viewport around 1440 × 960 at 100% zoom. Reload without the demo query for the overview.
 For the linked state, record the precision, manufacturer, year range and selected stable IDs in the caption or
 source note. For comparison, use the demo shortlist and choose DeepSeek-V3 with 16-bit and 8-bit storage.

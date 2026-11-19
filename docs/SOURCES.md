@@ -16,6 +16,9 @@ Raw snapshot: `data/raw/2026-11-04/` (downloaded 2026-11-04 03:34–04:06 UTC, e
 | [Karl Rupp trend data](https://github.com/karlrupp/microprocessor-trend-data) | `rupp/…zip` | CC BY 4.0 | Karl Rupp | optional prologue |
 | NVIDIA product pages and V100 datasheet | `data/manual/nvidia_official_specs.csv` (values + quotes, no page copies) | © NVIDIA; facts quoted with URL | cite each page | verification of FLOP/byte |
 
+The [r2 correction ledger](../data/manual/hardware-revision-2.json) records additional official
+source links and snapshot-specific replacements. [Provenance audit](audits/hardware-revision-2.md)
+
 Context paper (opened 2026-11-04, abstract and HTML full text): A. Gholami, Z. Yao, S. Kim, C. Hooper, M. W. Mahoney,
 K. Keutzer, "AI and Memory Wall", IEEE Micro (arXiv:2403.14123, submitted 21 Mar 2024). Abstract: "Over the past 20
 years, peak server hardware FLOPS has been scaling at 3.0x/2yrs, outpacing the growth of DRAM and interconnect

@@ -29,7 +29,7 @@ Search and rankings are local to the explorer. Its grouping lives in state for p
 
 ## What the data can support
 
-- The D1 datacenter fits are 0.98× per two years at FP32, 1.13× at dense FP16/BF16 and 1.67× using each
+- The [prototype r2 correction](audits/hardware-revision-2.md) provides updated values. The historical D1 datacenter fits are 0.98× per two years at FP32, 1.13× at dense FP16/BF16 and 1.67× using each
   chip's highest reported floating-point throughput. The last series mixes formats over time. Report coverage,
   manufacturer imbalance and generation mix prevent a causal interpretation of the gap between series.
 - A plotted value describes a theoretical peak per device. FLOP/byte is the arithmetic-intensity threshold in

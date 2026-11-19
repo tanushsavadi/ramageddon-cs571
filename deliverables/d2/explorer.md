@@ -26,18 +26,18 @@ arithmetic intensity.
 
 ## Q3 — Figure choices
 
-All five images come from the running dashboard with the frozen November 4 snapshot. Each uses the
+All five images come from the running dashboard with the November 4 r2 hardware revision. Each uses the
 `datacenter/other` segment, all manufacturers, and the same shortlist of NVIDIA H100 SXM5 80GB and
-NVIDIA H200 SXM. The figures use the explorer implementation at `0847b6e`. Controls are
+NVIDIA H200 SXM. The figures use the explorer and Roofline refinement at `bc31112`. Controls are
 included to show the study settings. The captures omit browser chrome and views owned by teammates.
 
 | Figure | Metric and precision | Years and screen | Inspected chip and purpose |
 | --- | --- | --- | --- |
-| [FP16/BF16 overview](figures/explorer-overview.png) | Compute per byte, dense FP16/BF16 | All years, included | H200. **T2/T6:** 63 variants and a fit of 1.13× per two years (n = 51). The H100/H200 ratios are 295.4 and 206.1 FLOP/byte. |
-| [Lowest float](figures/explorer-lowest.png) | Compute per byte, fastest reported float per chip | All years, included | H200, using FP8. **T5:** 109 variants and a fit of 1.67× (n = 87) on the same axes as FP16. Both format and sample membership change. |
-| [FP8 sensitivity](figures/explorer-precision.png) | Compute per byte, FP8 | All years, excluded | H200. **T5:** 12 plotted variants, n = 11 in the fit, 1.00× with interval 0.61–1.62×. With screened rows included, the estimate is 1.40× (n = 18). |
-| [Memory capacity](figures/explorer-capacity.png) | Capacity in GB, FP16/BF16 in chip details | 2022–2024, included | AMD MI325X. **T3:** 256 GB, 192 GB above the 64 GB median of 45 plotted variants. Capacity is independent of arithmetic precision. |
-| [Manufacturer spread](figures/explorer-manufacturers.png) | Compute per byte, dense FP16/BF16 | 2022–2024, included | AMD MI325X. **T7:** 32 variants across nine labeled manufacturers. NVIDIA has 15 and Biren has one. |
+| [FP16/BF16 overview](figures/explorer-overview.png) | Compute per byte, dense FP16/BF16 | All years, included | H200. **T2/T6:** 62 variants and a fit of 1.16× per two years (n = 50). The H100/H200 ratios are 295.4 and 206.1 FLOP/byte. |
+| [Fastest reported float](figures/explorer-lowest.png) | Compute per byte, fastest reported float per chip | All years, included | H200, using FP8. **T5:** 108 variants and a fit of 1.72× (n = 86) on the same axes as FP16. Both format and sample membership change. |
+| [FP8 sensitivity](figures/explorer-precision.png) | Compute per byte, FP8 | All years, excluded | H200. **T5:** 12 plotted variants, n = 11 in the fit, 1.00× with interval 0.61–1.62×. With screened rows included, the estimate is 1.30× (n = 18), with a 0.98–1.74× interval. |
+| [Memory capacity](figures/explorer-capacity.png) | Capacity in GB, FP16/BF16 in chip details | 2022–2024, included | AMD MI325X. **T3:** 256 GB, 176 GB above the 80 GB median of 44 plotted variants. Capacity is independent of arithmetic precision. |
+| [Manufacturer spread](figures/explorer-manufacturers.png) | Compute per byte, dense FP16/BF16 | 2022–2024, included | Meta MTIA v2. **T7:** 31 variants across nine labeled manufacturers. Meta has two and its median is 577.6 FLOP/byte. |
 
 For the report, use the overview at page width. Pair targeted crops of the two ratio plots if you need to
 show a precision change on one figure page. The capacity figure can illustrate lookup and details on demand

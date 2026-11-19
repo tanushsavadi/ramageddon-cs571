@@ -1,7 +1,8 @@
 # Data dictionary
 
 Processed tables live in `data/processed/` and are rebuilt by `python3 scripts/clean.py` from one raw snapshot in
-`data/raw/<date>/`. Raw files are never edited. Blank cells mean "not reported" and are never treated as zero.
+`data/raw/<date>/`. Raw files are preserved. Blank cells mean unavailable, including missing or withheld values.
+The prototype uses the [r2 correction ledger](../data/manual/hardware-revision-2.json) for the November 4 snapshot.
 
 Attribute types follow Lecture 2 (Data and Task Abstraction): **categorical**, **ordinal**, **quantitative**;
 **temporal** marks a time position. Units are given for every quantitative attribute.
@@ -14,14 +15,14 @@ Attribute types follow Lecture 2 (Data and Task Abstraction): **categorical**, *
 | name | categorical (key) | – | Hardware name | |
 | manufacturer | categorical | – | Manufacturer | ~20 levels |
 | type | categorical | – | Type | GPU, TPU, NPU, … (18 blank) |
-| segment | categorical | – | derived from name | `consumer/workstation` if the name contains GeForce, TITAN, Quadro or RTX; else `datacenter/other` (heuristic) |
+| segment | categorical | – | derived from name | `consumer/workstation` if the name contains GeForce, TITAN, Quadro or RTX; else `datacenter/other`. The r2 ledger reclassifies the RX 7900 XTX. |
 | release_date | temporal | YYYY-MM-DD | Release date | 18 blank |
 | release_year | temporal (quantitative) | decimal year | derived | year + (month − 1)/12 |
-| memory_gb | quantitative | GB (10⁹ bytes) | Memory (bytes) | |
-| bandwidth_tbps | quantitative | TB/s (10¹² byte/s) | Memory bandwidth (byte/s) | |
+| memory_gb | quantitative | GB (10⁹ bytes) | Memory (bytes) | Reported off-chip capacity. Check release/configuration and GB/GiB provenance for exact sizing. |
+| bandwidth_tbps | quantitative | TB/s (10¹² byte/s) | Memory bandwidth (byte/s) | Reported off-chip bandwidth. Excluded values are blank. |
 | fp32_tflops | quantitative | TFLOP/s | FP32 (single precision) performance | |
 | tensor16_tflops | quantitative | TFLOP/s | Tensor-FP16/BF16 performance | Epoch groups BF16 and NVIDIA tensor FP16. Matches NVIDIA dense figures for checked chips |
-| fp8_tflops, fp4_tflops | quantitative | TFLOP/s | FP8 / FP4 performance | sparse columns (30 / 21 rows) |
+| fp8_tflops, fp4_tflops | quantitative | TFLOP/s | FP8 / FP4 performance | 29 / 21 nonblank values in r2. Formats and sparse/dense basis depend on the source |
 | formats_available | categorical (set) | – | derived | floating-point formats the chip reports, highest precision first, e.g. `FP32;TF32;FP16;FP16/BF16 tensor;FP8`. A blank cell means not reported, not unsupported |
 | lowest_float_format | ordinal | – | derived | floating-point format with the highest FLOP/s among FP4, FP8, FP16/BF16 tensor, FP16, TF32, FP32. Integer formats excluded |
 | lowest_float_tflops | quantitative | TFLOP/s | derived | value of that format |
@@ -34,7 +35,9 @@ Attribute types follow Lecture 2 (Data and Task Abstraction): **categorical**, *
 | release_price_usd | quantitative | USD (nominal) | Release price (USD) | 60 rows |
 | datasheet | link | URL | Link to datasheet | first link only |
 | spec_flag | categorical | – | `data/manual/spec_flags.csv` | `suspected_unit_error`, `on_chip_sram`, `no_off_chip_memory`, or blank |
-| exclude_bandwidth | categorical (bool) | – | `data/manual/spec_flags.csv` | True when the bandwidth figure is not comparable off-chip DRAM/HBM bandwidth. These rows are dropped from every bandwidth and FLOP/byte fit and figure (MetaX MXC500 ×2, GroqChip LPU v1, Tesla D1 Dojo) |
+| exclude_bandwidth | categorical (bool) | – | `data/manual/spec_flags.csv` | True for the four original bandwidth exclusions (MetaX MXC500 ×2, GroqChip LPU v1, Tesla D1 Dojo). Their bandwidth and derived ratios are blank. Other revision-specific holdouts also use blank values. |
+| uncertain_compute | categorical (bool) | – | raw FP8 and tensor16 | Historical non-NVIDIA screen from the snapshot values, including rows with a later holdout. |
+| spec_revision_note | text | – | correction ledger | Optional device-specific interpretation of revised or withheld attributes. The ledger carries the source and old values. |
 
 Chips with no release date (18 rows, mostly announced or roadmap parts such as Microsoft Maia 300, OpenAI Jalapeno and Huawei Ascend 960/970) have no time position, so they never enter a time-based fit or figure.
 
@@ -93,13 +96,14 @@ Rubin appears twice because NVIDIA lists two per-GPU bandwidths (19.2 TB/s for N
 
 ## Audit outputs
 
+- `audit_hardware_revision.csv`: comparative growth factors, intervals and counts for D1, the MTIA-only scenario and r2.
 - `audit_growth_sample.csv`: for each chip, whether it is in each growth-rate specification (see `docs/audits/growth_rates.md`).
 - `audit_dram_level_vs_matched.csv`: level-based vs matched year-over-year change by month (see `docs/audits/ddr5_price_audit.md`).
 
 ## Dashboard contract
 
 `dashboard/data.mjs` loads six files from the repository root. Parsed rows retain their CSV column names.
-Numeric fields become numbers, blank cells become `null`, and `exclude_bandwidth` and `low_n_flag` become
+Numeric fields become numbers, blank cells become `null`, and `exclude_bandwidth`, `uncertain_compute` and `low_n_flag` become
 booleans. Use positive numeric values on logarithmic scales. The browser fetches the existing files and
 does no preprocessing or source refresh.
 
@@ -131,8 +135,8 @@ Ratio is TFLOP/s ÷ TB/s. Both use decimal tera units. Both model size and chip 
 (10⁹ bytes). The weights estimate is independent of the hardware arithmetic precision.
 
 `uncertain_compute` is the frozen audit screen. It marks a non-NVIDIA row when both FP8 and tensor16 rates are
-positive and their ratio differs from 2 by at least 0.05. It identifies eight dated rows and leaves the original values
-intact. A flagged ratio can be valid. A row without a flag has no guarantee of verification. For individual official
+positive in the raw snapshot and their ratio differs from 2 by at least 0.05. It identifies eight dated rows.
+TPU v8i remains in the screen even though its FP8 and tensor16 quantities are withheld. A flagged ratio can be valid. A row without a flag has no guarantee of verification. For individual official
 evidence, `official_configs` lists records with an exact `epoch_hardware_name` join. The independent `rubin_hgx`
 configuration lacks that key and is available through the comparison view's `official` list. Keep its provenance
 when presenting it beside `rubin_nvl72`. Do not collapse conflicting configurations into a single number.

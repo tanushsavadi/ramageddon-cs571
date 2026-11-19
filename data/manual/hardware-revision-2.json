@@ -1,0 +1,105 @@
+{
+  "revision": "2026-11-04-r2",
+  "snapshot": "2026-11-04",
+  "chips": {
+    "meta-mtia-v1-mtia-100": {
+      "source": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/",
+      "note": "Meta's comparison configuration uses 64 GB of off-chip LPDDR5 at 176 GB/s. Meta separately reports support for up to 128 GB. The dense FP16/BF16 matrix peak is 51.2 TFLOP/s and the FP32 SIMD peak is 1.6 TFLOP/s.",
+      "fields": {
+        "Memory (bytes)": [
+          128000000,
+          64000000000
+        ],
+        "Memory bandwidth (byte/s)": [
+          800000000000,
+          176000000000
+        ]
+      }
+    },
+    "meta-mtia-v2-mtia-200": {
+      "source": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/",
+      "note": "Meta's MTIA 2i comparison configuration uses 128 GB of off-chip LPDDR5 at 204.8 GB/s. The dense FP16/BF16 matrix peak is 177 TFLOP/s and the FP32 SIMD peak is 2.76 TFLOP/s.",
+      "fields": {
+        "Memory (bytes)": [
+          256000000,
+          128000000000
+        ],
+        "Memory bandwidth (byte/s)": [
+          1000000000000,
+          204800000000
+        ]
+      }
+    },
+    "google-tpu-v8i": {
+      "source": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+      "note": "Google lists 10.1 PFLOP/s at FP4. We withheld Epoch's FP8 and tensor16 peaks because the source does not establish those rates. The date is a snapshot record and does not establish shipment.",
+      "fields": {
+        "FP8 performance (FLOP/s)": [
+          10100000000000000,
+          null
+        ],
+        "Tensor-FP16/BF16 performance (FLOP/s)": [
+          1101000000000000,
+          null
+        ]
+      }
+    },
+    "amazon-trainium3": {
+      "source": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html",
+      "note": "AWS documents 4.9 TB/s per chip and publishes MXFP8 and MXFP4 peaks. Capacity remains blank while AWS's 144 GB and 144 GiB labels are reconciled.",
+      "fields": {
+        "Memory bandwidth (byte/s)": [
+          null,
+          4900000000000
+        ]
+      }
+    },
+    "amd-radeon-rx-7900-xtx": {
+      "source": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html",
+      "note": "AMD classifies the Radeon RX 7900 XTX as a desktop gaming GPU. It is in the consumer/workstation cohort.",
+      "segment": [
+        "datacenter/other",
+        "consumer/workstation"
+      ],
+      "fields": {}
+    },
+    "groqchip-lpu-v1": {
+      "source": "https://groq.com/GroqDocs/TechDoc_Latency.pdf",
+      "note": "Groq's 230 MB is on-chip SRAM. The off-chip capacity and bandwidth fields are unavailable for this chip.",
+      "fields": {
+        "Memory (bytes)": [
+          230000000,
+          null
+        ]
+      }
+    },
+    "nvidia-tesla-k80": {
+      "source": "https://nvidianews.nvidia.com/news/nvidia-unveils-world-s-fastest-accelerator-for-data-analytics-and-scientific-computing",
+      "note": "Per GPU on the two-GPU K80 board: 12 GB, 240 GB/s and 4.37 TFLOP/s FP32 (half of NVIDIA's 8.74 TFLOP/s board peak).",
+      "fields": {
+        "Memory (bytes)": [
+          24000000000,
+          12000000000
+        ],
+        "Memory bandwidth (byte/s)": [
+          241000000000,
+          240000000000
+        ],
+        "FP32 (single precision) performance (FLOP/s)": [
+          8126000000000,
+          4370000000000
+        ]
+      }
+    },
+    "amd-radeon-instinct-mi308x": {
+      "source": "https://instinct.docs.amd.com/projects/system-acceptance/en/latest/common/prerequisites.html",
+      "note": "The snapshot's 10.3 TB/s for MI308X conflicts with other published off-chip figures. AMD confirms the model but provides no bandwidth in this guide, so the bandwidth and ratios are unavailable.",
+      "fields": {
+        "Memory bandwidth (byte/s)": [
+          10300000000000,
+          null
+        ]
+      }
+    }
+  }
+}

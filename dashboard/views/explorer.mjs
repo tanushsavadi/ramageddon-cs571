@@ -1,3 +1,4 @@
+import { mountGuides } from './explorer-guides.mjs';
 import { METRICS, PRECISIONS } from '../state.mjs';
 import { domainValues, explorerSample, hiddenReason, manufacturerSpread, memorySummary, metricValue } from './explorer-data.mjs';
 
@@ -74,6 +75,7 @@ export function mount(container, { d3, data, actions }) {
       </div>
       <p class="note" data-precision-note></p>
     </div>
+    <div class="explorer-guide-slot"></div>
     <div class="explorer-grid">
       <div class="explorer-chart">
         <div class="plot-empty" hidden>
@@ -187,7 +189,7 @@ export function mount(container, { d3, data, actions }) {
   let state;
   let sample;
   let memory;
-  let mode = 'time';
+  const updateGuides = mountGuides(container.querySelector('.explorer-guide-slot'), { data, actions });
   let width = 760;
   let inspectedId = null;
   let pointerId = null;
@@ -310,18 +312,16 @@ export function mount(container, { d3, data, actions }) {
   });
   root.select('[data-explorer-reset]').on('click', () => {
     actions.resetFilters();
-    root.select(`[data-mode="${mode}"]`).node().focus();
+    root.select(`[data-mode="${state.explorerMode}"]`).node().focus();
   });
   root.selectAll('[data-mode]').on('click', event => {
-    mode = event.currentTarget.dataset.mode;
     focusId = null;
     pointerId = null;
-    renderView();
-    renderDetail();
+    actions.setHardware({ explorerMode: event.currentTarget.dataset.mode });
   });
 
   function drawChart() {
-    if (mode !== 'time') return;
+    if (state.explorerMode !== 'time') return;
     const height = width < 515 ? 322 : 370;
     const m = { ...chartMargins, left: width < 515 ? 57 : chartMargins.left };
     const right = width - m.right;
@@ -481,7 +481,7 @@ export function mount(container, { d3, data, actions }) {
 
   function renderMemoryRanking() {
     const ranking = root.select('.memory-ranking');
-    const show = mode === 'time' && Boolean(memory?.ranked.length);
+    const show = state.explorerMode === 'time' && Boolean(memory?.ranked.length);
     ranking.property('hidden', !show);
     if (!show) return;
     const { label, unit } = METRICS[state.metric];
@@ -542,6 +542,7 @@ export function mount(container, { d3, data, actions }) {
   }
 
   function renderView() {
+    const mode = state.explorerMode;
     const { points, fit } = sample;
     const showTime = mode === 'time' && Boolean(points.length);
     const showVendors = mode === 'vendor' && Boolean(points.length);
@@ -615,5 +616,6 @@ export function mount(container, { d3, data, actions }) {
     renderView();
     renderDetail();
     renderShortlist();
+    updateGuides(state);
   };
 }

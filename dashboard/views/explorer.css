@@ -109,3 +109,23 @@
   .explorer .spread-table thead th:nth-child(2) { width: 2.5rem; }
   .explorer .spread-table thead th:last-child { width: 3.1rem; }
 }
+
+.explorer-guides {
+  border-block: 1px solid var(--line);
+  margin: .65rem 0 .8rem;
+  padding: .48rem 0;
+  font-size: .84rem;
+}
+.explorer-guides summary { color: var(--accent-deep); font-weight: 680; }
+.guide-body { display: grid; gap: .52rem; padding: .65rem 0 .12rem; }
+.guide-body select { width: min(100%, 25rem); }
+.guide-preview, .guide-note { max-width: 85ch; }
+.guide-actions, .guide-options { display: flex; flex-wrap: wrap; gap: .35rem; }
+.guide-options button[aria-pressed="true"] { background: var(--pale-blue); border-color: var(--accent); }
+.guide-evidence { background: var(--paper); border-radius: 6px; padding: .65rem .8rem; }
+.guide-evidence h3 { font-size: .88rem; }
+.guide-evidence dl { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin: .5rem 0; }
+.guide-evidence dt { color: var(--muted); font-size: .78rem; }
+.guide-evidence dd { margin: 0; font-weight: 650; }
+.guide-options { margin-top: .55rem; }
+.guide-status:empty { display: none; }

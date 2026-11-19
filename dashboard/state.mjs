@@ -20,6 +20,7 @@ export const SEGMENTS = Object.freeze({
 
 export function initialState(demo = false) {
   return {
+    explorerMode: 'time',
     precision: 'tensor16',
     metric: 'ratio',
     manufacturers: null,
@@ -60,7 +61,9 @@ export function createStore(chipsById, demo = false) {
       setHardware({ selectedChipIds: [] });
     },
     resetFilters() {
-      setHardware({ ...initialState(), selectedChipIds: state.selectedChipIds });
+      setHardware({
+        ...initialState(), selectedChipIds: state.selectedChipIds, explorerMode: state.explorerMode,
+      });
     },
   };
   return {

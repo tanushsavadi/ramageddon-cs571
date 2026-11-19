@@ -10,12 +10,14 @@ Outputs (data/processed/):
 
 Usage: python3 scripts/clean.py [--snapshot YYYY-MM-DD]
 """
+import json
 import re
 from datetime import datetime
 from html.parser import HTMLParser
 
 from common import MANUAL_DIR, PROCESSED_DIR, decimal_year, num, read_csv, snapshot_dir, write_csv
 
+REVISION = json.loads((MANUAL_DIR / "hardware-revision-2.json").read_text(encoding="utf-8"))
 TERA = 1e12
 CONSUMER_WORDS = ("GeForce", "TITAN", "Titan", "Quadro", "RTX")
 # Floating-point tensor/vector formats, lowest precision first. INT formats and FP64 are excluded.
@@ -46,21 +48,43 @@ def clean_accelerators(snap):
     rows = read_csv(snap / "epoch" / "ml_hardware.csv")
     # Hand-reviewed problems (unit errors, on-chip SRAM) from data/manual/spec_flags.csv.
     flags = {f["hardware_name"]: f for f in read_csv(MANUAL_DIR / "spec_flags.csv")}
+    corrections = REVISION["chips"] if snap.name == REVISION["snapshot"] else {}
+    remaining = set(corrections)
     out = []
     for r in rows:
-        bw = num(r["Memory bandwidth (byte/s)"])
+        name = r["Hardware name"].strip()
+        chip_id = slug(name)
+        manufacturer = r["Manufacturer"].strip()
+        segment = "consumer/workstation" if any(w in name for w in CONSUMER_WORDS) else "datacenter/other"
+        flag = flags.get(name, {})
+        exclude_bandwidth = flag.get("action") == "exclude_bandwidth"
+        # Preserve membership in the frozen sensitivity screen even when an input is withheld.
+        fp8 = num(r["FP8 performance (FLOP/s)"])
+        tensor16 = num(r["Tensor-FP16/BF16 performance (FLOP/s)"])
+        screened = bool(manufacturer != "NVIDIA" and fp8 and tensor16 and abs(fp8 / tensor16 - 2) >= 0.05)
+        correction = corrections.get(chip_id, {})
+        if correction:
+            remaining.remove(chip_id)
+            for field, (old, new) in correction["fields"].items():
+                if num(r[field]) != old:
+                    raise ValueError(f"{chip_id}: unexpected snapshot value for {field}")
+                r[field] = new
+            if "segment" in correction:
+                old, new = correction["segment"]
+                if segment != old:
+                    raise ValueError(f"{chip_id}: unexpected snapshot segment")
+                segment = new
+        bw = None if exclude_bandwidth else num(r["Memory bandwidth (byte/s)"])
         values = {label: num(r[col]) for label, col in FLOAT_FORMATS}
         present = [(label, v) for label, v in values.items() if v]
         # Lowest-precision floating-point format = the one with the highest FLOP/s.
         low_label, low_value = max(present, key=lambda p: p[1]) if present else ("", None)
-        name = r["Hardware name"].strip()
-        flag = flags.get(name, {})
         out.append({
-            "chip_id": slug(name),
+            "chip_id": chip_id,
             "name": name,
-            "manufacturer": r["Manufacturer"].strip(),
+            "manufacturer": manufacturer,
             "type": r["Type"].strip(),
-            "segment": "consumer/workstation" if any(w in name for w in CONSUMER_WORDS) else "datacenter/other",
+            "segment": segment,
             "release_date": r["Release date"].strip(),
             "release_year": decimal_year(r["Release date"].strip()),
             "memory_gb": (num(r["Memory (bytes)"]) or 0) / 1e9 or None,
@@ -83,10 +107,14 @@ def clean_accelerators(snap):
             "process_nm": num(r["Process size (nm)"]),
             "tdp_w": num(r["TDP (W)"]),
             "release_price_usd": num(r["Release price (USD)"]),
-            "datasheet": r["Link to datasheet"].split("\n")[0].strip(),
+            "datasheet": correction.get("source") or r["Link to datasheet"].split("\n")[0].strip(),
             "spec_flag": flag.get("flag", ""),
-            "exclude_bandwidth": flag.get("action") == "exclude_bandwidth",
+            "exclude_bandwidth": exclude_bandwidth,
+            "uncertain_compute": screened,
+            "spec_revision_note": correction.get("note", ""),
         })
+    if remaining:
+        raise ValueError(f"Corrections did not match any snapshot rows: {sorted(remaining)}")
     return out
 
 
@@ -231,7 +259,8 @@ def main():
     for name, rows in tables.items():
         write_csv(PROCESSED_DIR / name, rows, list(rows[0].keys()))
         print(f"{name:28} {len(rows):5} rows")
-    (PROCESSED_DIR / "SNAPSHOT.txt").write_text(f"Built from data/raw/{snap.name}\n")
+    revision = REVISION["revision"] if snap.name == REVISION["snapshot"] else snap.name
+    (PROCESSED_DIR / "SNAPSHOT.txt").write_text(f"Built from data/raw/{snap.name}\nRevision: {revision}\n")
 
 
 if __name__ == "__main__":

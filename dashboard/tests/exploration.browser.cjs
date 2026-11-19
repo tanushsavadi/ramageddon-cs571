@@ -75,8 +75,8 @@ async function verifyGuides(browser) {
   await apply.focus();
   await apply.press('Enter');
   assert.equal(await apply.evaluate(node => node === document.activeElement), true);
-  assert.match(await fit.innerText(), /1\.67×.*n = 87/);
-  assert.match(await guides.locator('.guide-evidence').innerText(), /1\.13×.*n = 51.*0\.98×.*n = 65/s);
+  assert.match(await fit.innerText(), /1\.72×.*n = 86/);
+  assert.match(await guides.locator('.guide-evidence').innerText(), /1\.16×.*n = 50.*1\.03×.*n = 64/s);
   assert.equal(await through.inputValue(), '');
   assert.equal(await from.inputValue(), '');
   assert.equal(await screening.isChecked(), true);
@@ -84,15 +84,15 @@ async function verifyGuides(browser) {
   assert.match(await shortlist.innerText(), /NVIDIA B200/);
 
   await guides.getByRole('button', { name: 'FP32', exact: true }).click();
-  assert.match(await fit.innerText(), /0\.98×.*n = 65/);
+  assert.match(await fit.innerText(), /1\.03×.*n = 64/);
   assert.match(await guides.getByRole('status').innerText(), /starting view is shown/);
   await guides.getByRole('button', { name: 'Dense FP16/BF16', exact: true }).click();
-  assert.match(await fit.innerText(), /1\.13×.*n = 51/);
-  await capture(explorer, 'guided-precision-desktop');
+  assert.match(await fit.innerText(), /1\.16×.*n = 50/);
+  await capture(guides, 'guided-precision-desktop');
   await from.selectOption('2023');
   assert.match(await guides.getByRole('status').innerText(), /View customized/);
-  assert.match(await guides.locator('.guide-evidence').innerText(), /1\.67×/);
-  await guides.getByRole('button', { name: 'Lowest float', exact: true }).click();
+  assert.match(await guides.locator('.guide-evidence').innerText(), /1\.72×/);
+  await guides.getByRole('button', { name: 'Fastest reported float', exact: true }).click();
   assert.equal(await from.inputValue(), '2023');
   await undo.focus();
   await undo.press('Enter');
@@ -125,19 +125,19 @@ async function verifyGuides(browser) {
   assert.equal(await from.inputValue(), '2022');
   assert.equal(await through.inputValue(), '2024');
   const ranking = explorer.locator('.memory-ranking');
-  assert.match(await ranking.innerText(), /Median 64 GB among 45/);
+  assert.match(await ranking.innerText(), /Median 80 GB among 44/);
   assert.match(await ranking.locator('tbody tr').first().innerText(), /MI325X\s+2024\s+256/);
 
   await picker.selectOption('screening');
   await apply.click();
-  assert.match(await fit.innerText(), /1\.40×.*n = 18/);
+  assert.match(await fit.innerText(), /1\.30×.*n = 18/);
   await guides.getByRole('button', { name: 'Exclude screened rows' }).click();
   assert.equal(await screening.isChecked(), false);
   assert.match(await fit.innerText(), /1\.00×.*n = 11/);
   assert.match(await interval.innerText(), /0\.61–1\.62×/);
-  await capture(explorer, 'guided-fp8-desktop');
+  await capture(guides, 'guided-fp8-desktop');
   await page.getByRole('button', { name: 'Reset filters' }).click();
-  assert.match(await fit.innerText(), /1\.13×/);
+  assert.match(await fit.innerText(), /1\.16×/);
   assert.match(await guides.getByRole('status').innerText(), /View customized/);
   assert.match(await shortlist.innerText(), /NVIDIA B200/);
   assert.deepEqual(faults, []);
@@ -176,7 +176,21 @@ async function verifyRoofline(browser) {
   assert.equal(await slider.getAttribute('aria-valuetext'), '250 FLOP/byte');
   assert.deepEqual(await ceiling(), ['837.5 TFLOP/s', '989.5 TFLOP/s']);
   assert.deepEqual(await limits(), ['Bandwidth-limited', 'Compute-limited']);
-  assert.match(await panel.getByRole('status').textContent(), /H100.*837\.5.*Bandwidth-limited.*H200.*989\.5.*Compute-limited/);
+  const status = panel.getByRole('status');
+  await status.getByText(/250 FLOP\/byte.*H100.*837\.5.*Bandwidth-limited.*H200.*989\.5.*Compute-limited/).waitFor();
+  await second.selectOption('');
+  assert.deepEqual(await ceiling(), ['837.5 TFLOP/s']);
+  assert.match(await status.textContent(), /250 FLOP\/byte.*H100.*837\.5/);
+  assert.doesNotMatch(await status.textContent(), /H200/);
+  await precision.selectOption('fp4');
+  assert.deepEqual(await limits(), ['No reported compute peak at this precision.']);
+  const accessibilityTree = await panel.ariaSnapshot();
+  assert.match(accessibilityTree, /status: FP4 at 250 FLOP\/byte\. NVIDIA H100 SXM5 80GB, No reported compute peak/);
+  const announcement = accessibilityTree.split('\n').find(line => line.includes('- status:'));
+  assert.doesNotMatch(announcement, /H200|837\.5|989\.5/);
+  await capture(panel, 'roofline-fp4-unavailable');
+  await precision.selectOption('tensor16');
+  await second.selectOption(h200);
   const tickPositions = await panel.locator('svg').evaluate(svg => [...svg.querySelectorAll(':scope > g')]
     .slice(0, 2).map((axis, index) => [...axis.querySelectorAll('.tick')]
       .map(node => node.transform.baseVal.getItem(0).matrix[index ? 'f' : 'e'])));
@@ -187,8 +201,25 @@ async function verifyRoofline(browser) {
   }
   await slider.blur();
   await capture(panel, 'roofline-250-desktop');
-  for (let step = 0; step < 6; step++) await slider.press('ArrowRight');
-  assert.equal(await slider.getAttribute('aria-valuetext'), '1,000 FLOP/byte');
+  await page.evaluate(() => {
+    const status = document.querySelector('#roofline [role="status"]');
+    window.rooflineAnnouncements = [];
+    new MutationObserver(() => {
+      if (status.textContent) window.rooflineAnnouncements.push(status.textContent);
+    }).observe(status, { childList: true });
+  });
+  // A drag or key-repeat can emit several events before the announcement timer settles.
+  await slider.evaluate(input => {
+    for (const index of [25, 26, 27]) {
+      input.value = index;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
+  await status.getByText(/500 FLOP\/byte/).waitFor();
+  assert.equal(await page.evaluate(() => window.rooflineAnnouncements.length), 1);
+  await slider.press('End');
+  assert.equal(await slider.getAttribute('aria-valuetext'), '10,000 FLOP/byte');
   assert.deepEqual(await ceiling(), ['989.5 TFLOP/s', '989.5 TFLOP/s']);
   assert.deepEqual(await limits(), ['Compute-limited', 'Compute-limited']);
 
@@ -201,7 +232,7 @@ async function verifyRoofline(browser) {
   await precision.selectOption('tensor16');
 
   for (const [id, name, reason] of [
-    ['amazon-trainium3', 'Amazon Trainium3', /No off-chip bandwidth/],
+    ['amazon-trainium3', 'Amazon Trainium3', /Compute-limited/],
     ['groqchip-lpu-v1', 'GroqChip LPU v1', /SRAM/],
     ['intel-habana-gaudi2', 'Intel Habana Gaudi2', /Compute-limited/],
   ]) {
@@ -213,9 +244,11 @@ async function verifyRoofline(browser) {
   assert.match(await panel.innerText(), /Screened compute specification/);
   await page.getByRole('checkbox', { name: 'Include screened rows' }).uncheck();
   assert.match((await limits())[1], /Screened chip hidden/);
+  assert.match(await status.textContent(), /Gaudi2, Screened chip hidden/);
   await page.getByRole('button', { name: 'Remove Intel Habana Gaudi2' }).click();
   assert.equal(await second.inputValue(), '');
   assert.equal(await panel.locator('.roofline-value').count(), 1);
+  assert.doesNotMatch(await status.textContent(), /Gaudi2/);
   assert.deepEqual(faults, []);
   await page.close();
 }
@@ -242,7 +275,7 @@ async function verifySharing(browser) {
   await manufacturers.click();
   await page.getByRole('button', { name: 'By manufacturer' }).click();
   await page.getByRole('link', { name: /^Chip comparison/ }).click();
-  await page.getByRole('button', { name: 'Share this view' }).click();
+  await page.getByRole('button', { name: 'Share filters & shortlist' }).click();
   await page.getByText('Link copied.', { exact: true }).waitFor();
   const url = new URL(await page.evaluate(() => navigator.clipboard.readText()));
   assert.equal(url.hash, '#comparison');
@@ -298,7 +331,7 @@ async function verifyMobile(browser, width) {
   assert.equal(await slider.getAttribute('aria-valuetext'), '250 FLOP/byte');
   assert.match(await panel.innerText(), /837\.5 TFLOP\/s[\s\S]*989\.5 TFLOP\/s/);
   if (width === 390) await capture(panel, 'roofline-250-mobile');
-  await page.getByRole('button', { name: 'Share this view' }).tap();
+  await page.getByRole('button', { name: 'Share filters & shortlist' }).tap();
   const copy = page.getByRole('textbox', { name: 'Copy this link' });
   assert.equal(await copy.isVisible(), true);
   assert.match(await copy.inputValue(), /ramView=1&metric=capacity/);
@@ -307,7 +340,7 @@ async function verifyMobile(browser, width) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await copy.press('Escape');
   assert.equal(await copy.isVisible(), false);
-  assert.equal(await page.getByRole('button', { name: 'Share this view' }).evaluate(node => node === document.activeElement), true);
+  assert.equal(await page.getByRole('button', { name: 'Share filters & shortlist' }).evaluate(node => node === document.activeElement), true);
   assert.deepEqual(faults, []);
   await page.close();
 }

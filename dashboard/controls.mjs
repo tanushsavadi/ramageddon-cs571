@@ -3,6 +3,10 @@ import { METRICS, PRECISIONS, SEGMENTS } from './state.mjs';
 export function mountControls(container, { d3, data, actions }) {
   container.className = 'panel controls';
   container.innerHTML = `
+    <div class="hardware-entry">
+      <div id="explorer-guide-slot"></div>
+      <button type="button" class="quiet-button mobile-chip-search">Jump to chip search</button>
+    </div>
     <div class="control-row">
       <div class="field precision-field">
         <span id="precision-label" class="field-label">Numerical precision</span>
@@ -21,17 +25,24 @@ export function mountControls(container, { d3, data, actions }) {
           <div class="vendor-options"></div>
         </div>
       </details>
-      <label class="inline-field">Chip segment <select data-control="segment"></select></label>
+      <label class="inline-field">Chip segment <select data-control="segment" aria-describedby="segment-note"></select></label>
       <fieldset class="year-range">
         <legend>Release years</legend>
         <select data-control="start" aria-label="From release year"></select>
         <span aria-hidden="true">–</span>
         <select data-control="end" aria-label="Through release year"></select>
       </fieldset>
-      <label class="check-field"><input type="checkbox" data-control="uncertain"> Include screened rows</label>
+      <label class="check-field"><input type="checkbox" data-control="uncertain" aria-describedby="screening-note"> Include screened rows</label>
       <button type="button" class="quiet-button reset" data-control="reset">Reset filters</button>
     </div>
-    <p class="note screening-note">The uncertainty filter screens eight non-NVIDIA rows with unusual FP8-to-FP16 rates.</p>
+    <div class="note filter-notes">
+      <p id="segment-note">Segments use chip names and a documented Radeon exception. Datacenter / other includes unclassified devices.</p>
+      <p id="screening-note">The screen flags unusual FP8-to-FP16 rates for review. Unchecking excludes entire variants, including from memory views.</p>
+      <details>
+        <summary>What do the formats mean?</summary>
+        <p>FP numbers indicate bits per floating-point value. BF16 is another 16-bit format. Dense peaks assume all values are used, without a throughput boost for skipping zeros.</p>
+      </details>
+    </div>
   `;
 
   const root = d3.select(container);

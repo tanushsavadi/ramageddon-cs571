@@ -9,12 +9,15 @@ Raw snapshot: `data/raw/2026-11-04/` (downloaded 2026-11-04 03:34–04:06 UTC, e
 | [Epoch AI, Machine Learning Hardware](https://epoch.ai/data/machine-learning-hardware) | `epoch/ml_hardware.csv`, `.zip` | CC BY 4.0 | "Epoch AI, 'Data on Machine Learning Hardware'" + link | core |
 | [Epoch AI, Notable AI Models](https://epoch.ai/data/ai-models) | `epoch/notable_ai_models.csv` | CC BY 4.0 | "Epoch AI, 'Data on Notable AI Models'" + link | core |
 | [Epoch AI, AI Chip Components](https://epoch.ai/data/ai-chip-components) | `epoch/ai_chip_components_*.csv` | CC BY 4.0 | Epoch AI + authors | optional context (modeled) |
-| [MemRadar data](https://memradar.com/data/) | `memradar/…` incl. index page snapshot | "free to use with attribution to MemRadar"; no formal license | "MemRadar Memory Price Index, memradar.com/price-index/" | price panel |
+| [MemRadar data](https://memradar.com/data/) | `memradar/…` incl. index page snapshot | Citation and some reuse permitted with attribution. See public redistribution below. | MemRadar Memory Price Index, dated monthly record and frozen date | price panel |
 | [Stanford DAM Memory Prices](https://dam.stanford.edu/memory-prices.html) | `stanford/memory-prices.csv` | none stated | cite page; same Keepa origin as MemRadar | backup |
 | [Our World in Data](https://ourworldindata.org/grapher/historical-cost-of-computer-memory-and-storage) | `owid/…` | CC BY 4.0 | OWID; McCallum (2023); BLS | rejected (running minimum, ends 2023) |
 | [FRED / BLS PPI](https://fred.stlouisfed.org/series/PCU334413334413) | `fred/…` | BLS data, public domain | FRED, Federal Reserve Bank of St. Louis | rejected (not DRAM-specific) |
 | [Karl Rupp trend data](https://github.com/karlrupp/microprocessor-trend-data) | `rupp/…zip` | CC BY 4.0 | Karl Rupp | optional prologue |
 | NVIDIA product pages and V100 datasheet | `data/manual/nvidia_official_specs.csv` (values + quotes, no page copies) | © NVIDIA; facts quoted with URL | cite each page | verification of FLOP/byte |
+
+The [r2 correction ledger](../data/manual/hardware-revision-2.json) records additional official
+source links and snapshot-specific replacements. [Provenance audit](audits/hardware-revision-2.md)
 
 Context paper (opened 2026-11-04, abstract and HTML full text): A. Gholami, Z. Yao, S. Kim, C. Hooper, M. W. Mahoney,
 K. Keutzer, "AI and Memory Wall", IEEE Micro (arXiv:2403.14123, submitted 21 Mar 2024). Abstract: "Over the past 20
@@ -24,3 +27,18 @@ not stated. We cite it as context only, never as a check of our own fits.
 
 Not yet opened (seen only in search results, so check before citing): TrendForce HBM wafer-share coverage; press
 coverage of Micron's Crucial exit.
+
+## Public redistribution
+
+The Epoch hardware and models pages permit redistribution under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Credit the source and authors, link the license and identify the November 4 snapshot, normalization and r2 edits.
+[Hardware](https://epoch.ai/data/machine-learning-hardware) · [Models](https://epoch.ai/data/ai-models)
+
+MemRadar permits attribution-based citation and reproduction of charts and tables. Its Amazon history comes
+from Keepa and per-product history is unavailable for third-party use. The permissions on the data page cover
+specific outputs. Ask MemRadar about bundling our derived matched-index CSV or archived HTML/JSON before
+releasing those files. For the quoted October result, credit the October 2026 record, frozen November 1, 2026.
+[MemRadar reuse guidance](https://memradar.com/data/) · [October 2026 record](https://memradar.com/price-index/2026-10/)
+
+Audit raw snapshots and repo history before any public release. Omit unused archives from the release package,
+especially the Stanford backup with no stated license. Include the source credits alongside the artifacts that use them.

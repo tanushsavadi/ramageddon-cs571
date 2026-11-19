@@ -1,76 +1,131 @@
 # Optional RAMageddon user evaluation
 
-Run this after integration and before the December 8 demonstration. Use the same integrated Git commit and
-November 4 snapshot for every session. We want to see whether people can answer the planner's and analyst's
-questions using the dashboard and explain the limits of their answers.
+Run a moderated task-based study with 3–5 volunteers after integration and before the December 8 demo.
+The course project brief asks whether the visualization supports its intended users and analytical tasks.
+The optional report covers the method, participants or context, collected data, analysis and findings.
+It is worth up to five bonus points and allows up to two text pages and one figure page.
 
-## Participants and setup
+## Recruitment message
 
-Recruit 3–5 volunteers. Include at least one person familiar with ML infrastructure or GPU selection and one
-classmate who reads technical reports and understands graphs. Ask for consent to take anonymous notes, explain
-that participation is voluntary and can stop at any time, and follow any course-staff instructions on consent
-and data handling. Use participant IDs and short experience descriptions. Take written notes without recording
-unless the participant separately agrees and course requirements permit it.
+> Hi! Our COMPSCI 571 team is looking for volunteers to try RAMageddon, a dashboard for comparing
+> accelerator specifications and exploring memory prices. We’re looking for people who have worked
+> with GPUs or ML workloads, or who regularly read technical charts and reports. It takes about
+> 15–20 minutes and can be done in person or over screen share. Participation is voluntary, and
+> we’ll take de-identified notes on how the dashboard works for you. If you’re interested, reply
+> with a couple of times you’re free and a sentence about your experience.
 
-Allow about 20 minutes each. Use a desktop browser with the dashboard open. One teammate moderates and a
-second takes notes when available. Use this introduction. “This dashboard lets planners and
-analysts investigate accelerator specifications and use them to compare hardware, estimate weight storage,
-and check matched memory prices.” Start each task on Hardware trends with default filters and an empty
-shortlist, or start directly on the required route as specified. Ask participants to think aloud and use their
-own words. Prompt neutrally after a pause, then record any assistance separately. Keep the answer key out of
-the participant script.
+Aim for at least one volunteer familiar with GPU selection or ML infrastructure and one comfortable
+reading technical or market charts. Recruit outside the project team.
 
-## Tasks and moderator key
+## Facilitator instructions
 
-| # | Prompt | Expected answer and completion |
-| --- | --- | --- |
-| 1 | At dense FP16/BF16, how much did compute per byte change per two years? How does your answer change when you use each chip's lowest float setting? | 1.13× (n = 51) vs 1.67× (n = 87). Explain that the second option mixes reported formats and uses different chips. Accept “small fitted rise” at FP16 and “larger fitted rise” in mixed precision with that caveat. |
-| 2 | For the 2022–2024 datacenter/other releases, find the chip with the most off-chip memory and compare it with typical capacity in the same filtered sample. | AMD MI325X, 256 GB, versus a 64 GB median across 45 variants, or 192 GB higher. |
-| 3 | At dense FP16/BF16, find the NVIDIA H100 SXM5 80GB and H200 SXM. How did the ratio and bandwidth change? Add both to a comparison and open it. | 295.4 → 206.1 FLOP/byte and 3.35 → 4.8 TB/s; both have 989.5 TFLOP/s in the snapshot. Both IDs should reach comparison. |
-| 4 | At dense FP16/BF16 for 2022–2024, compare the spread for NVIDIA and AMD. How much can you infer about Biren? | NVIDIA has 15 variants and a wider observed range than AMD's four. Biren is represented by one variant, about 624.4 FLOP/byte, so its row describes that chip alone. |
-| 5 | Starting in chip comparison with H100 SXM5 80GB selected, estimate the minimum number of those chips to hold DeepSeek-V3 weights at 16 and 8 bits. | 1,342 GB and 671 GB; 17 and 9 H100s. Participant should describe a weights-only lower bound. |
-| 6 | Starting on RAM price context, find the October 2026 DDR5 year-over-year change and the number of matched products. | +322.79% (accept approximately +323%), 61 products. |
+1. Pilot all six core tasks on one integrated commit with `2026-11-04-r2`. Confirm the Comparison,
+   estimator and RAM price paths. Use that same commit, desktop setup, task order and starting states
+   for all participants. One teammate facilitates and a second takes notes when available.
+2. **2 minutes for consent and framing.** Say “We’re testing the dashboard. You can skip any task or
+   stop at any time. May we take de-identified written notes? Please say what you're looking for
+   and what you think the chart is telling you as you work.” Take written notes with consent and
+   follow course-staff instructions for handling them. Keep names and contact details out of study notes.
+3. **1 minute for orientation.** Say “The dashboard contains accelerator specifications, model
+   weight estimates and retail memory prices.” Point out the tab bar and hand over control.
+   Give the participant only the prompts below.
+4. **Up to 12 minutes for six core tasks.** Start each task from a fresh Hardware trends state with
+   default filters and an empty shortlist, except session tasks 5 and 6. For
+   session task 5, open `/dashboard/?ramView=1&chip=nvidia-h100-sxm5-80gb#comparison`.
+   For session task 6, open RAM price context. Reset or reload between tasks so a previous task
+   does not supply the answer. Time from the end of the prompt. After about 60 seconds or when
+   asked, use “What would you try next?” If the participant is still stuck, offer one neutral
+   hint and record its wording. At about two minutes, record the result and move on. Ask “What
+   told you that?” and record the chart, value or label they used.
+5. **Optional 2-minute Roofline follow-up.** Decide at the pilot whether it fits the time. If included,
+   use it for every participant after the core tasks. Close the guide and start the default example
+   pair at dense FP16/BF16 and 100 FLOP/byte. In core task 1, note whether the participant finds
+   the guide independently.
+6. **2–3 minutes for the questionnaire and wrap-up.** Ask what slowed the participant down and what
+   they would change. Thank them and explain how their notes will be used.
 
-Tasks 1–4 use checked explorer outputs, including the shortlist state and route for task 3. The numeric keys
-for tasks 5 and 6 come from the frozen data. Before recruiting, pilot all six on the integrated build and
-confirm the destination for task 3, both estimator settings, and the price interaction. Adjust prompts if
-a path has changed, then use the same prompts and starting states for all participants.
+## Participant prompts
 
-## Optional follow-up for the final build
+Copy this section for the participant. Give the tasks one at a time.
 
-If the Roofline panel is included, allow up to two extra minutes after the six original tasks.
-Use the same starting state for each participant. Close the guide, open Roofline with the default
-example pair at dense FP16/BF16, and set arithmetic intensity to 100 FLOP/byte.
+1. You're writing a short note about the memory wall. How did compute per byte change over two
+   years at dense FP16/BF16? How does the result change if you use each chip's fastest reported
+   floating-point format? What might affect the comparison?
+2. You're choosing hardware for a memory-heavy workload. Among datacenter/other releases from
+   2022 through 2024, which chip has the most off-chip memory? How does it compare with typical
+   capacity in the same period?
+3. Compare NVIDIA H100 SXM5 80GB and H200 SXM at dense FP16/BF16. How did compute per byte and
+   memory bandwidth change? Add both chips to a shortlist and open their comparison.
+4. For datacenter/other releases from 2022 through 2024 at dense FP16/BF16, compare the spread of
+   compute per byte for NVIDIA and AMD. What can you conclude from the Biren group?
+5. Estimate the minimum number of H100 SXM5 80GB chips needed to hold DeepSeek-V3's weights at 16
+   bits and at 8 bits. What does the estimate cover?
+6. You want to quote the October 2026 DDR5 year-over-year change. What number would you use,
+   and how many matched products does it represent?
 
-**Participant prompt.** “Use the example pair to investigate how arithmetic intensity affects how you
-would compare their theoretical performance. What do you notice as you move the slider? What would
-you need to know about an application before using this chart to make a claim about its performance?”
+**Optional Roofline prompt.** Use the example pair to explore how arithmetic intensity affects
+the comparison. What changes as you move the slider? What would you need to know about an
+application before using this chart to make a claim about its performance?
 
-**Moderator key.** A participant can compare at least two intensities and explain how the lower of
-the bandwidth and compute ceilings sets the displayed bound. For example, at 250 FLOP/byte the H100
-is limited by bandwidth and the H200 reaches its compute ceiling. At 1,000 FLOP/byte both reach the same
-ceiling. A workload claim requires its off-chip arithmetic intensity and actual performance evidence.
-Record whether the participant reads a theoretical ceiling as a benchmark or can explain the
-difference in their own words. Keep this follow-up separate from completion of the original tasks.
+## Facilitator answer key
 
-If the guided questions are included, record during task 1 whether the participant finds and uses
-the optional guide before any hint. Keep the original prompt and record which evidence they cite.
+| Session task | Expected r2 result and evidence |
+| --- | --- |
+| 1 (D1 T2/T5) | Dense FP16/BF16 is 1.16× per two years (fit n = 50) versus 1.72× (n = 86) for fastest reported float. The latter mixes formats, and the two groups cover different chips and release windows. Accept rounding and a correct description of the two fitted changes. |
+| 2 (D1 T3) | AMD MI325X, 256 GB, versus an 80 GB median across 44 eligible variants. That's 176 GB more or 3.2× the median. |
+| 3 (D1 T1/T6) | H100 → H200 is 295.4 → 206.1 FLOP/byte and 3.35 → 4.8 TB/s. Both have a 989.5 TFLOP/s peak. Both named chips reach Comparison. |
+| 4 (D1 T7) | NVIDIA's 15 variants cover 37.0–403.2 FLOP/byte and span a wider range than AMD's three, at 185.0–246.7. Biren's single 624.4 FLOP/byte value describes one observation. |
+| 5 (D1 T4) | 1,342 and 671 GB, yielding at least 17 and 9 H100s. This is a weights-only lower bound. Serving can also require KV cache, activations and runtime overhead. |
+| 6 (D1 T9) | +322.79% (accept about +323%), 61 products, using the matched-product index. |
+| Roofline | At 250 FLOP/byte H100 is bandwidth-limited at 837.5 TFLOP/s and H200 is compute-limited at 989.5. At 1,000 both reach 989.5. Accept other valid two-intensity comparisons. A workload claim needs its own off-chip intensity and measured performance. |
 
-## Record each session
+Tasks 1–4 have existing Explorer checks. The estimator and retail keys come from the processed
+tables. Use the [integration checklist](task-data-traceability.md#team-integration-checklist)
+to verify all nine D1 tasks, including price timing, before the study. The participant protocol
+samples the main workflows to fit the session time.
 
-Give each task up to about two minutes. Record **independent**, **with help**, or **incomplete** and keep
-answer correctness separate from completion. After each task ask “What told you that was the answer?”
-and “What, if anything, slowed you down?” For a wrong answer, note what the participant thought the
-chart or label meant before explaining it. At the end ask for 1–5 ratings (strongly disagree to strongly
-agree) on “I could find the controls I needed,” “I understood the numbers I used,” and “I could recover if
-I chose the wrong filter.” Ask “Which one change would have helped you most?”
+## Observation sheet
 
-| Participant ID / relevant experience | Build | Task | Completion | Correct / partial / wrong | Seconds | Wrong turn / hint / paraphrase |
-| --- | --- | --- | --- | --- | --- | --- |
-| P__ / __ | __ | __ | __ | __ | __ | __ |
+**Session ID** ____  **Experience** ____  **Commit and snapshot** ____  **Browser/viewport** ____
+**Notes consent** ____  **Facilitator/note-taker initials** ____
 
-Summarize independent completions per task, the most common wrong answers, and where people needed help.
-Prioritize repeated misinterpretations of a metric or denominator, then repeated navigation problems.
-Recheck the affected tasks after a fix. For the optional submission, describe the method, participants,
-data and findings in up to two text pages and one figure page. A per-task completion table is enough
-for a study this size. The protocol is ready for an integrated-build pilot.
+Use **independent / with help / incomplete** for completion and **correct / partial / wrong /
+no answer** for accuracy. Count assistance even when the final answer is correct.
+
+| Task | Completion | Accuracy | Seconds | Evidence, wrong turn or misread | Hint given / useful paraphrase |
+| --- | --- | --- | ---: | --- | --- |
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+| 4 | | | | | |
+| 5 | | | | | |
+| 6 | | | | | |
+| Roofline (optional) | | | | | |
+
+**Guide found independently** ____  **Most consequential friction** ____
+**Questionnaire ratings and comments** ____
+
+## Participant questionnaire
+
+Rate each statement from 1 (strongly disagree) to 5 (strongly agree).
+
+- I could find the controls I needed.
+- I understood what the numbers I used represented.
+- I could recover if I changed the wrong setting.
+
+What one change would have helped most? Where, if anywhere, did you feel least confident in your answer?
+
+## Optional PDF outline
+
+- **Text page 1.** State the evaluation question, the r2 commit, recruitment and participant
+  experience, the duration and task procedure, and what the team recorded. Describe the pilot
+  and how the facilitators scored completion and accuracy.
+- **Text page 2.** Summarize observed independent completion and correct answers as counts with
+  denominators. Describe recurring wrong turns and interpretation problems. Tie the highest-priority
+  changes to observations and distinguish completed fixes from planned follow-up. Note the small
+  convenience sample and the limits of a short desktop study.
+- **Figure page, if useful.** A per-task table or chart with independent/assisted/incomplete counts,
+  accuracy and a short annotation for repeated issues. Label optional Roofline results separately.
+  Use one de-identified example if it explains a design change.
+
+The heuristic walkthrough is documented separately. The human sessions and report findings are pending.

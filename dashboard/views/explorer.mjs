@@ -1,4 +1,3 @@
-import { mountGuides } from './explorer-guides.mjs';
 import { METRICS, PRECISIONS } from '../state.mjs';
 import { domainValues, explorerSample, hiddenReason, manufacturerSpread, memorySummary, metricValue } from './explorer-data.mjs';
 
@@ -43,7 +42,8 @@ function monthDate(decimalYear) {
 }
 
 function officialStatus(chip, compute, precision, official) {
-  if (!official) return chip.uncertain_compute ? 'Screened · compute spec needs checking' : 'Epoch peak specification';
+  if (!official && chip.uncertain_compute) return 'Screened · compute spec needs checking';
+  if (!official) return chip.spec_revision_note ? 'Revised specification' : 'Epoch peak specification';
   const field = officialCompute[precision];
   const approxEqual = (a, b) => a > 0 && b > 0 && Math.abs(a / b - 1) < 0.01;
   const comparable = !chip.exclude_bandwidth && chip.bandwidth_tbps > 0 && official.bandwidth_tbps > 0;
@@ -54,7 +54,7 @@ function officialStatus(chip, compute, precision, official) {
   return 'Official configuration recorded';
 }
 
-export function mount(container, { d3, data, actions, openRoofline }) {
+export function mount(container, { d3, data, actions }) {
   loadStyle();
   container.classList.add('explorer');
   container.innerHTML = `
@@ -75,7 +75,7 @@ export function mount(container, { d3, data, actions, openRoofline }) {
       </div>
       <p class="note" data-precision-note></p>
     </div>
-    <div class="explorer-guide-slot"></div>
+    <p class="note precision-context" data-precision-context></p>
     <div class="explorer-grid">
       <div class="explorer-chart">
         <div class="plot-empty" hidden>
@@ -95,7 +95,7 @@ export function mount(container, { d3, data, actions, openRoofline }) {
             <ul class="mark-legend" aria-label="Point and fit markings">
               <li data-screened-legend><span class="legend-dot screened"></span>Compute screened</li>
               <li data-selection-legend><span class="legend-dot selected"></span>Selected chip</li>
-              <li data-fit-legend><span class="legend-trend"></span>Log-linear fit · 95% band</li>
+              <li data-fit-legend><span class="legend-trend"></span>Log-linear fit · 95% fitted mean band</li>
             </ul>
           </div>
           <p class="note" id="plot-instructions">Hover or focus to inspect. Click or tap to select. On the chart, use arrow keys to move and Enter to select.</p>
@@ -116,7 +116,7 @@ export function mount(container, { d3, data, actions, openRoofline }) {
         <p class="note coverage" data-coverage></p>
         <details class="fit-method">
           <summary>How to read the sample and fit</summary>
-          <p class="note">Points and summaries count named variants. The unweighted ratio fit counts spec-identical variants once, uses month-resolution dates and reports an approximate 95% band for the fitted mean. The screened-row toggle removes whole rows flagged for unusual FP8-to-FP16 rates. Reported dates can refer to announcements. A workload’s bottleneck depends on its own arithmetic intensity and measured performance.</p>
+          <p class="note">Points and summaries count named variants. The unweighted log-linear fit keeps the earliest variant per manufacturer and rounded compute/bandwidth pair. It uses month-resolution dates, which can refer to announcements. The band expresses uncertainty in the fitted mean and the growth interval expresses uncertainty in the slope. Both are approximate and omit coverage bias and specification error. The dashboard uses theoretical peaks. Actual workload performance also depends on workload intensity and the implementation.</p>
         </details>
         <section class="memory-ranking" aria-labelledby="rank-heading" hidden>
           <h3 id="rank-heading"></h3>
@@ -189,7 +189,6 @@ export function mount(container, { d3, data, actions, openRoofline }) {
   let state;
   let sample;
   let memory;
-  const updateGuides = mountGuides(container.querySelector('.explorer-guide-slot'), { data, actions, openRoofline });
   let width = 760;
   let inspectedId = null;
   let pointerId = null;
@@ -249,6 +248,10 @@ export function mount(container, { d3, data, actions, openRoofline }) {
       .text(officialStatus(chip, compute, state.precision, hasVendorCheck ? official : null));
     if (reason) detail.append('p').attr('class', 'note').text(reason);
     if (chip.bandwidth_note) detail.append('p').attr('class', 'note').text(chip.bandwidth_note);
+    if (chip.spec_revision_note) detail.append('p').attr('class', 'note').text(chip.spec_revision_note);
+    if (state.precision === 'tensor16' && ['h100_sxm', 'h200_sxm'].includes(official?.spec_id)) {
+      detail.append('p').attr('class', 'note').text('The dense peak is half the 1,979 TFLOP/s listed with structured sparsity.');
+    }
     const source = hasVendorCheck ? official.source_url : chip.datasheet;
     if (source && /^https?:\/\//.test(source)) {
       detail.append('a').attr('href', source).attr('target', '_blank').attr('rel', 'noopener noreferrer')
@@ -576,7 +579,7 @@ export function mount(container, { d3, data, actions, openRoofline }) {
     if (!points.some(({ chip }) => chip.chip_id === pointerId)) pointerId = null;
     if (!points.some(({ chip }) => chip.chip_id === focusId)) focusId = null;
     root.select('[data-metric-copy]').text(metricCopy[state.metric]);
-    root.select('.plot-count').text(`${points.length} of ${counts.candidates} dated variants shown`);
+    root.select('.plot-count').text(`${points.length} of ${counts.candidates} dated variants plotted`);
     const years = points.length ? [points[0], points.at(-1)].map(({ chip }) => chip.releaseDate.getUTCFullYear()) : [];
     root.select('[data-window]').text(points.length ? `Observed releases · ${yearText(years)}` : '');
     const groupCounts = d3.rollup(points, rows => rows.length, ({ chip }) => group(chip));
@@ -600,23 +603,29 @@ export function mount(container, { d3, data, actions, openRoofline }) {
     const formatFactor = value => value >= 1e4 || (value > 0 && value < 0.01)
       ? value.toExponential(2) : value.toFixed(2);
     const fitSummary = fit
-      ? `Fit ${formatFactor(fit.growth)}× per 2 years · n = ${fitCount} · ${yearText(fit.span.map(Math.floor))}`
-      : `Fit unavailable · n = ${fitCount}`;
+      ? `Fit ${formatFactor(fit.growth)}× per 2 years · n = ${fitCount} distinct specs · ${yearText(fit.span.map(Math.floor))}`
+      : `Fit unavailable · n = ${fitCount} distinct specs`;
     root.select('[data-fit-summary]').text(fitSummary);
     const interval = fit
-      ? `Approx. 95% growth interval ${formatFactor(fit.interval[0])}–${formatFactor(fit.interval[1])}×`
+      ? `Approx. 95% interval for fitted growth ${formatFactor(fit.interval[0])}–${formatFactor(fit.interval[1])}×`
       : 'A trend needs three distinct specifications across at least two release months.';
     const shortSpan = fit && fit.span[1] - fit.span[0] < 2 ? ' · Observed fit spans less than two years' : '';
     root.select('[data-fit-interval]').text(interval + shortSpan);
-    let precisionNote = `Fixed precision · ${PRECISIONS[state.precision].label} · Reporting coverage varies by format`;
-    if (memory) precisionNote = 'Memory values are independent of numerical precision';
-    else if (state.precision === 'lowest') precisionNote = 'Mixed precision · Fastest reported floating-point format per chip';
-    else if (['fp8', 'fp4'].includes(state.precision)) precisionNote =
-      `Fixed precision · ${PRECISIONS[state.precision].label} · Shorter coverage and uncertain compute specs`;
+    const precision = state.precision;
+    const mixed = precision === 'lowest';
+    const precisionNote = memory ? 'Memory values are independent of numerical precision'
+      : mixed ? 'Mixed precision · Fastest reported float per chip' : `Fixed precision · ${PRECISIONS[precision].label}`;
+    let context = '';
+    if (!memory) {
+      context = mixed
+        ? 'Uses the highest reported floating-point rate on each chip. Formats use different hardware samples.'
+        : 'Formats use different hardware samples. Values are theoretical peaks.';
+      if (precision === 'fp8') context += ' TPU v8i’s FP8 value is withheld. Google publishes 10.1 PFLOP/s at FP4.';
+    }
     root.select('[data-precision-note]').text(precisionNote);
+    root.select('[data-precision-context]').text(context).property('hidden', !context);
     renderView();
     renderDetail();
     renderShortlist();
-    updateGuides(state);
   };
 }

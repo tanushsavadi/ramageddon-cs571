@@ -4,7 +4,7 @@ import { BANDWIDTH_EXAMPLE_IDS } from '../views/explorer-data.mjs';
 import { rooflineAt, rooflineSpec } from '../views/roofline-data.mjs';
 import { snapshot } from './snapshot.mjs';
 
-test('default Rooflines use frozen peaks and switch regimes at the expected intensities', async () => {
+test('default Rooflines use reported peaks and switch regimes at the expected intensities', async () => {
   const { chipsById } = await snapshot();
   const specs = BANDWIDTH_EXAMPLE_IDS.map(id => rooflineSpec(chipsById.get(id), 'tensor16', true));
   assert.deepEqual(specs.map(spec => spec.peak), [989.5, 989.5]);
@@ -29,7 +29,12 @@ test('default Rooflines use frozen peaks and switch regimes at the expected inte
 test('Rooflines distinguish missing, excluded, screened and mixed-format specifications', async () => {
   const { chipsById } = await snapshot();
   const spec = (id, precision = 'tensor16', include = true) => rooflineSpec(chipsById.get(id), precision, include);
-  assert.match(spec('amazon-trainium3').reason, /No off-chip bandwidth/);
+  assert.match(spec('amd-radeon-instinct-mi308x').reason, /No off-chip bandwidth/);
+  assert.equal(spec('amazon-trainium3').bandwidth, 4.9);
+  assert.deepEqual(
+    ['meta-mtia-v1-mtia-100', 'meta-mtia-v2-mtia-200'].map(id => rooflineAt(spec(id), 250).ceiling),
+    [44, 51.2],
+  );
   assert.match(spec('groqchip-lpu-v1').reason, /SRAM/);
   assert.match(spec('intel-habana-gaudi2', 'tensor16', false).reason, /Screened chip/);
   assert.equal(spec('intel-habana-gaudi2').bandwidth, 2.45);

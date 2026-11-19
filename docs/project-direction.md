@@ -22,15 +22,19 @@ generation and month, with 0% marking no year-over-year change.
 | D. Consumer prices | Locate and compare the timing and size of DDR4 and DDR5 rises (T8). Inspect the exact monthly YoY value and matched-product count (T9). Use two lines, a 0% reference, and redundant labels and low-count marker shapes. | An integrated chart would visually pair two unrelated time series. A secondary tab keeps hardware controls focused and gives the price chart its own navigation. The data describe the timing and size of price changes. |
 
 We chose a static HTML/CSS/JavaScript app. D3 binds CSV observations to SVG marks with stable keys and draws
-scales and axes. A small shared state lets the scatter and growth view use the same hardware filters and lets
-chip selection travel to the comparison view. Prices and model storage settings remain local to their views.
+scales and axes. The shared state is designed to let the scatter and growth view use the same hardware filters.
+Chip selection already travels to the comparison route. Prices and model storage settings are designed to stay local to their views.
 Details on hover and keyboard focus support exact lookup. Name search also reaches rows outside the scatter.
 Search and rankings are local to the explorer. Its grouping lives in state for presets and shared URLs.
 
+Explorer, guided questions, Roofline and hardware state sharing are implemented. Growth, chip comparison,
+model weights and prices are planned in the teammate workstreams below. The current routes expose placeholders.
+
 ## What the data can support
 
-- The D1 datacenter fits are 0.98× per two years at FP32, 1.13× at dense FP16/BF16 and 1.67× using each
-  chip's highest reported floating-point throughput. The last series mixes formats over time. Report coverage,
+- The [r2 datacenter fits](audits/growth_rates.md) are 1.03× per two years at FP32, 1.16× at dense FP16/BF16 and
+  1.72× using each chip's fastest reported floating-point format. The [historical D1 comparison](audits/hardware-revision-2.md#research-impact)
+  records the original estimates. The fastest-float series mixes formats over time. Report coverage,
   manufacturer imbalance and generation mix prevent a causal interpretation of the gap between series.
 - A plotted value describes a theoretical peak per device. FLOP/byte is the arithmetic-intensity threshold in
   a simple roofline model. Assessing an actual workload requires its own arithmetic intensity and performance.
@@ -38,12 +42,12 @@ Search and rankings are local to the explorer. Its grouping lives in state for p
   variants once using the D1 audit's rounded manufacturer/bandwidth/compute key. Missing measurements and
   absent dates are disclosed. An Epoch release date represents the reported date in the frozen data, and
   product availability can differ.
-- The eight screened non-NVIDIA rows need care. Removing them moved the D1 FP8 fit from 1.40× to 1.00×.
-  FP4 has ten eligible D1 chips and a short span. Use sample sizes, fit intervals and a visible screen toggle.
+- Excluding the eight records on the screen moves the r2 FP8 fit from 1.30× (n = 18) to 1.00× (n = 11).
+  FP4 has 11 eligible chips with the screen included and a short span. Use fit intervals and show the screen toggle.
   Keep suspicious, missing and bandwidth-excluded states distinct from a positive vendor check.
-- The [vendor follow-up](audits/hardware-specs-followup.md) corroborates some unusual ratios, including
-  MI455X’s roughly 4× change. TPU 8i’s FP8 value and MetaX bandwidth remain unresolved. AWS documents
-  Trainium3’s missing bandwidth, which we tested separately for a future snapshot.
+- The [r2 specification audit](audits/hardware-revision-2.md#focused-semantic-audit) records the source decisions.
+  TPU v8i FP8 and tensor16 and the two MetaX bandwidths are withheld. Trainium3 uses AWS's 4.9 TB/s, with
+  capacity unavailable because official sources use different units. AMD corroborates MI455X's roughly 4× FP8-to-BF16 ratio.
 - For T1, show the Epoch value and named official values with units and provenance. B200 is 7.7 TB/s in Epoch
   and 8.0 TB/s for the audited HGX/DGX configuration. Rubin NVL72 is 19.2 TB/s and HGX Rubin NVL8's
   per-GPU row reports 22 TB/s. The archived HGX system row also conflicts with its per-GPU row.
@@ -88,4 +92,24 @@ Teammates can use real data and the demo selection independently. Coordinate any
 ## Evaluation and demonstration
 
 Use the [optional evaluation protocol](user-evaluation.md) after integrating the three workstreams.
-The [explorer speaking notes](explorer-demo.md) give a short segment for the team’s live walkthrough.
+Use the [team integration checklist](task-data-traceability.md#team-integration-checklist) before capturing
+figures or piloting the study. Rehearse the [five-minute team demonstration](explorer-demo.md) on that build.
+
+## Public portfolio preparation
+
+- **README and reproducibility.** The private README already has the study question, an r2 finding, a local
+  run command and audit instructions. After integration, add one current overview image and a short walkthrough,
+  credit all three contributors, and test the exact demo commit in a clean offline checkout with the supplied CSVs.
+  Pin the approved snapshot and document any inputs a reader must obtain separately. Keep course submissions,
+  study notes and milestone logistics out of the public package unless the team clears them for release.
+- **Data and attribution.** Keep Epoch's CC BY 4.0 attribution, license link, snapshot date and description
+  of our corrections. Preserve vendor source links and D3's ISC notice. The team needs to choose a code license.
+  Confirm permission for bundling MemRadar's derived matched index and archived assets, and review every raw
+  archive individually. See the [source and redistribution notes](SOURCES.md#public-redistribution).
+- **Hosting.** The dashboard can use a static host such as GitHub Pages. Build a curated public package with
+  `dashboard/` and its approved data dependencies at the same relative paths. Verify all six CSV requests,
+  hash navigation and share links at the real deployment subpath before publishing. Recruit and study using the local build.
+  [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+- **Short video.** After the final rehearsal, record a captioned 60–90 second version of the analytical story.
+  Use the precision change, H100/H200 and a concrete weights decision. Keep numerical labels readable and
+  show the snapshot, source credits and contributor names. Use the integrated build and its verified answers.

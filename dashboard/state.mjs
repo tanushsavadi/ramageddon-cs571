@@ -3,7 +3,7 @@ export const PRECISIONS = Object.freeze({
   tensor16: { label: 'Dense FP16/BF16', compute: 'tensor16_tflops', ratio: 'fpb_tensor16' },
   fp8: { label: 'FP8', compute: 'fp8_tflops', ratio: 'fpb_fp8' },
   fp4: { label: 'FP4', compute: 'fp4_tflops', ratio: 'fpb_fp4' },
-  lowest: { label: 'Lowest float per chip', compute: 'lowest_float_tflops', ratio: 'fpb_lowest_float' },
+  lowest: { label: 'Fastest reported float per chip', compute: 'lowest_float_tflops', ratio: 'fpb_lowest_float' },
 });
 
 export const METRICS = Object.freeze({

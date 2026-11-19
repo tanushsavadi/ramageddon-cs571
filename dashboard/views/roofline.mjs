@@ -5,6 +5,7 @@ import { ROOFLINE_PRECISIONS, rooflineAt, rooflineSpec } from './roofline-data.m
 const INTENSITIES = [1, 10, 100, 1000].flatMap(decade =>
   [1, 1.25, 1.6, 2, 2.5, 3.2, 4, 5, 6.3, 8].map(step => Number((decade * step).toPrecision(4))),
 ).concat(10000);
+const ANNOUNCEMENT_DELAY_MS = 230;
 const X_TICKS = [1, 10, 100, 1000, 10000];
 const STYLE = [
   { color: '#234e88', symbol: 'circle', width: 3.5 },
@@ -15,7 +16,7 @@ export function mountRoofline(container, { d3, data }) {
   container.innerHTML = `
     <summary><h2>Explain the memory wall with Roofline</h2></summary>
     <div class="roofline-body">
-      <p class="note">Arithmetic intensity is how many floating-point operations a workload does per byte moved to or from off-chip memory. Try a hypothetical value to see which hardware limit it reaches first.</p>
+      <p class="note">Arithmetic intensity is how many floating-point operations a workload does per byte moved to or from off-chip memory. A chip’s ridge is the intensity where its bandwidth and compute ceilings meet. Try a hypothetical workload to see which limit binds.</p>
       <div class="roofline-controls">
         <label class="field">First accelerator <select data-chip="0"></select></label>
         <label class="field">Second accelerator <select data-chip="1"></select></label>
@@ -34,7 +35,7 @@ export function mountRoofline(container, { d3, data }) {
             <strong data-intensity></strong>
             <input type="range" min="0" step="1" aria-labelledby="roofline-slider-label" aria-describedby="roofline-steps">
           </label>
-          <p class="note" id="roofline-steps">Each slider step changes intensity by a similar factor.</p>
+          <p class="note" id="roofline-steps">Equal intervals on the axis multiply intensity by ten.</p>
           <div class="roofline-key note">
             <span><strong>Rising</strong> · bandwidth limit</span>
             <span><strong>Flat</strong> · compute limit</span>
@@ -52,6 +53,8 @@ export function mountRoofline(container, { d3, data }) {
   const selectors = [...container.querySelectorAll('[data-chip]')];
   const precision = $('[data-precision]');
   const slider = $('input');
+  const status = $('[role="status"]');
+  let pendingAnnouncement;
   slider.max = INTENSITIES.length - 1;
   slider.value = INTENSITIES.indexOf(100);
   for (const key of ROOFLINE_PRECISIONS) precision.add(new Option(PRECISIONS[key].label, key));
@@ -154,7 +157,14 @@ export function mountRoofline(container, { d3, data }) {
     $('[data-intensity]').textContent = label;
     const rows = ids.flatMap((id, index) => {
       const chip = data.chipsById.get(id);
-      return chip ? [{ chip, ...rooflineSpec(chip, precision.value, state.includeUncertain), ...STYLE[index] }] : [];
+      if (!chip) return [];
+      const spec = rooflineSpec(chip, precision.value, state.includeUncertain);
+      const result = spec.reason ? null : rooflineAt(spec, intensity);
+      return [{
+        chip, ...spec, ...STYLE[index],
+        ceilingText: result ? `${format(result.ceiling)} TFLOP/s` : '',
+        limitText: result?.limit ?? spec.reason,
+      }];
     });
     const ready = rows.filter(row => !row.reason);
     slider.disabled = !ready.length;
@@ -174,32 +184,53 @@ export function mountRoofline(container, { d3, data }) {
     cards.style('--chip-color', row => row.color).attr('data-symbol', row => row.symbol);
     cards.select('h3').text(row => row.chip.name);
     cards.select('.roofline-ceiling').property('hidden', row => Boolean(row.reason))
-      .text(row => row.reason ? '' : `${format(rooflineAt(row, intensity).ceiling)} TFLOP/s`);
-    cards.select('.roofline-limit').text(row => row.reason ?? rooflineAt(row, intensity).limit);
+      .text(row => row.ceilingText);
+    cards.select('.roofline-limit').text(row => row.limitText);
     cards.select('.roofline-spec').property('hidden', row => Boolean(row.reason))
       .text(row => row.reason ? '' : `Ridge ${formatRidge(row.ridge)} FLOP/byte · ${format(row.bandwidth)} TB/s bandwidth · ${format(row.peak)} TFLOP/s peak`);
     cards.select('.roofline-screen').property('hidden', row => Boolean(row.reason) || !row.chip.uncertain_compute);
+    const results = rows.map(row => [row.chip.name, row.ceilingText, row.limitText].filter(Boolean).join(', '));
+    return [`${PRECISIONS[precision.value].label} at ${label}.`,
+      ...results.map(result => result.endsWith('.') ? result : `${result}.`)].join(' ');
+  }
+
+  function renderAndAnnounce() {
+    clearTimeout(pendingAnnouncement);
+    const message = render();
+    if (message && status.textContent !== message) status.textContent = message;
   }
 
   selectors.forEach((select, index) => select.addEventListener('change', () => {
     ids[index] = select.value;
     syncSelects();
-    render();
+    renderAndAnnounce();
   }));
-  precision.addEventListener('change', render);
-  slider.addEventListener('input', render);
-  slider.addEventListener('change', () => {
-    $('[role="status"]').textContent = values.selectAll('article').data().filter(row => !row.reason).map(row => {
-      const { ceiling, limit } = rooflineAt(row, INTENSITIES[Number(slider.value)]);
-      return `${row.chip.name}, ${format(ceiling)} TFLOP/s, ${limit}.`;
-    }).join(' ');
+  precision.addEventListener('change', renderAndAnnounce);
+  slider.addEventListener('input', () => {
+    clearTimeout(pendingAnnouncement);
+    // Keep the cards current during a drag or repeated key presses. Announce when movement settles.
+    if (status.textContent) status.textContent = '';
+    render();
   });
-  container.addEventListener('toggle', render);
+  slider.addEventListener('change', () => {
+    clearTimeout(pendingAnnouncement);
+    pendingAnnouncement = setTimeout(renderAndAnnounce, ANNOUNCEMENT_DELAY_MS);
+  });
+  container.addEventListener('toggle', () => {
+    if (container.open) render();
+    else {
+      clearTimeout(pendingAnnouncement);
+      status.textContent = '';
+    }
+  });
   new ResizeObserver(render).observe($('.roofline-plot'));
 
   return next => {
+    const screenChanged = state && state.includeUncertain !== next.includeUncertain;
+    const [first, second] = ids;
     state = next;
     updateChoices(state.selectedChipIds);
-    render();
+    if (screenChanged || first !== ids[0] || second !== ids[1]) renderAndAnnounce();
+    else render();
   };
 }

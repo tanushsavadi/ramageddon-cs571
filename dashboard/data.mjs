@@ -64,13 +64,13 @@ export function normalizeData(raw) {
   const accelerators = raw.accelerators.map(row => {
     const chip = typed(row, acceleratorNumbers);
     // Same non-NVIDIA screen as scripts/audit_growth.py. A flag is a reason to check a spec.
-    const uncertain_compute = chip.manufacturer !== 'NVIDIA' && chip.fp8_tflops > 0 &&
+    const screenFromRates = chip.manufacturer !== 'NVIDIA' && chip.fp8_tflops > 0 &&
       chip.tensor16_tflops > 0 && Math.abs(chip.fp8_tflops / chip.tensor16_tflops - 2) >= 0.05;
     return {
       ...chip,
       releaseDate: chip.release_date ? new Date(`${chip.release_date}T00:00:00Z`) : null,
       exclude_bandwidth: chip.exclude_bandwidth === 'True',
-      uncertain_compute,
+      uncertain_compute: chip.uncertain_compute == null ? screenFromRates : chip.uncertain_compute === 'True',
       bandwidth_note: flags.get(chip.name)?.reason ?? null,
       official_configs: officialByName.get(chip.name) ?? [],
     };

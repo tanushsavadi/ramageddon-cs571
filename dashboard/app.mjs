@@ -3,6 +3,7 @@ import { createStore } from './state.mjs';
 import { DASHBOARD_VIEWS, dashboardView, mountShare, readSharedState } from './share.mjs';
 import { mountControls } from './controls.mjs';
 import { mount as mountExplorer } from './views/explorer.mjs';
+import { mountGuides } from './views/explorer-guides.mjs';
 import { mountRoofline } from './views/roofline.mjs';
 import { mount as mountGrowth } from './views/growth.mjs';
 import { mount as mountComparison } from './views/comparison.mjs';
@@ -36,7 +37,11 @@ async function start() {
     roofline.scrollIntoView({ block: 'start' });
     roofline.querySelector('summary').focus({ preventScroll: true });
   }
-  const updateExplorer = mountExplorer($('explorer-view'), { d3, data: hardware, actions, openRoofline });
+  const updateExplorer = mountExplorer($('explorer-view'), { d3, data: hardware, actions });
+  const updateGuides = mountGuides($('explorer-guide-slot'), { data: hardware, actions, openRoofline });
+  $('hardware-controls').querySelector('.mobile-chip-search').addEventListener('click', () => {
+    $('explorer-view').querySelector('.chip-search').focus();
+  });
   const updateGrowth = mountGrowth($('growth-view'), { d3, data: hardware, actions });
   const updateComparison = mountComparison($('comparison'), { d3, data: comparison, actions });
   const updatePrices = mountPrices($('prices'), { d3, data: { prices: data.prices } });
@@ -48,6 +53,7 @@ async function start() {
     count.textContent = state.selectedChipIds.length;
     updateControls(state);
     updateExplorer(state);
+    updateGuides(state);
     updateRoofline(state);
     updateGrowth(state);
     updateComparison(state);

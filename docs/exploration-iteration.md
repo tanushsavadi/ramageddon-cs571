@@ -7,6 +7,9 @@ byte affects a possible workload. The analyst also needed a way to pass the exac
 someone else. We built the iteration on explorer commit `bc0f832` using the frozen November 4
 snapshot. The growth, chip comparison and RAM price panels in that checkout are development placeholders.
 
+The design decisions and estimates below describe the pre-correction prototype. The
+[post-evaluation follow-up](post-evaluation-refinement.md) records current results.
+
 ## Design decisions
 
 | Addition | What we use | Why it helps | How it works and what to watch |
@@ -72,11 +75,11 @@ The shared link is handy for review and can go in the demo README after the team
 
 ## Browser evidence
 
-The captures use Chrome, code at `26a6ece` and the frozen November 4 snapshot. The desktop
+The refreshed captures use Chrome, code at `bc31112` and the November 4 r2 hardware revision. The desktop
 viewport is 1,200 CSS px wide. The mobile Roofline capture uses a 390 CSS px touch viewport.
 
 - [Precision guide](exploration-figures/guided-precision-desktop.png) with dense FP16/BF16 selected after applying the lowest-float starting view.
-- [FP8 guide](exploration-figures/guided-fp8-desktop.png) with screened rows excluded in the live chart and both starting fits in view.
+- [FP8 guide](exploration-figures/guided-fp8-desktop.png) with both starting fits in view and screening switched to exclude flagged rows.
 - [Desktop Roofline](exploration-figures/roofline-250-desktop.png) and [mobile Roofline](exploration-figures/roofline-250-mobile.png) at dense FP16/BF16 and 250 FLOP/byte.
 
 Run the unit checks with `node --test dashboard/tests/*.test.mjs`. Run
@@ -84,5 +87,5 @@ Run the unit checks with `node --test dashboard/tests/*.test.mjs`. Run
 [existing Playwright setup](../deliverables/d2/explorer.md#browser-rerun). Set `RAMAGEDDON_URL` if
 the test server uses a different port. The new browser suite tests the four presets, undo, manual
 changes, exact frozen Roofline values, missing data, clipboard and reload, and both 390 and 320 px
-touch layouts. All 14 Node tests and both Chrome suites passed. The original suite also verifies the
+touch layouts. The [validation rerun](post-evaluation-refinement.md#ten-tasks-rerun-in-chrome) records the latest checks. The original suite also verifies the
 normal six CSV loads and recovery from a simulated data-fetch failure.

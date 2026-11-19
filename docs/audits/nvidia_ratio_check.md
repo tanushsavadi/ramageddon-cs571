@@ -39,7 +39,6 @@ FLOP/byte = peak FLOP/s / memory bandwidth (byte/s). Equivalent: TFLOP/s divided
 | Amazon Trainium3 | 3.75 | check |
 | Meta MTIA 300 | 2.00 |  |
 | AMD Instinct MI455X | 4.02 | check |
-| Google TPU v8i | 9.17 | check |
 | NVIDIA VR200 (Vera Rubin) | 4.38 | check |
 
 A `check` flag is not automatically an error. Some architectures run FP8 at the BF16 rate (ratio 1.00), and NVIDIA's official dense Rubin figures are 17.5 PF FP8 vs 4 PF FP16 (ratio 4.4). Non-NVIDIA flagged rows should be checked against vendor datasheets before they are used in a view.

@@ -1,0 +1,74 @@
+.explorer-heading { display: flex; align-items: start; justify-content: space-between; gap: .65rem 1.2rem; margin-bottom: .95rem; }
+.explorer-heading h2 { margin-bottom: .32rem; }
+.explorer-meta { text-align: right; }
+.plot-count { font-size: .89rem; font-weight: 720; color: var(--accent-deep); white-space: nowrap; }
+.explorer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(228px, 254px); gap: 1.2rem; }
+.explorer-chart { min-width: 0; }
+.plot-frame { position: relative; }
+.plot-empty {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  max-width: calc(100% - 4rem);
+  width: max-content;
+  transform: translate(-50%, -50%);
+  padding: .5rem .7rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: .88rem;
+}
+.explorer .axis-x .tick line { stroke: #96a5ba; }
+.explorer .fit-band { fill: #d8e5f5; }
+.explorer .fit-line { fill: none; stroke: #264361; stroke-width: 1.65; }
+.chip-mark { outline: none; }
+.explorer-svg.has-pointer-chip { cursor: pointer; }
+.chip-mark .chip-dot { fill: var(--vendor); stroke: #fff; stroke-width: .75; opacity: .92; pointer-events: none; }
+.chip-mark.is-screened .chip-dot { fill: #fff; stroke: var(--vendor); stroke-width: 1.7; }
+.chip-mark .selection-ring { fill: none; stroke: var(--selection); stroke-width: 1.35; opacity: 0; pointer-events: none; }
+.selected-outline { fill: none; stroke: var(--selection); stroke-width: 1.35; pointer-events: none; }
+.chip-mark:focus-visible .selection-ring, .chip-mark.is-hovered .selection-ring { opacity: 1; }
+.chip-mark:focus-visible .selection-ring { stroke: #084b9e; stroke-width: 2.8; }
+.plot-legends { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; padding-block: .6rem .45rem; }
+.plot-legends ul { display: flex; flex-wrap: wrap; list-style: none; gap: .3rem .85rem; margin: 0; padding: 0; }
+.plot-legends li { display: flex; gap: .3rem; align-items: center; font-size: .76rem; color: var(--muted); white-space: nowrap; }
+.legend-dot, .legend-trend { display: inline-block; flex: 0 0 auto; width: .59rem; height: .59rem; border-radius: 50%; background: var(--vendor); }
+.legend-dot.screened { border: 1.6px solid var(--muted); background: #fff; }
+.legend-dot.selected { outline: 1.35px solid var(--selection); outline-offset: 2px; background: var(--selection); margin-inline: 2px; width: .45rem; height: .45rem; }
+.legend-trend { width: .9rem; height: .65rem; border-radius: 0; background: #d8e5f5; position: relative; }
+.legend-trend::after { content: ''; position: absolute; inset: calc(50% - .75px) 0 auto; height: 1.5px; background: #264361; }
+.explorer-chart > .note { margin-top: .25rem; }
+.explorer-chart [data-precision-note] { color: var(--accent-deep); font-weight: 610; }
+.fit-method { margin-top: .45rem; font-size: .8rem; }
+.fit-method summary { color: var(--accent-deep); }
+.fit-method p { margin-top: .35rem; max-width: 82ch; }
+.chip-sidebar { display: flex; flex-direction: column; min-width: 0; gap: .55rem; padding: .85rem; background: #f4f7fb; border: 1px solid var(--line); border-radius: 8px; }
+.chip-sidebar select { min-width: 0; width: 100%; text-overflow: ellipsis; }
+.pick-chip, .shortlist button { font-size: .77rem; font-weight: 630; }
+.pick-chip { align-self: start; }
+.chip-detail { min-height: 3.15rem; padding-block: .55rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.chip-detail h3 { overflow-wrap: anywhere; line-height: 1.25; margin-bottom: .22rem; }
+.chip-detail dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .42rem .5rem; margin: .65rem 0; }
+.chip-detail dl div { display: grid; gap: .07rem; }
+.chip-detail dt { font-size: .73rem; color: var(--muted); }
+.chip-detail dd { font-size: .88rem; font-weight: 670; margin: 0; }
+.chip-detail .note { margin-bottom: .26rem; }
+.spec-status { margin: .45rem 0 .23rem; color: var(--accent-deep); font-size: .76rem; font-weight: 650; }
+.chip-detail a, .comparison-link { font-size: .79rem; font-weight: 650; }
+.shortlist-heading { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
+.shortlist-heading h3 { font-size: .87rem; }
+.chip-list { list-style: none; margin: .15rem 0 0; padding: 0; }
+.chip-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem; align-items: start; border-bottom: 1px solid var(--line); padding-block: .25rem; }
+.chip-list button { min-height: 30px; border: 0; }
+.chip-list button:hover { background: var(--pale-blue); }
+.inspect-chip { text-align: left; padding-inline: 0; overflow-wrap: anywhere; }
+.remove-chip { padding: .05rem .46rem; }
+.chip-list small { display: block; font-size: .69rem; }
+.chip-list small:empty { display: none; }
+.comparison-link { display: inline-block; margin-top: .38rem; }
+@media (max-width: 790px) {
+  .explorer-grid { grid-template-columns: 1fr; }
+  .explorer-heading { flex-wrap: wrap; }
+  .explorer-meta { text-align: left; }
+  .plot-count { white-space: normal; }
+}

@@ -44,7 +44,7 @@ export function mountRoofline(container, { d3, data }) {
         </div>
         <div class="roofline-values" role="group" aria-label="Theoretical ceiling by accelerator"></div>
       </div>
-      <p class="explorer-sr-only" role="status"></p>
+      <p class="roofline-status" role="status"></p>
       <p class="note roofline-method">Ceiling = min(peak compute, bandwidth × arithmetic intensity). At the ridge, the two limits meet. A chip’s FLOP/byte ratio gives that threshold. To judge a workload’s bottleneck, you also need its intensity and measured performance. These ceilings use reported peaks at the chosen precision. Actual performance can be much lower because of effects such as caching, latency and how well software uses the hardware. Workload intensity is hypothetical and we measured no applications. <a href="https://doi.org/10.1145/1498765.1498785">Williams, Waterman and Patterson (2009)</a></p>
     </div>`;
 
@@ -103,6 +103,7 @@ export function mountRoofline(container, { d3, data }) {
     const height = width < 420 ? 246 : 285;
     const left = 51;
     const right = width - 24;
+    if (right <= left) return;
     const top = 25;
     const bottom = height - 46;
     const x = d3.scaleLog([X_TICKS[0], X_TICKS.at(-1)], [left, right]);
@@ -157,7 +158,7 @@ export function mountRoofline(container, { d3, data }) {
     });
     const ready = rows.filter(row => !row.reason);
     slider.disabled = !ready.length;
-    svg.property('hidden', !ready.length);
+    svg.attr('hidden', ready.length ? null : '');
     $('.roofline-empty').hidden = Boolean(ready.length);
     renderChart(ready, intensity);
 

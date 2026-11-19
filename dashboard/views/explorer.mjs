@@ -54,7 +54,7 @@ function officialStatus(chip, compute, precision, official) {
   return 'Official configuration recorded';
 }
 
-export function mount(container, { d3, data, actions }) {
+export function mount(container, { d3, data, actions, openRoofline }) {
   loadStyle();
   container.classList.add('explorer');
   container.innerHTML = `
@@ -189,7 +189,7 @@ export function mount(container, { d3, data, actions }) {
   let state;
   let sample;
   let memory;
-  const updateGuides = mountGuides(container.querySelector('.explorer-guide-slot'), { data, actions });
+  const updateGuides = mountGuides(container.querySelector('.explorer-guide-slot'), { data, actions, openRoofline });
   let width = 760;
   let inspectedId = null;
   let pointerId = null;
@@ -325,6 +325,7 @@ export function mount(container, { d3, data, actions }) {
     const height = width < 515 ? 322 : 370;
     const m = { ...chartMargins, left: width < 515 ? 57 : chartMargins.left };
     const right = width - m.right;
+    if (right <= m.left) return;
     const bottom = height - m.bottom;
     const [first, last] = state.dateRange;
     const timeDomain = timeDomains[state.segment];

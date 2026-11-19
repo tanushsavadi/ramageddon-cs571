@@ -28,7 +28,7 @@ export const GUIDES = {
   },
   screening: {
     title: 'How sensitive is the FP8 trend?',
-    settings: 'Compute per byte at FP8, starting with screened rows included. Switch the screen to see how the fit changes.',
+    settings: 'Compute per byte at FP8. Switch the screen to see how the fit changes.',
     patch: { precision: 'fp8' },
     options: [
       { label: 'Include screened rows', patch: { includeUncertain: true } },
@@ -51,13 +51,14 @@ export function guideFindings(data, id) {
   const state = guideState(guide, initialState(), data.chipsById);
   const fitText = patch => {
     const { fit } = explorerSample(data.accelerators, { ...state, ...patch });
-    if (!fit) return 'Fit unavailable';
+    if (!fit) return ['Fit unavailable'];
     const interval = fit.interval.map(value => value.toFixed(2)).join('–');
-    return `${fit.growth.toFixed(2)}× per two years (n = ${fit.n}, approx. 95% interval ${interval}×)`;
+    return [`${fit.growth.toFixed(2)}×`, `n = ${fit.n} · Approx. 95% interval ${interval}×`];
   };
   if (id === 'precision' || id === 'screening') {
     return {
-      results: guide.options.map(({ label, patch }) => [label, fitText(patch)]),
+      measure: 'Fitted change in compute per byte per two years',
+      results: guide.options.map(({ label, patch }) => [label, ...fitText(patch)]),
       note: id === 'precision'
         ? 'The formats use different sets of dated chips. These fits describe the samples and cannot isolate the effect of precision.'
         : 'The screen drops whole rows with unusual FP8-to-FP16 rates. Some rates have vendor support. With fewer chips, the estimated growth is especially uncertain.',
@@ -76,12 +77,13 @@ export function guideFindings(data, id) {
     const ratio = metricValue(chip, 'ratio', state.precision);
     const compute = metricValue(chip, 'compute', state.precision);
     const bandwidth = metricValue(chip, 'bandwidth', state.precision);
-    return [chip.name, ratio > 0
-      ? `${ratio.toFixed(1)} FLOP/byte · ${compute} TFLOP/s · ${bandwidth} TB/s` : 'Compute per byte unavailable'];
+    return ratio > 0
+      ? [chip.name, `${ratio.toFixed(1)} FLOP/byte`, `${compute} TFLOP/s peak · ${bandwidth} TB/s bandwidth`]
+      : [chip.name, 'Compute per byte unavailable'];
   });
   return {
     results,
-    note: 'The H200 adds bandwidth while keeping the same reported compute peak. Try the Roofline panel below to see where that changes the theoretical ceiling.',
+    note: 'The H200 adds bandwidth while keeping the same reported compute peak. Roofline shows when that changes the theoretical ceiling.',
   };
 }
 
@@ -92,7 +94,7 @@ function matchesGuide(state, starting) {
       : state[key] === value));
 }
 
-export function mountGuides(container, { data, actions }) {
+export function mountGuides(container, { data, actions, openRoofline }) {
   container.innerHTML = `
     <details class="explorer-guides">
       <summary>Explore a question</summary>
@@ -105,9 +107,11 @@ export function mountGuides(container, { data, actions }) {
         </div>
         <section class="guide-evidence" aria-labelledby="guide-title" hidden>
           <h3 id="guide-title"></h3>
+          <p class="note guide-measure" hidden></p>
           <dl></dl>
           <p class="note guide-note"></p>
           <div class="guide-options" role="group" aria-label="Starting comparison settings" hidden></div>
+          <button type="button" class="quiet-button guide-roofline" hidden>Open Roofline</button>
         </section>
         <p class="note guide-status" role="status"></p>
       </div>
@@ -132,19 +136,31 @@ export function mountGuides(container, { data, actions }) {
 
   function showEvidence(id, guide) {
     $('#guide-title').textContent = `Starting evidence · ${guide.title}`;
-    const { results, note } = guideFindings(data, id);
+    const { measure, results, note } = guideFindings(data, id);
+    const caption = $('.guide-measure');
+    caption.textContent = measure ?? '';
+    caption.hidden = !measure;
     const list = $('dl');
     list.replaceChildren();
-    for (const [label, value] of results) {
+    for (const [label, value, detail] of results) {
       const term = document.createElement('dt');
       term.textContent = label;
       const definition = document.createElement('dd');
-      definition.textContent = value;
+      const estimate = document.createElement('strong');
+      estimate.textContent = value;
+      definition.append(estimate);
+      if (detail) {
+        const caption = document.createElement('span');
+        caption.className = 'note';
+        caption.textContent = detail;
+        definition.append(caption);
+      }
       const row = document.createElement('div');
       row.append(term, definition);
       list.append(row);
     }
     $('.guide-note').textContent = note;
+    $('.guide-roofline').hidden = id !== 'bandwidth' || !openRoofline;
     options.hidden = !guide.options;
     options.replaceChildren(...(guide.options ?? []).map(({ label, patch }) => {
       const button = document.createElement('button');
@@ -157,6 +173,7 @@ export function mountGuides(container, { data, actions }) {
     $('.guide-evidence').hidden = false;
   }
 
+  if (openRoofline) $('.guide-roofline').addEventListener('click', openRoofline);
   picker.addEventListener('change', preview);
   preview();
   apply.addEventListener('click', () => {

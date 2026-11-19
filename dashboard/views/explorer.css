@@ -124,8 +124,11 @@
 .guide-options button[aria-pressed="true"] { background: var(--pale-blue); border-color: var(--accent); }
 .guide-evidence { background: var(--paper); border-radius: 6px; padding: .65rem .8rem; }
 .guide-evidence h3 { font-size: .88rem; }
-.guide-evidence dl { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin: .5rem 0; }
+.guide-evidence dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .5rem 1.1rem; margin: .6rem 0; }
 .guide-evidence dt { color: var(--muted); font-size: .78rem; }
-.guide-evidence dd { margin: 0; font-weight: 650; }
-.guide-options { margin-top: .55rem; }
-.guide-status:empty { display: none; }
+.guide-evidence dd { margin: 0; }
+.guide-evidence dd strong { display: block; font-size: 1.03rem; font-variant-numeric: tabular-nums; }
+.guide-evidence dd .note { font-size: .77rem; }
+.guide-measure { margin-top: .15rem; }
+.guide-options, .guide-roofline { margin-top: .55rem; }
+.guide-status:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

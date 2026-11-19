@@ -26,12 +26,17 @@ async function start() {
   const { actions, getState, subscribe } = createStore(data.chipsById, demo);
   const shared = readSharedState(location.search, data);
   if (shared) actions.setHardware(shared);
-  mountShare($('share-control'), { getState });
   const hardware = { accelerators: data.accelerators, chipsById: data.chipsById };
   const comparison = { ...hardware, models: data.models, modelsByName: data.modelsByName, official: data.official };
   const updateControls = mountControls($('hardware-controls'), { d3, data: hardware, actions });
-  const updateExplorer = mountExplorer($('explorer-view'), { d3, data: hardware, actions });
-  const updateRoofline = mountRoofline($('roofline'), { d3, data: hardware });
+  const roofline = $('roofline');
+  const updateRoofline = mountRoofline(roofline, { d3, data: hardware });
+  function openRoofline() {
+    roofline.open = true;
+    roofline.scrollIntoView({ block: 'start' });
+    roofline.querySelector('summary').focus({ preventScroll: true });
+  }
+  const updateExplorer = mountExplorer($('explorer-view'), { d3, data: hardware, actions, openRoofline });
   const updateGrowth = mountGrowth($('growth-view'), { d3, data: hardware, actions });
   const updateComparison = mountComparison($('comparison'), { d3, data: comparison, actions });
   const updatePrices = mountPrices($('prices'), { d3, data: { prices: data.prices } });
@@ -52,6 +57,7 @@ async function start() {
   window.addEventListener('hashchange', navigate);
   $('dashboard').hidden = false;
   update(getState());
+  mountShare($('share-control'), { getState });
   $('load-status').hidden = true;
 }
 

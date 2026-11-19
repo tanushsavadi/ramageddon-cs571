@@ -32,14 +32,14 @@ test('guided starting views reset filters and keep or extend the shortlist', asy
 
 test('guides derive the case evidence from the frozen explorer sample', async () => {
   const data = await snapshot();
-  const values = id => guideFindings(data, id).results.map(([, value]) => value);
+  const values = id => guideFindings(data, id).results.map(([, ...value]) => value.join(' · '));
   const [lowest, half, single] = values('precision');
   assert.match(lowest, /^1\.67×.*n = 87/);
   assert.match(half, /^1\.13×.*n = 51/);
   assert.match(single, /^0\.98×.*n = 65/);
   assert.deepEqual(values('bandwidth'), [
-    '295.4 FLOP/byte · 989.5 TFLOP/s · 3.35 TB/s',
-    '206.1 FLOP/byte · 989.5 TFLOP/s · 4.8 TB/s',
+    '295.4 FLOP/byte · 989.5 TFLOP/s peak · 3.35 TB/s bandwidth',
+    '206.1 FLOP/byte · 989.5 TFLOP/s peak · 4.8 TB/s bandwidth',
   ]);
   const capacity = guideFindings(data, 'capacity');
   assert.deepEqual(capacity.results, [['AMD Instinct MI325X', '256 GB'], ['Sample median', '64 GB']]);

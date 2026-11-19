@@ -88,11 +88,11 @@ async function verifyGuides(browser) {
   assert.match(await guides.getByRole('status').innerText(), /starting view is shown/);
   await guides.getByRole('button', { name: 'Dense FP16/BF16', exact: true }).click();
   assert.match(await fit.innerText(), /1\.16×.*n = 50/);
-  await capture(explorer, 'guided-precision-desktop');
+  await capture(guides, 'guided-precision-desktop');
   await from.selectOption('2023');
   assert.match(await guides.getByRole('status').innerText(), /View customized/);
   assert.match(await guides.locator('.guide-evidence').innerText(), /1\.72×/);
-  await guides.getByRole('button', { name: 'Lowest float', exact: true }).click();
+  await guides.getByRole('button', { name: 'Fastest reported float', exact: true }).click();
   assert.equal(await from.inputValue(), '2023');
   await undo.focus();
   await undo.press('Enter');
@@ -135,7 +135,7 @@ async function verifyGuides(browser) {
   assert.equal(await screening.isChecked(), false);
   assert.match(await fit.innerText(), /1\.00×.*n = 11/);
   assert.match(await interval.innerText(), /0\.61–1\.62×/);
-  await capture(explorer, 'guided-fp8-desktop');
+  await capture(guides, 'guided-fp8-desktop');
   await page.getByRole('button', { name: 'Reset filters' }).click();
   assert.match(await fit.innerText(), /1\.16×/);
   assert.match(await guides.getByRole('status').innerText(), /View customized/);
@@ -242,7 +242,7 @@ async function verifySharing(browser) {
   await manufacturers.click();
   await page.getByRole('button', { name: 'By manufacturer' }).click();
   await page.getByRole('link', { name: /^Chip comparison/ }).click();
-  await page.getByRole('button', { name: 'Share this view' }).click();
+  await page.getByRole('button', { name: 'Share filters & shortlist' }).click();
   await page.getByText('Link copied.', { exact: true }).waitFor();
   const url = new URL(await page.evaluate(() => navigator.clipboard.readText()));
   assert.equal(url.hash, '#comparison');
@@ -298,7 +298,7 @@ async function verifyMobile(browser, width) {
   assert.equal(await slider.getAttribute('aria-valuetext'), '250 FLOP/byte');
   assert.match(await panel.innerText(), /837\.5 TFLOP\/s[\s\S]*989\.5 TFLOP\/s/);
   if (width === 390) await capture(panel, 'roofline-250-mobile');
-  await page.getByRole('button', { name: 'Share this view' }).tap();
+  await page.getByRole('button', { name: 'Share filters & shortlist' }).tap();
   const copy = page.getByRole('textbox', { name: 'Copy this link' });
   assert.equal(await copy.isVisible(), true);
   assert.match(await copy.inputValue(), /ramView=1&metric=capacity/);
@@ -307,7 +307,7 @@ async function verifyMobile(browser, width) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await copy.press('Escape');
   assert.equal(await copy.isVisible(), false);
-  assert.equal(await page.getByRole('button', { name: 'Share this view' }).evaluate(node => node === document.activeElement), true);
+  assert.equal(await page.getByRole('button', { name: 'Share filters & shortlist' }).evaluate(node => node === document.activeElement), true);
   assert.deepEqual(faults, []);
   await page.close();
 }

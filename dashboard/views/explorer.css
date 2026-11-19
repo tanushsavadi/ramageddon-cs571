@@ -2,10 +2,11 @@
 .explorer .explorer-heading h2 { margin-bottom: .32rem; }
 .explorer .explorer-meta { text-align: right; }
 .explorer .plot-count { font-size: .89rem; font-weight: 720; color: var(--accent-deep); white-space: nowrap; }
-.explorer .explorer-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .9rem; margin-bottom: .8rem; }
+.explorer .explorer-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .9rem; margin-bottom: .38rem; }
 .explorer .explorer-modes { display: flex; flex-wrap: wrap; gap: .25rem; }
 .explorer .explorer-modes button { min-height: 32px; font-size: .8rem; font-weight: 650; }
 .explorer .explorer-modes button[aria-pressed="true"] { background: var(--pale-blue); border-color: var(--accent); color: var(--accent-deep); }
+.explorer .precision-context { margin-bottom: .55rem; }
 .explorer .explorer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(236px, 280px); align-items: start; gap: 1rem 1.2rem; }
 .explorer .explorer-chart { min-width: 0; }
 .explorer .fit-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .75rem; margin-bottom: .12rem; }
@@ -111,9 +112,7 @@
 }
 
 .explorer-guides {
-  border-block: 1px solid var(--line);
-  margin: .65rem 0 .8rem;
-  padding: .48rem 0;
+  margin-block: 0;
   font-size: .84rem;
 }
 .explorer-guides summary { color: var(--accent-deep); font-weight: 680; }

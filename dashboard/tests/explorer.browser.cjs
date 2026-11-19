@@ -62,6 +62,7 @@ async function verifyDesktop(browser) {
   assert.ok(csvRequests.every(([, status]) => status === 200));
   assert.match(await count.innerText(), /62 of 129/);
   assert.equal(await page.locator('.chip-mark').count(), 62);
+  assert.match(await page.locator('[data-precision-context]').innerText(), /different hardware samples.*theoretical peaks/);
   assert.match(await coverage.innerText(), /63 missing metric · 4 excluded memory specs · 18 undated/);
   assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.16×.*n = 50/);
   assert.match(await page.locator('[data-window]').innerText(), /2017–2026/);
@@ -84,9 +85,10 @@ async function verifyDesktop(browser) {
   assert.match(await page.locator('.point-label text').textContent(), /NVIDIA H200 SXM/);
   await capture(page, 'overview');
 
-  await precision('Lowest float per chip').click();
+  await precision('Fastest reported float per chip').click();
   assert.deepEqual(await ratioAxis(), ticks);
   assert.match(await page.locator('[data-precision-note]').innerText(), /Mixed precision/);
+  assert.match(await page.locator('[data-precision-context]').innerText(), /highest reported floating-point rate/);
   assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.72×.*n = 86/);
   await capture(page, 'lowest');
 
@@ -143,6 +145,7 @@ async function verifyDesktop(browser) {
   await precision('FP8').click();
   assert.deepEqual(await ratioAxis(), ticks);
   assert.match(await count.innerText(), /19 of 129/);
+  assert.match(await page.locator('[data-precision-context]').innerText(), /TPU v8i.*withheld.*10.1 PFLOP\/s at FP4/);
   assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.30×.*n = 18/);
   await page.getByRole('checkbox', { name: 'Include screened rows' }).uncheck();
   assert.match(await count.innerText(), /12 of 121/);
@@ -151,6 +154,8 @@ async function verifyDesktop(browser) {
   await search.fill('google tpu v8i');
   await search.press('Enter');
   assert.match(await details.innerText(), /Screened row hidden/);
+  assert.match(await details.innerText(), /Peak compute · FP8\s+Unavailable/);
+  assert.match(await details.innerText(), /Google lists 10.1 PFLOP\/s at FP4/);
   await page.getByRole('button', { name: 'NVIDIA H200 SXM', exact: true }).click();
   await page.mouse.move(1, 1);
   await capture(page, 'precision');
@@ -166,6 +171,12 @@ async function verifyDesktop(browser) {
   await top.getByRole('button').click();
   assert.match(await details.innerText(), /176 GB above the median of 80 GB/);
   await capture(page, 'capacity');
+  await search.fill('mtia 100');
+  await search.press('Enter');
+  assert.match(await details.innerText(), /0\.176 TB\/s[\s\S]+64 GB[\s\S]+up to 128 GB/);
+  await search.fill('mtia 200');
+  await search.press('Enter');
+  assert.match(await details.innerText(), /0\.2048 TB\/s[\s\S]+128 GB[\s\S]+204\.8 GB\/s/);
   await metric.selectOption('ratio');
   await page.getByRole('button', { name: 'By manufacturer' }).click();
   assert.equal(await page.locator('.explorer-svg').isVisible(), false);
@@ -235,6 +246,8 @@ async function verifyMobile(browser, viewportWidth) {
   await page.locator('.plot-count').waitFor({ state: 'visible' });
   await page.waitForFunction(() => document.querySelector('.explorer-svg').viewBox.baseVal.width < 400);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await page.getByRole('button', { name: 'Jump to chip search' }).tap();
+  assert.equal(await page.getByRole('searchbox', { name: 'Find a chip' }).evaluate(node => node === document.activeElement), true);
   await page.getByRole('button', { name: 'FP8', exact: true }).tap();
   assert.match(await page.locator('.plot-count').innerText(), /19 of 129/);
   const chart = await page.locator('.explorer-svg').boundingBox();

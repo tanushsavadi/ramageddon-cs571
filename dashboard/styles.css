@@ -88,7 +88,12 @@ h1 { margin: .24rem 0 .28rem; font-size: clamp(1.95rem, 4vw, 3.15rem); letter-sp
 .vendor-actions { display: flex; gap: .3rem; padding-bottom: .35rem; }
 .vendor-options { max-height: 230px; overflow: auto; display: grid; gap: .15rem; }
 .vendor-options label { padding: .12rem .2rem; }
-.screening-note { margin-top: .45rem; font-size: .76rem; }
+.hardware-entry { display: flex; align-items: start; flex-wrap: wrap; gap: .25rem .8rem; padding-bottom: .58rem; margin-bottom: .68rem; border-bottom: 1px solid var(--line); }
+#explorer-guide-slot { flex: 1 1 12rem; }
+.mobile-chip-search { display: none; font-size: .78rem; min-height: 28px; padding-block: .15rem; }
+.filter-notes { margin-top: .45rem; font-size: .76rem; }
+.filter-notes summary { font-weight: 650; color: var(--accent-deep); }
+.filter-notes details p { margin-top: .22rem; }
 .chart { display: block; width: 100%; }
 .chart text { fill: var(--muted); font: 12px system-ui, sans-serif; }
 .chart .axis-label { fill: var(--ink); font-weight: 650; }
@@ -99,6 +104,7 @@ footer { padding-block: 1.15rem 1.5rem; display: flex; justify-content: space-be
   .wrap { width: calc(100% - 1.5rem); }
   .panel { padding-inline: .8rem; }
   .intro { padding-top: 1.3rem; }
+  .mobile-chip-search { display: inline-block; }
   .metric-field, .reset { margin-inline-start: 0; }
 }
 

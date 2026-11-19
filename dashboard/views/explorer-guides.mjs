@@ -7,10 +7,10 @@ const capacityWindow = CAPACITY_WINDOW.join('–');
 export const GUIDES = {
   precision: {
     title: 'Does precision change the story?',
-    settings: 'Compute per byte, starting with each chip’s lowest float format. Switch to either fixed format to compare on the same axes.',
+    settings: 'Compute per byte, starting with each chip’s fastest reported floating-point format. Switch to either fixed format to compare on the same axes.',
     patch: { precision: 'lowest' },
     options: [
-      { label: 'Lowest float', patch: { precision: 'lowest' } },
+      { label: 'Fastest reported float', patch: { precision: 'lowest' } },
       { label: 'Dense FP16/BF16', patch: { precision: 'tensor16' } },
       { label: 'FP32', patch: { precision: 'fp32' } },
     ],
@@ -53,7 +53,9 @@ export function guideFindings(data, id) {
     const { fit } = explorerSample(data.accelerators, { ...state, ...patch });
     if (!fit) return ['Fit unavailable'];
     const interval = fit.interval.map(value => value.toFixed(2)).join('–');
-    return [`${fit.growth.toFixed(2)}×`, `n = ${fit.n} · Approx. 95% interval ${interval}×`];
+    const years = fit.span.map(Math.floor);
+    const period = years[0] === years[1] ? years[0] : years.join('–');
+    return [`${fit.growth.toFixed(2)}×`, `n = ${fit.n} · ${period} · Approx. 95% interval ${interval}×`];
   };
   if (id === 'precision' || id === 'screening') {
     return {
@@ -61,7 +63,7 @@ export function guideFindings(data, id) {
       results: guide.options.map(({ label, patch }) => [label, ...fitText(patch)]),
       note: id === 'precision'
         ? 'The formats use different sets of dated chips. These fits describe the samples and cannot isolate the effect of precision.'
-        : 'The screen drops whole rows with unusual FP8-to-FP16 rates. Some rates have vendor support. With fewer chips, the estimated growth is especially uncertain.',
+        : 'The screen removes whole rows. Some flagged rates have vendor support. TPU v8i’s FP8 value is withheld in both settings.',
     };
   }
   if (id === 'capacity') {
@@ -69,7 +71,7 @@ export function guideFindings(data, id) {
     const leader = ranked[0];
     return {
       results: leader ? [[leader.chip.name, `${leader.value} GB`], ['Sample median', `${median} GB`]] : [],
-      note: `${ranked.length} plotted datacenter / other variants with eligible off-chip capacity in ${capacityWindow}. The ranking below lists the five largest.`,
+      note: `${ranked.length} plotted datacenter / other variants with eligible off-chip capacity in ${capacityWindow}. The live ranking follows the current filters.`,
     };
   }
   const chips = state.selectedChipIds.map(chipId => data.chipsById.get(chipId));
@@ -83,7 +85,7 @@ export function guideFindings(data, id) {
   });
   return {
     results,
-    note: 'The H200 adds bandwidth while keeping the same reported compute peak. Roofline shows when that changes the theoretical ceiling.',
+    note: 'The H200 adds bandwidth while keeping the same reported compute peak. In Roofline, try this pair at dense FP16/BF16. Compare which limit binds at 250 FLOP/byte, then press End to compare the plateaus.',
   };
 }
 
@@ -135,7 +137,8 @@ export function mountGuides(container, { data, actions, openRoofline }) {
   }
 
   function showEvidence(id, guide) {
-    $('#guide-title').textContent = `Starting evidence · ${guide.title}`;
+    const period = id === 'capacity' ? ` · ${capacityWindow}` : '';
+    $('#guide-title').textContent = `Preset example${period} · ${guide.title}`;
     const { measure, results, note } = guideFindings(data, id);
     const caption = $('.guide-measure');
     caption.textContent = measure ?? '';

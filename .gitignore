@@ -13,6 +13,7 @@ __pycache__/
 *.key
 
 # Course handouts: instructor material, kept locally only
+/course-materials/
 /Semester Project Details.pdf
 /Project_Deliverable1_Template.pdf
 

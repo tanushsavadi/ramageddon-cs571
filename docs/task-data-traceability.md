@@ -2,8 +2,7 @@
 
 Planning document for Deliverable 2. It checks that every task in the Deliverable 1 report can be answered with
 the data we have, and which view would serve it. Counts come from `data/processed/accelerators.csv` and the fits in
-`docs/audits/growth_rates.md` (datacenter chips, deduplicated, flagged bandwidth rows removed). Views are proposals,
-not implemented.
+`docs/audits/growth_rates.md` (datacenter chips, deduplicated, flagged bandwidth rows removed). This is the task and data map. View choices and current workstreams are in [project direction](project-direction.md).
 
 ## Feasibility at a glance
 

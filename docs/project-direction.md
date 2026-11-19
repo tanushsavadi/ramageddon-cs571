@@ -1,121 +1,103 @@
-# Project direction: what RAMageddon is about and what we build next
+# RAMageddon project direction
 
-Written after an independent audit of Deliverable 1 (Nov 4, 2026). The Deliverable 2 section is **planning only**;
-nothing here is implemented yet. Task details and feasibility: `docs/task-data-traceability.md`.
+We ask whether peak AI accelerator compute has outpaced memory bandwidth, and how the answer changes
+with numerical precision. Moore's Law gives historical context. The main analysis is about the memory wall.
+The [submitted D1](../deliverables/d1/RAMageddon_D1_FINAL.pdf) and [task traceability](task-data-traceability.md)
+define the personas and tasks. Our planner compares a shortlist and estimates weight storage. Our analyst
+checks trends, outliers, vendor spread and what can fairly be quoted about the consumer price rise.
 
-## The core story
+## What, why and how
 
-**One sentence.** RAMageddon lets people check whether AI chips' compute has outgrown their memory bandwidth, and
-see that the answer depends mostly on which number format you count.
+Our main table has one item per accelerator. Release date is temporal, manufacturer and segment are categorical,
+and capacity, bandwidth and peak compute are quantitative. The fixed formats have an ordinal bit-width order.
+The mixed-format option is a separate analytical choice. We derive FLOP/byte from compute and bandwidth and
+estimate growth factors over time. A factor of 1× marks no growth. The price table has one item per memory
+generation and month, with 0% marking no year-over-year change.
 
-**For classmates.** Every new AI chip advertises a bigger FLOP/s number, but that compute only helps if memory can
-deliver data fast enough. People often quote "compute grows 3× every two years, memory bandwidth only 1.6×". We took
-Epoch AI's table of 183 accelerators and computed FLOP per byte of bandwidth for each chip. When you count each chip
-at its lowest precision (FP8, FP4 on new chips), compute per byte rises about 1.67× every two years. When you hold
-the format fixed (FP32 or FP16), it barely moves. So most of the "memory wall" growth in these specs comes from
-vendors adding lower-precision formats, not from faster arithmetic at the same precision. Our dashboard lets you
-switch the format and watch the conclusion change.
-
-**Central question.** Has AI accelerator compute outpaced memory bandwidth, and how does the answer depend on
-numerical precision?
-
-**Most important tasks.** T5 (does the gap hold at each precision?), T2 (at the precision I use, are newer chips
-harder to feed?), T1 (compare my shortlisted chips at my precision).
-
-**Primary view.** A scatter of chips: release date on x, FLOP/byte on a log y-axis, one point per chip, with a
-fitted trend line, its 95% interval and the sample size.
-
-**Main interaction.** A precision selector (FP32 / FP16-BF16 / FP8 / FP4 / lowest available) that recomputes every
-chip's ratio and the trend. Selected chips stay highlighted when the format changes.
-
-**Why this needs visualization, not a static report.** The conclusion depends on several choices at once: format,
-whether to mix formats, which vendors, whether to keep unverified rows. With 5 formats × vendor filters × sample
-choices, a static report would need dozens of figures, or would have to pick one combination for the reader, which is
-exactly what the headline ratio does. Interaction lets users try those choices and keep track of the same chips while
-they do. Static Figure 1 shows four formats side by side, but it cannot follow one chip across formats, and it cannot
-show how the fit moves when a vendor or the unverified rows are removed.
-
-**Limitations users must understand.**
-1. These are peak datasheet numbers, not measured performance.
-2. A high FLOP/byte means a workload *needs* high arithmetic intensity to avoid being bandwidth-limited (roofline
-   ridge point). It does not prove any application is memory-bound.
-3. FP8/FP4 have few chips, and the FP8 trend is not robust (1.40× → 1.00× without 8 unverified rows).
-4. Fits are unweighted: one chip, one vote, regardless of how many were sold.
-5. Memory prices are context only; nothing in our data links them causally to accelerators.
-
-## Is the idea sound? (audit of the framing)
-
-- **Meaningful problem.** Yes. The question has a widely repeated answer (3.0× vs 1.6×, Gholami et al.). Our data shows
-  that answer depends on a hidden choice (precision). Revealing a hidden parameter is a good reason for an interactive
-  view.
-- **Data support.** Strong for FP32 and FP16/BF16 (65 and 51 chips over 9–14 years). Weak for FP8/FP4 (18 and 10 chips,
-  2022–2026). That is fine as long as the interface shows n and the intervals. We refine the claim rather than drop
-  the formats.
-- **Is precision a real analytical dimension?** Yes. Moving from FP16 to FP8 or FP4 multiplies a chip's ratio by about 2× to 9×, and it is
-  the dimension the headline numbers silently mix.
-- **Focus.** One question, one main view, one main interaction. That is right-sized for one semester.
-- **Claims we must not make.** Causation for prices, "memory-bound" for specific workloads, market-wide trends (the
-  sample is not weighted by sales), or any FP8 trend claim beyond "uncertain".
-- **Interesting beyond hype?** The analytical interest is the confound between precision and time. Lower formats
-  were added over time, so "compute per byte over time" mixes a technology trend with a change of measuring unit.
-  That would be worth visualizing for any domain with that structure.
-
-## Role of the memory-price data
-
-- **What connects it:** memory is the constraint in both. Accelerators are limited by how fast they read memory,
-  consumers by what memory costs. They share only the topic and the time axis. **There is no join and no causal
-  link in our data.**
-- **Persona fit:** only P2 (the analyst) uses it, for T8–T9.
-- **Recommendation:** keep it as a **secondary context panel or tab**, visibly separate from the hardware views, with
-  a fixed caption saying it shows timing and size, not cause. It must not share axes with the hardware data. It is
-  the first thing to cut if time runs short.
-
-## Alignment with course material
-
-Available and used: Lecture 2 (Data and Task Abstraction), Visualizing Tables (with notes), Colour in Data
-Visualisation, Tutorial "Basic Charts, Scales, and Axes". **Not available on disk:** Lecture 3 *Marks and Channels* and
-the *Visualization Dashboards* lecture. The marks-and-channels points below come from the short marks-and-channels
-section of Visualizing Tables. Re-check them when we get those decks.
-
-| Concept | Where it comes from | How we use it / should use it |
+| View | Why and how | Design choice |
 | --- | --- | --- |
-| Items, attributes, attribute types, temporal position, derived attributes | Lecture 2 | Used in D1 Q4 and Fig. 3; correct |
-| Ordered subtypes: ordinal, sequential, diverging (meaningful midpoint) | Lecture 2; Visualizing Tables | Number format = ordinal; growth factor diverging around 1×; price change diverging around 0% |
-| {action, target} at analyze / search / query level | Lecture 2 (Brehmer & Munzner) | D1 Fig. 4. Choices are defensible (e.g. T2 "identify trend" could also be "summarize") |
-| Right problem before right solution (domain → abstraction → encoding → evaluation) | Visualizing Tables, validation levels | D1 covers the first two levels; D2 adds encoding, the optional user evaluation adds the last |
-| Position on a common scale is the most accurate channel | Visualizing Tables, marks and channels | Main view uses x/y position. Values to compare (T1) go on a dot plot, not bars, because bars on a log axis have no meaningful zero baseline |
-| Avoid dual axes; use aligned small multiples when units differ | Visualizing Tables, pitfalls | FLOP/s and byte/s are never put on two y-axes; the derived ratio replaces that |
-| Log scales for multi-order data | Tutorial (scaleLog) | Ratio and compute axes are log; must be labeled as log |
-| Hue for categories (about 6–12 levels), luminance for order, grey + one highlight | Colour lecture | 21 manufacturers → top 5 + "Other"; precision as a luminance ramp if encoded by colour; selected chips highlighted, the rest grey |
-| Overview first, details on demand; filtering; coordinated views | Not available (Dashboards lecture missing) | Planned below. Wording to be checked against the lecture once we have it |
+| A. Hardware explorer | Browse trends (T2), find unusually memory-rich chips (T3), start a format comparison (T5), identify jumps and drops (T6), and browse vendor spread within a period (T7). One SVG point per eligible chip uses shared temporal and log quantitative position. Vendor hue identifies frequent groups. A ring marks selection, and a hollow point marks a screened specification. | Fixed-precision small multiples let readers scan all precisions at once. One persistent scatterplot is cheaper to maintain and lets the same shortlist and domains carry through switches. The growth view supplies the cross-format overview. |
+| B. Growth by precision | Compare changes in compute, bandwidth and FLOP/byte (T5). Put dot-and-whisker marks on one log scale with a 1× reference and align the three estimates for each precision. | A fitted scatterplot line shows direction in one sample. A coordinated panel also shows the two components, uncertainty and counts. Same-chip fits within each precision make component comparisons interpretable. A shared-sample mode helps when formats differ in reporting coverage. |
+| C. Chip comparison and model weights | Look up and compare T1 specs and derive T4 chip counts. Use aligned dot plots by metric alongside a labeled table. Show official values by configuration and display the storage estimate in decimal GB. | The table handles exact values and source notes, especially when the same chip has two configurations. Aligned position makes the relative size of differences easier to see. An axis per measure keeps the different units legible. |
+| D. Consumer prices | Locate and compare the timing and size of DDR4 and DDR5 rises (T8). Inspect the exact monthly YoY value and matched-product count (T9). Use two lines, a 0% reference, and redundant labels and low-count marker shapes. | An integrated chart would visually pair two unrelated time series. A secondary tab keeps hardware controls focused and gives the price chart its own navigation. The data describe the timing and size of price changes. |
 
-No misapplications found in D1. One thing to avoid in D2: a line chart connecting chips across vendors. The
-Visualizing Tables lecture warns that lines imply a meaningful order between items, so the main view should use
-points plus a fit line.
+We chose a static HTML/CSS/JavaScript app. D3 binds CSV observations to SVG marks with stable keys and draws
+scales and axes. A small shared state lets the scatter and growth view use the same hardware filters and lets
+chip selection travel to the comparison view. Prices and model storage settings remain local to their views.
+Details on hover and keyboard focus support exact lookup, and the chip picker reaches rows omitted from the scatter.
 
-## Deliverable 2 direction (planning, not implemented)
+## What the data can support
 
-D2 (Nov 24) is a prototype PDF (sketches or screenshots allowed); the final demo (Dec 8) needs the working dashboard.
+- The D1 datacenter fits are 0.98× per two years at FP32, 1.13× at dense FP16/BF16 and 1.67× using each
+  chip's highest reported floating-point throughput. The last series mixes formats over time. Report coverage,
+  manufacturer imbalance and generation mix prevent a causal interpretation of the gap between series.
+- A plotted value describes a theoretical peak per device. FLOP/byte is the arithmetic-intensity threshold in
+  a simple roofline model. Assessing an actual workload requires its own arithmetic intensity and performance.
+- The plot preserves named variants for comparison. The unweighted longitudinal fit counts spec-identical
+  variants once using the D1 audit's rounded manufacturer/bandwidth/compute key. Missing measurements and
+  absent dates are disclosed. An Epoch release date represents the reported date in the frozen data, and
+  product availability can differ.
+- The eight screened non-NVIDIA rows need care. Removing them moved the D1 FP8 fit from 1.40× to 1.00×.
+  FP4 has ten eligible D1 chips and a short span. Use sample sizes, fit intervals and a visible screen toggle.
+  Keep suspicious, missing and bandwidth-excluded states distinct from a positive vendor check.
+- AMD's public MI455X comparison reports about 20 PFLOP/s for FP8/FP6, 5 for FP16/BF16 and 23.3 TB/s.
+  That supports the approximate 4× ratio in the snapshot. Google's TPU 8i table corroborates capacity,
+  bandwidth and 10.1 PFLOP/s **at FP4**, leaving the frozen FP8 value unresolved. MetaX confirms 64 GB on
+  its C500 PCIe product page and gives no bandwidth number there. We keep the frozen values, D1 screen
+  and the two MetaX bandwidth exclusions. [AMD MI400 specs](https://www.amd.com/en/products/accelerators/instinct/mi400.html)
+  · [Google TPU 8i technical table](https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive)
+  · [MetaX C500 product page](https://www.metax-tech.com/en/goods/prod.html?cid=107&id=21)
+- For T1, show the Epoch value and named official values with units and provenance. B200 is 7.7 TB/s in Epoch
+  and 8.0 TB/s for the audited HGX/DGX configuration. Rubin NVL72 is 19.2 TB/s and HGX Rubin NVL8's
+  per-GPU row reports 22 TB/s. The archived HGX system row also conflicts with its per-GPU row.
+- The estimator assumes all weights use one storage format and reports a capacity lower bound. Total model
+  parameters are used for mixture-of-experts models. The price index tracks matched Amazon products and
+  inherits catalog survivorship bias. Hardware data supply no evidence about the causes of retail price changes.
 
-| View | Tasks | Attributes | Encoding (course-grounded) | Interaction |
-| --- | --- | --- | --- | --- |
-| **A. Main scatter (primary)** | T2, T3, T5, T6, T7 | release date, FLOP/byte (current format), manufacturer, flags | Point marks; x = time, y = log FLOP/byte; grey points, vendor hue only on highlight; fit line + CI band + "n =" label | Precision selector; y-attribute switch (FLOP/byte, bandwidth, capacity); vendor/segment filter; "include unverified rows" toggle; hover details |
-| **B. Growth panel** | T5 | fitted growth for compute and bandwidth per format | Dot-and-whisker on a log axis with a 1× reference line (like Fig. 1b) | Recomputes with A's filters; clicking a format sets A's precision |
-| **C. Detail and comparison panel** | T1, T4 | selected chips' ratios per format, configuration, source; model parameters | Dot plot per chip (position, not bars); Rubin shown as a range across configurations | Chips selected in A appear here and stay highlighted across format changes; model + format picker gives "chips needed (weights only, lower bound)" |
-| **D. Price context (secondary tab)** | T8, T9 | matched YoY %, products, low-n flag | Two lines (DDR4, DDR5) on one % axis with a zero line; hollow markers for low-n months | Hover for value + product count |
+## Course material reviewed
 
-Coordination that earns its place: A ↔ C (selection) and A ↔ B (shared filters and format). D stays independent on
-purpose, which also avoids implying a link between prices and hardware.
+We read the local *Semester Project Details* PDF and the [Gradescope D2 assignment](https://www.gradescope.com/courses/1389373).
+The local course materials are in the neighboring `COMPSCI 571 - HW1/Class Resources` folder. Lecture 1 frames
+the course project and design process. Lecture 2 supplies item and attribute types and the action–target
+taxonomy. *Visualizing Tables* supplies marks, position on a common scale, chart choice and validation levels.
+*Colour in Data Visualisation* supports categorical hue, attention and redundant cues. *D3 Setup and Drawing
+with SVG* and *Basic Charts, Scales, and Axes* guide the implementation. The networks/trees material describes
+data with explicit links or hierarchy. Our analytical tables do not require those representations.
 
-**Feasible scope.** A + B + C are the core and fit the remaining time with D3 (one dataset, about 150 rows, no
-backend). D is small. The data is already cleaned, and `figures/fig_numbers.json` and the audits give expected values
-to test the dashboard against.
+The separate Lecture 3 *Marks and Channels* and *Visualization Dashboards* decks were unavailable in the
+course-material folder and Drive search. The notes here use the corresponding material in the reviewed decks
+and do not attribute coordination guidance to the missing lecture.
 
-**Not doing:** model-to-hardware joins (the Epoch data is too sparse), measured benchmarks, price forecasting,
-causal analysis.
+## Parallel work and milestones
 
-## Open questions for the team
+| Owner | Branch and implementation | Review and report responsibilities |
+| --- | --- | --- |
+| Tanush | `feat/hardware-explorer` · shared foundation, hardware explorer, filters and linked selection | Explorer figures and Q2 rationale. Integrate feature PRs, run end-to-end checks and own the submission checklist. |
+| Gaurang | `feat/growth-and-prices` · paired growth fits, shared-sample mode and matched-price view | Test against the statistical and price audits, capture both views, and check the final report's quantitative claims. |
+| Aarya | `feat/chip-model-comparison` · selected-chip views, configuration sources and weights estimator | Verify memory calculations, capture the comparison view, and assemble the PDF from all three contributions. |
 
-- Verify the two high-ratio rows (AMD MI455X, Google TPU v8i) and MetaX MXC500 against vendor datasheets before D2.
-- Decide whether the "lowest available format" series stays as a default or becomes an explicit option (it mixes formats).
-- Get the Marks and Channels and Dashboards decks and check D2 terminology against them.
+All three implement, test and present their own views. Gaurang has two charts and the most statistical validation.
+Aarya balances that with exact configuration handling, estimator controls and report assembly. Tanush owns the
+common interface plus integration and figure verification. Branches start from the foundation on `main`.
+Teammates can use real data and the demo selection independently. Coordinate any shared contract edits with the team.
+
+| Target | Work |
+| --- | --- |
+| Nov 18–19 | Land the foundation, verify D2 requirements and start all three branches. |
+| Nov 20–21 | Implement, test and draft view choices and captions on each branch. |
+| Nov 22 | Review feature PRs, integrate, and check selection, precision, missing values and navigation end to end. |
+| Nov 23 | Capture and label figures, assemble the PDF, and have a teammate who did not assemble it audit Q1–Q4. |
+| Nov 24 | Correct regressions, verify page limits and tags, and submit one team PDF before 11:59 PM ET. |
+| Nov 25–Dec 7 | Polish the core interactions and README, run an optional evaluation, and rehearse the final demonstration. |
+| Dec 8 | Bring a local working copy. Use the five-minute demo to introduce the problem, then show three minutes of representative tasks. |
+
+## Optional evaluation before the demo
+
+Invite 3–5 peers with ML systems or hardware experience and classmates who read technology reports. In 15–20
+minute think-aloud sessions, ask them to compare H100 and H200 at BF16, explain how the growth picture changes
+from fixed formats to lowest float, estimate the H100s needed for DeepSeek-V3 weights, and find an October 2026
+DDR5 value and its matched-product count. Record completion, time, wrong turns, requests for help and the
+participant's explanation of the result. Ask which label least helped them, what they would quote, and which
+claim they would hesitate to make. Summarize outcomes per task and anonymized observations. Fix repeated
+confusions, then repeat the affected tasks on the revised dashboard. The optional course report allows up to
+two text pages plus one figure page. No evaluation has been run.

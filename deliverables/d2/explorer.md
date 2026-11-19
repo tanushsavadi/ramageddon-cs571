@@ -1,39 +1,51 @@
-# Hardware explorer · design and figure notes
+# Hardware explorer · Deliverable 2 contribution
 
-We use one point mark per chip and position it by reported release date and a quantitative metric. A
-logarithmic y-axis gives equal distance to equal ratios and lets readers see changes at both ends of the
-range. We keep each metric's y-domain fixed across format and filter changes. The year and segment filters
-change the time window. We never connect individual chips with a line because adjacent releases can be
-unrelated. The fitted line summarizes the ratio trend, with a band for uncertainty in the fitted mean.
+## Copy-ready report text
 
-For expressiveness, hue distinguishes nominal manufacturer groups and hollow points show screened
-specifications. The visible ring encodes selection independently of hue. For effectiveness, quantitative
-comparisons use position and exact numbers in the chip detail, rather than color or area. The legend counts
-each displayed vendor group and the detail names the actual manufacturer. The counts describe this dataset
-and its coverage.
+**Q1 — Views and visual representations.** We plot one named accelerator variant per point, with
+reported release date on the horizontal axis and compute per byte, peak compute, bandwidth, or
+capacity on the vertical axis. A fixed log scale for each metric gives equal space to equal ratios
+and keeps comparisons consistent across filter and precision changes. Hue groups manufacturers,
+hollow points flag screened compute, and rings mark the shortlist. The ratio plot shows a log-linear
+fit and an approximate 95% band for its mean.
 
-Readers can start from an overview, narrow the time period and vendor group, change the numerical
-precision, then inspect individual releases. This supports trends and jumps (T2/T6), and provides the
-individual observations behind the growth comparison (T5). Switching to capacity or bandwidth finds
-memory-rich points among nearby years (T3). We use a common period and show the point spread for T7.
-Users can inspect or select a chip by keyboard, pointer or name. Selection is keyed to chip ID and remains
-available to the comparison view through filters and precision changes (T1/T4).
+**Q2 — Interaction and navigation.** Readers start with the time overview, choose a precision and
+metric, and narrow the sample by year, manufacturer, segment, or screening status. They can search by
+name or inspect points with a pointer, keyboard, or touch. Inspection shows exact specifications and
+labels one release on the plot. Chip selections stay in the shortlist across filters. The comparison
+route receives their IDs for chip comparison and model-weight estimation (T1/T4).
 
-The FP16 screen has 63 plotted variants with 51 chips in the deduplicated fit. In the pictured FP8 state,
-we exclude screened rows and plot 12 of 122 eligible dated candidates with 11 chips in the fit. The same
-shortlist survives. Fixed scales make it easier to see that the FP8 observations come from a much shorter
-time window. The different samples and the uncertainty interval limit direct conclusions about precision.
-T3 currently uses visual comparison with nearby dates. T7 supports browsing overlaid observations, so a
-dense vendor cluster can conceal individual points and the grouped legend can hide differences within Other.
+**Q4 — Design rationale and fit to D1.** Position on a common scale makes changes between releases
+easy to compare (T2/T6). We show the fit size separately from the plotted count because the fit
+deduplicates identical specifications. The plots expose how date coverage and sample membership
+change between fixed and mixed precision, especially for FP8 and FP4 (T5). Capacity and bandwidth
+rankings compare chips with the median of the filtered period (T3). A separate manufacturer view
+aligns ranges and medians and includes each group's count, so a single chip's value is easy to put
+in context (T7). These are peak specifications. An application's bottleneck depends on its own
+arithmetic intensity.
 
-## Figures and browser rerun
+## Q3 — Figure choices
 
-- [explorer-overview.png](figures/explorer-overview.png) shows dense tensor FP16/BF16, all manufacturers,
-  the default datacenter segment and H100 SXM5 / H200 SXM selected. The detail shows the H200.
-- [explorer-precision.png](figures/explorer-precision.png) shows the same metric, segment, years and
-  shortlist at FP8, with screened rows excluded. The captures end at the explorer panel.
+All five images come from the running dashboard with the frozen November 4 snapshot. Each uses the
+`datacenter/other` segment, all manufacturers, and the same shortlist of NVIDIA H100 SXM5 80GB and
+NVIDIA H200 SXM. The figures use the explorer implementation at `0847b6e`. Controls are
+included to show the study settings. The captures omit browser chrome and views owned by teammates.
 
-Start the local server in the README. With a local [Playwright](https://playwright.dev/) install, run:
+| Figure | Metric and precision | Years and screen | Inspected chip and purpose |
+| --- | --- | --- | --- |
+| [FP16/BF16 overview](figures/explorer-overview.png) | Compute per byte, dense FP16/BF16 | All years, included | H200. **T2/T6:** 63 variants and a fit of 1.13× per two years (n = 51). The H100/H200 ratios are 295.4 and 206.1 FLOP/byte. |
+| [Lowest float](figures/explorer-lowest.png) | Compute per byte, fastest reported float per chip | All years, included | H200, using FP8. **T5:** 109 variants and a fit of 1.67× (n = 87) on the same axes as FP16. Both format and sample membership change. |
+| [FP8 sensitivity](figures/explorer-precision.png) | Compute per byte, FP8 | All years, excluded | H200. **T5:** 12 plotted variants, n = 11 in the fit, 1.00× with interval 0.61–1.62×. With screened rows included, the estimate is 1.40× (n = 18). |
+| [Memory capacity](figures/explorer-capacity.png) | Capacity in GB, FP16/BF16 in chip details | 2022–2024, included | AMD MI325X. **T3:** 256 GB, 192 GB above the 64 GB median of 45 plotted variants. Capacity is independent of arithmetic precision. |
+| [Manufacturer spread](figures/explorer-manufacturers.png) | Compute per byte, dense FP16/BF16 | 2022–2024, included | AMD MI325X. **T7:** 32 variants across nine labeled manufacturers. NVIDIA has 15 and Biren has one. |
+
+For the report, use the overview at page width. Pair targeted crops of the two ratio plots if you need to
+show a precision change on one figure page. The capacity figure can illustrate lookup and details on demand
+with the ranking and inspected chip visible. Choose from these alongside the integrated team figures.
+
+### Browser rerun
+
+Start the server from the README. With a local [Playwright](https://playwright.dev/) install, run:
 
 ```sh
 RAMAGEDDON_PLAYWRIGHT=/path/to/node_modules/playwright \
@@ -42,8 +54,9 @@ RAMAGEDDON_FIGURES=/tmp/ramageddon-figures \
 node dashboard/tests/explorer.browser.cjs
 ```
 
-If Playwright is installed on Node's normal resolution path, omit `RAMAGEDDON_PLAYWRIGHT`. If Playwright's
-own Chromium is installed, omit `RAMAGEDDON_CHROME`. With no output directory, the script runs checks only.
-It tests CSV loading, keyboard and pointer selection, the metric and hardware filters, missing and excluded
-values, navigation, the empty state, a data-load error and touch interaction at a 390 px viewport. The capture
-also includes a mobile chart for review. Browser tools are optional and the dashboard needs only Python to run.
+Omit `RAMAGEDDON_PLAYWRIGHT` if Node can resolve the package, `RAMAGEDDON_CHROME` if Playwright's
+Chromium is installed, and `RAMAGEDDON_FIGURES` to run without captures. Desktop captures use a
+1,200 CSS px viewport and 2× pixel density. The script checks real CSV loading, keyboard and pointer
+selection, search, filters, fits, rankings, manufacturer spread, navigation, touch and data-load failure.
+
+See the [explorer audit](../../docs/audits/explorer.md) for rubric coverage, limitations and integration checks.

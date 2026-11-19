@@ -36,6 +36,26 @@ for tasks 5 and 6 come from the frozen data. Before recruiting, pilot all six on
 confirm the destination for task 3, both estimator settings, and the price interaction. Adjust prompts if
 a path has changed, then use the same prompts and starting states for all participants.
 
+## Optional follow-up for the final build
+
+If the Roofline panel is included, allow up to two extra minutes after the six original tasks.
+Use the same starting state for each participant. Close the guide, open Roofline with the default
+example pair at dense FP16/BF16, and set arithmetic intensity to 100 FLOP/byte.
+
+**Participant prompt.** “Use the example pair to investigate how arithmetic intensity affects how you
+would compare their theoretical performance. What do you notice as you move the slider? What would
+you need to know about an application before using this chart to make a claim about its performance?”
+
+**Moderator key.** A participant can compare at least two intensities and explain how the lower of
+the bandwidth and compute ceilings sets the displayed bound. For example, at 250 FLOP/byte the H100
+is limited by bandwidth and the H200 reaches its compute ceiling. At 1,000 FLOP/byte both reach the same
+ceiling. A workload claim requires its off-chip arithmetic intensity and actual performance evidence.
+Record whether the participant reads a theoretical ceiling as a benchmark or can explain the
+difference in their own words. Keep this follow-up separate from completion of the original tasks.
+
+If the guided questions are included, record during task 1 whether the participant finds and uses
+the optional guide before any hint. Keep the original prompt and record which evidence they cite.
+
 ## Record each session
 
 Give each task up to about two minutes. Record **independent**, **with help**, or **incomplete** and keep

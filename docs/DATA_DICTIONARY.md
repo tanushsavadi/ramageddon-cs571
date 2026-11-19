@@ -153,13 +153,14 @@ counting why a row is absent.
 | --- | --- |
 | `precision` | Default `tensor16`. Sets explorer/comparison compute precision and highlights a growth row. |
 | `metric` | Explorer only. `ratio` (default), `bandwidth`, `capacity`, `compute`. |
+| `explorerMode` | Explorer grouping, `time` (default) or `vendor`. Consumed by the explorer, presets and share links. |
 | `manufacturers` | `null` means all, `[]` means none, otherwise exact names. The empty string represents the unknown manufacturer. |
 | `segment` | `datacenter/other` (default), `consumer/workstation` or `all`. |
 | `dateRange` | `[fromYear, toYear]`, inclusive. `null` means open-ended on either side. |
 | `includeUncertain` | Defaults true to match D1. It controls the compute-ratio audit screen. |
 | `selectedChipIds` | Ordered list of selected stable IDs. Selection persists across filters and navigation. |
 | `actions.setHardware(patch)` | Supply changed fields. Treat current state and data as read-only. |
-| `actions.toggleChip(id)`, `clearSelection()`, `resetFilters()` | Change membership, clear the shortlist, or restore the default filters while keeping the shortlist. |
+| `actions.toggleChip(id)`, `clearSelection()`, `resetFilters()` | Change membership, clear the shortlist, or restore the default filters while keeping the shortlist and explorer grouping. |
 
 Each view exports `mount(container, { d3, data, actions })`. It builds its DOM once, handles local interaction
 inside the module and returns `update(state)` for hardware-driven renders. Explorer and growth get
@@ -174,6 +175,13 @@ defines `.panel`, `.note`, `.chart`, `.axis-label`, button/focus styles and colo
 should expose the same details as hover and names should be available in text. Use keyed D3 bindings for chips,
 model names for model options, and `segment` plus `month` for price points. The shared fixture is
 `/dashboard/?demo=1#comparison`. It uses the same loader and three real chips.
+
+A version 1 share link uses `ramView=1` and the existing tab hash. It restores hardware state before
+mounting the views. The link uses repeated `vendor` and ordered `chip` parameters, with
+`vendors=none` for a deliberately empty vendor filter. Unknown values fall back to defaults or are
+skipped. Links with no supported version follow ordinary navigation, including the demo fixture.
+Hardware filters can still change in the current session. Roofline precision, workload intensity and
+chip choices are local to the explanatory panel, as are growth, model and price controls to their views.
 
 `dashboard/trends.mjs` exposes the D1 paired and deduplicated sample through
 `pairedRows(accelerators, state, precision)`. `fitLogTrend(rows, valueOf)` returns a two-year `growth`

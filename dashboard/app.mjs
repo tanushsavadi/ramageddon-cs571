@@ -1,18 +1,18 @@
 import { loadData } from './data.mjs';
 import { createStore } from './state.mjs';
+import { DASHBOARD_VIEWS, dashboardView, mountShare, readSharedState } from './share.mjs';
 import { mountControls } from './controls.mjs';
 import { mount as mountExplorer } from './views/explorer.mjs';
+import { mountRoofline } from './views/roofline.mjs';
 import { mount as mountGrowth } from './views/growth.mjs';
 import { mount as mountComparison } from './views/comparison.mjs';
 import { mount as mountPrices } from './views/prices.mjs';
 
-const sections = ['hardware', 'comparison', 'prices'];
 const $ = id => document.getElementById(id);
 
 function navigate() {
-  const hash = location.hash.slice(1);
-  const view = sections.includes(hash) ? hash : 'hardware';
-  for (const id of sections) $(id).hidden = id !== view;
+  const view = dashboardView(location.hash);
+  for (const id of DASHBOARD_VIEWS) $(id).hidden = id !== view;
   for (const link of document.querySelectorAll('.navigation a')) {
     if (link.hash === `#${view}`) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -24,10 +24,19 @@ async function start() {
   const data = await loadData(d3);
   const demo = new URLSearchParams(location.search).get('demo') === '1';
   const { actions, getState, subscribe } = createStore(data.chipsById, demo);
+  const shared = readSharedState(location.search, data);
+  if (shared) actions.setHardware(shared);
   const hardware = { accelerators: data.accelerators, chipsById: data.chipsById };
   const comparison = { ...hardware, models: data.models, modelsByName: data.modelsByName, official: data.official };
   const updateControls = mountControls($('hardware-controls'), { d3, data: hardware, actions });
-  const updateExplorer = mountExplorer($('explorer-view'), { d3, data: hardware, actions });
+  const roofline = $('roofline');
+  const updateRoofline = mountRoofline(roofline, { d3, data: hardware });
+  function openRoofline() {
+    roofline.open = true;
+    roofline.scrollIntoView({ block: 'start' });
+    roofline.querySelector('summary').focus({ preventScroll: true });
+  }
+  const updateExplorer = mountExplorer($('explorer-view'), { d3, data: hardware, actions, openRoofline });
   const updateGrowth = mountGrowth($('growth-view'), { d3, data: hardware, actions });
   const updateComparison = mountComparison($('comparison'), { d3, data: comparison, actions });
   const updatePrices = mountPrices($('prices'), { d3, data: { prices: data.prices } });
@@ -39,6 +48,7 @@ async function start() {
     count.textContent = state.selectedChipIds.length;
     updateControls(state);
     updateExplorer(state);
+    updateRoofline(state);
     updateGrowth(state);
     updateComparison(state);
   }
@@ -47,6 +57,7 @@ async function start() {
   window.addEventListener('hashchange', navigate);
   $('dashboard').hidden = false;
   update(getState());
+  mountShare($('share-control'), { getState });
   $('load-status').hidden = true;
 }
 

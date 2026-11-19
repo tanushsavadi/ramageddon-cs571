@@ -6,6 +6,7 @@
   <title>RAMageddon · When Moore Met the Memory Wall</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./views/roofline.css">
   <script defer src="./vendor/d3.min.js"></script>
   <script type="module" src="./app.mjs"></script>
 </head>
@@ -26,12 +27,14 @@
       <a href="#hardware">Hardware trends</a>
       <a href="#comparison">Chip comparison <span id="selection-count" class="selection-count" hidden></span></a>
       <a href="#prices">RAM price context</a>
+      <div id="share-control" class="share-control" hidden></div>
     </nav>
     <p id="load-status" class="panel" role="status">Loading the November 4 data snapshot…</p>
     <div id="dashboard" hidden>
       <section id="hardware" class="view-stack" aria-label="Hardware trends">
         <div id="hardware-controls"></div>
         <section id="explorer-view" class="panel"></section>
+        <details id="roofline" class="panel roofline"></details>
         <section id="growth-view" class="panel"></section>
       </section>
       <section id="comparison" class="panel" hidden></section>

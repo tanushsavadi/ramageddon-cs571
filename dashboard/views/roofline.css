@@ -1,0 +1,58 @@
+.roofline > summary {
+  color: var(--accent-deep);
+  font-weight: 680;
+}
+.roofline > summary h2 { display: inline; font-size: 1.05rem; }
+.roofline-body { display: grid; gap: .62rem; padding-top: .85rem; }
+.roofline-body > .note { max-width: 100ch; }
+.roofline-controls { display: flex; flex-wrap: wrap; gap: .45rem .75rem; }
+.roofline-controls label { min-width: 0; max-width: 100%; }
+.roofline-controls select { min-width: 0; width: 100%; }
+.roofline-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 280px);
+  align-items: start;
+  gap: 1.15rem;
+}
+.roofline-plot { min-width: 0; padding-top: .3rem; }
+.roofline-guide { stroke: #64748b; stroke-dasharray: 3 3; }
+.roofline-intensity {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .25rem .5rem;
+  align-items: center;
+  font-size: .84rem;
+  font-weight: 650;
+  margin-top: .35rem;
+}
+.roofline-intensity input { grid-column: 1 / -1; width: 100%; margin: 0; min-height: 32px; accent-color: var(--accent); }
+.roofline-intensity strong { white-space: nowrap; }
+.roofline-values { display: grid; gap: .5rem; padding-top: .3rem; }
+.roofline-value { padding: .65rem .75rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.roofline-value h3 { display: flex; align-items: baseline; gap: .42rem; font-size: .88rem; }
+.roofline-value h3::before {
+  content: ''; flex: 0 0 .54rem; height: .54rem;
+  background: var(--chip-color); border-radius: 50%;
+}
+.roofline-value[data-symbol="square"] h3::before { border-radius: 0; }
+.roofline-ceiling { margin-top: .25rem; font-size: 1.24rem; font-weight: 720; font-variant-numeric: tabular-nums; }
+.roofline-limit { font-size: .83rem; font-weight: 620; }
+.roofline-spec, .roofline-screen { margin-top: .3rem; }
+.roofline-empty { padding: .85rem; background: var(--paper); border-radius: 8px; }
+.roofline-key { margin-top: .45rem; display: flex; flex-wrap: wrap; gap: .2rem .85rem; }
+.roofline-method { border-top: 1px solid var(--line); padding-top: .55rem; }
+@media (max-width: 740px) {
+  .roofline-grid { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+}
+@media (max-width: 500px) {
+  .roofline-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .roofline-intensity { font-size: .8rem; }
+}
+.roofline-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

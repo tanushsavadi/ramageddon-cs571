@@ -24,7 +24,8 @@ generation and month, with 0% marking no year-over-year change.
 We chose a static HTML/CSS/JavaScript app. D3 binds CSV observations to SVG marks with stable keys and draws
 scales and axes. A small shared state lets the scatter and growth view use the same hardware filters and lets
 chip selection travel to the comparison view. Prices and model storage settings remain local to their views.
-Details on hover and keyboard focus support exact lookup. Name search also reaches rows outside the scatter. The explorer’s mode, search and rankings are local to its view.
+Details on hover and keyboard focus support exact lookup. Name search also reaches rows outside the scatter.
+Search and rankings are local to the explorer. Its grouping lives in state for presets and shared URLs.
 
 ## What the data can support
 

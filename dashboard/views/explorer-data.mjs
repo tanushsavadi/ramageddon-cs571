@@ -1,6 +1,8 @@
 import { inYearRange, matchesHardware, PRECISIONS } from '../state.mjs';
 import { fitLogTrend, pairedRows } from '../trends.mjs';
 
+export const BANDWIDTH_EXAMPLE_IDS = Object.freeze(['nvidia-h100-sxm5-80gb', 'nvidia-h200-sxm']);
+
 export function metricValue(chip, metric, precision) {
   if (excludedForMetric(chip, metric)) return null;
   const fields = PRECISIONS[precision];

@@ -176,7 +176,21 @@ async function verifyRoofline(browser) {
   assert.equal(await slider.getAttribute('aria-valuetext'), '250 FLOP/byte');
   assert.deepEqual(await ceiling(), ['837.5 TFLOP/s', '989.5 TFLOP/s']);
   assert.deepEqual(await limits(), ['Bandwidth-limited', 'Compute-limited']);
-  assert.match(await panel.getByRole('status').textContent(), /H100.*837\.5.*Bandwidth-limited.*H200.*989\.5.*Compute-limited/);
+  const status = panel.getByRole('status');
+  await status.getByText(/250 FLOP\/byte.*H100.*837\.5.*Bandwidth-limited.*H200.*989\.5.*Compute-limited/).waitFor();
+  await second.selectOption('');
+  assert.deepEqual(await ceiling(), ['837.5 TFLOP/s']);
+  assert.match(await status.textContent(), /250 FLOP\/byte.*H100.*837\.5/);
+  assert.doesNotMatch(await status.textContent(), /H200/);
+  await precision.selectOption('fp4');
+  assert.deepEqual(await limits(), ['No reported compute peak at this precision.']);
+  const accessibilityTree = await panel.ariaSnapshot();
+  assert.match(accessibilityTree, /status: FP4 at 250 FLOP\/byte\. NVIDIA H100 SXM5 80GB, No reported compute peak/);
+  const announcement = accessibilityTree.split('\n').find(line => line.includes('- status:'));
+  assert.doesNotMatch(announcement, /H200|837\.5|989\.5/);
+  await capture(panel, 'roofline-fp4-unavailable');
+  await precision.selectOption('tensor16');
+  await second.selectOption(h200);
   const tickPositions = await panel.locator('svg').evaluate(svg => [...svg.querySelectorAll(':scope > g')]
     .slice(0, 2).map((axis, index) => [...axis.querySelectorAll('.tick')]
       .map(node => node.transform.baseVal.getItem(0).matrix[index ? 'f' : 'e'])));
@@ -187,8 +201,25 @@ async function verifyRoofline(browser) {
   }
   await slider.blur();
   await capture(panel, 'roofline-250-desktop');
-  for (let step = 0; step < 6; step++) await slider.press('ArrowRight');
-  assert.equal(await slider.getAttribute('aria-valuetext'), '1,000 FLOP/byte');
+  await page.evaluate(() => {
+    const status = document.querySelector('#roofline [role="status"]');
+    window.rooflineAnnouncements = [];
+    new MutationObserver(() => {
+      if (status.textContent) window.rooflineAnnouncements.push(status.textContent);
+    }).observe(status, { childList: true });
+  });
+  // A drag or key-repeat can emit several events before the announcement timer settles.
+  await slider.evaluate(input => {
+    for (const index of [25, 26, 27]) {
+      input.value = index;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
+  await status.getByText(/500 FLOP\/byte/).waitFor();
+  assert.equal(await page.evaluate(() => window.rooflineAnnouncements.length), 1);
+  await slider.press('End');
+  assert.equal(await slider.getAttribute('aria-valuetext'), '10,000 FLOP/byte');
   assert.deepEqual(await ceiling(), ['989.5 TFLOP/s', '989.5 TFLOP/s']);
   assert.deepEqual(await limits(), ['Compute-limited', 'Compute-limited']);
 
@@ -213,9 +244,11 @@ async function verifyRoofline(browser) {
   assert.match(await panel.innerText(), /Screened compute specification/);
   await page.getByRole('checkbox', { name: 'Include screened rows' }).uncheck();
   assert.match((await limits())[1], /Screened chip hidden/);
+  assert.match(await status.textContent(), /Gaudi2, Screened chip hidden/);
   await page.getByRole('button', { name: 'Remove Intel Habana Gaudi2' }).click();
   assert.equal(await second.inputValue(), '');
   assert.equal(await panel.locator('.roofline-value').count(), 1);
+  assert.doesNotMatch(await status.textContent(), /Gaudi2/);
   assert.deepEqual(faults, []);
   await page.close();
 }

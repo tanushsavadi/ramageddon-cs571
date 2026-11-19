@@ -13,7 +13,7 @@ fit and an approximate 95% band for its mean.
 metric, and narrow the sample by year, manufacturer, segment, or screening status. They can search by
 name or inspect points with a pointer, keyboard, or touch. Inspection shows exact specifications and
 labels one release on the plot. Chip selections stay in the shortlist across filters. The comparison
-route receives their IDs for chip comparison and model-weight estimation (T1/T4).
+route already receives their IDs. The comparison and model-weight views are planned for that route (T1/T4).
 
 **Q4 — Design rationale and fit to D1.** Position on a common scale makes changes between releases
 easy to compare (T2/T6). We show the fit size separately from the plotted count because the fit

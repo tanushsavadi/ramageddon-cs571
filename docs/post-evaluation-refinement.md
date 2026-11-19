@@ -3,10 +3,9 @@
 D1 defined the planner and analyst tasks. The first working prototype mapped them to a positional
 scatterplot, filtered rankings, vendor dot-and-range summaries and exact chip details. Guided
 questions, a persistent shortlist, share links and Roofline made it possible to follow a result
-from the chart into a comparison. The independent evaluator ran ten tasks on `357e7cf`, captured
-screenshots, inspected keyboard and accessibility behavior, and then checked the records and course
-rationale. The original report and its captures remain in the evaluation folder. It was a
-single-evaluator heuristic pass with simulated personas. Human participant sessions are pending.
+from the chart into a comparison. The heuristic walkthrough followed ten tasks on `357e7cf` with
+simulated personas. It covered screenshots, keyboard and accessibility behavior, data records and
+course rationale. Human participant sessions are pending.
 [Original prototype design](exploration-iteration.md) · [Human evaluation protocol](user-evaluation.md)
 
 | Finding | Decision |
@@ -53,8 +52,7 @@ match the baseline.
 | --- | --- | --- |
 | MTIA v2 and 2022–2024 ranking | [Original data and inspector](exploration-figures/mtia-v2-before.png) | [Corrected data and inspector](exploration-figures/mtia-v2-after.png) |
 | Analytical context | [Pre-correction Explorer at 357e7cf](https://github.com/tanushsavadi/ramageddon-cs571/blob/357e7cf/deliverables/d2/figures/explorer-overview.png) | [Fixed precision context](../deliverables/d2/figures/explorer-overview.png) · [FP8 guide](exploration-figures/guided-fp8-desktop.png) · [Laptop entry](exploration-figures/laptop-overview.png) |
-| Roofline | The independent report includes the original stale status in its transcript. | [FP4 unavailable](exploration-figures/roofline-fp4-unavailable.png) · [250 desktop](exploration-figures/roofline-250-desktop.png) · [250 mobile](exploration-figures/roofline-250-mobile.png) |
+| Roofline | The previous status kept announcing both numerical ceilings after selecting one chip and FP4. | [FP4 unavailable](exploration-figures/roofline-fp4-unavailable.png) · [250 desktop](exploration-figures/roofline-250-desktop.png) · [250 mobile](exploration-figures/roofline-250-mobile.png) |
 
-The prototype workstream needs no additional feature for D2. Before assembling the submission,
-coordinate the r2 merge, repeat the linked checks on the teammate views and verify the PDF's
-page limits and figure readability. Run the human protocol after those interactions stabilize.
+Before assembling the D2 submission, run the [team integration checklist](task-data-traceability.md#team-integration-checklist)
+and verify the PDF's page limits and figure readability. Pilot the human protocol after those interactions stabilize.

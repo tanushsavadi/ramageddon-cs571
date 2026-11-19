@@ -1,6 +1,7 @@
 # Dataset r2 handoff for Gaurang and Aarya
 
-Use the shared data from `fix/post-evaluation-refinement` for integration checks. Keep existing
+Use the shared `2026-11-04-r2` data on `origin/main` once PR #10 lands. Check `data/processed/SNAPSHOT.txt`
+before running integration checks. Keep existing
 chip IDs, precision and segment keys, state actions, CSV filenames and numeric units. The loader
 still returns numbers or null. It preserves the historical `uncertain_compute` flag with or without
 a corrected peak. `spec_revision_note` is additive and supplies context for affected cards.
@@ -26,7 +27,6 @@ training hardware joins have stayed the same. Recheck exact configuration links,
 exact divisibility, keyboard lookup, a fresh shortlist URL and estimator calculations on r2.
 [Storage and comparison examples](../audits/hardware-revision-2.md#weights-and-roofline)
 
-No teammate-owned view files changed in this PR. If a view hardcodes an expectation or derives the
-screen directly from corrected compute columns, update it on its feature branch. Recheck the assembled
-D2 figure captions and user-task answer key on one integration commit. Confirm the handoff in the
-PR before merging the shared data revision.
+If a view hardcodes an expectation or derives the screen directly from corrected compute columns,
+update it on its feature branch. Recheck the assembled D2 figure captions and user-task answer key
+on one integration commit using the [team checklist](../task-data-traceability.md#team-integration-checklist).

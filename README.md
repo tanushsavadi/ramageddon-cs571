@@ -30,7 +30,8 @@ Open [the local dashboard](http://127.0.0.1:8765/dashboard/). The server lets th
 modules and CSV files. D3 7.9.0 is bundled with its ISC license so the dashboard runs without npm or an internet
 connection. The app reads processed CSVs built from the November 4 snapshot with the r2 correction ledger.
 
-For module development, start from `origin/main`. The [comparison fixture](http://127.0.0.1:8765/dashboard/?demo=1#comparison)
+For module development, start from `origin/main` and check that `data/processed/SNAPSHOT.txt` shows
+`2026-11-04-r2`. The [comparison fixture](http://127.0.0.1:8765/dashboard/?demo=1#comparison)
 preselects three real chip IDs. [Hardware trends](http://127.0.0.1:8765/dashboard/#hardware) exercises the hardware
 controls, and [RAM price context](http://127.0.0.1:8765/dashboard/#prices) opens the independent price view.
 
@@ -42,8 +43,9 @@ Use Node 22 or later to run the checks. See the [data and component contract](do
 the [design and schedule](docs/project-direction.md), and the handoffs for
 [Gaurang](docs/team-handoff/gaurang.md) and [Aarya](docs/team-handoff/aarya.md).
 
-The Explorer and Roofline are usable in the prototype. The growth, comparison
-and price routes provide development placeholders. See the [explorer figures and browser checks](deliverables/d2/explorer.md).
+Explorer, guided questions, Roofline and sharing are usable in the prototype. The growth, chip comparison,
+model weights and price workstreams are in progress. See the [explorer figures and browser checks](deliverables/d2/explorer.md)
+and the [team integration checklist](docs/task-data-traceability.md#team-integration-checklist).
 
 ## Data sources
 
@@ -51,7 +53,7 @@ and price routes provide development placeholders. See the [explorer figures and
 | --- | --- | --- |
 | [Epoch AI, Machine Learning Hardware](https://epoch.ai/data/machine-learning-hardware) | core: chip specs, release dates, FLOP/s by format, bandwidth, capacity | CC BY 4.0 |
 | [Epoch AI, Notable AI Models](https://epoch.ai/data/ai-models) | supporting: parameter counts → weight sizes | CC BY 4.0 |
-| [MemRadar](https://memradar.com/data/) | secondary: DDR4/DDR5 retail prices and matched-product year-over-year index | free with attribution |
+| [MemRadar](https://memradar.com/data/) | secondary: DDR4/DDR5 US retail listings and matched-product year-over-year index | attribution required. See [redistribution notes](docs/SOURCES.md#public-redistribution). |
 | NVIDIA product pages and V100 datasheet | verification of Epoch's values (`data/manual/nvidia_official_specs.csv`) | facts quoted with URL |
 
 Full list, rejected sources and attribution text: `docs/SOURCES.md`. Column definitions: `docs/DATA_DICTIONARY.md`.

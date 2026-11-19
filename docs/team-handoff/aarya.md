@@ -1,4 +1,4 @@
-# Claude Code handoff · Aarya Doshi
+# Team handoff · Aarya Doshi
 
 Implement the chip comparison and model-weight estimator for RAMageddon, the UMass Amherst COMPSCI 571
 project by Tanush Savadi, Gaurang Patil and Aarya Doshi. Deliverable 2 is due Nov 24 at 11:59 PM ET and the
@@ -6,19 +6,20 @@ live demo is Dec 8. The dashboard asks how peak AI accelerator compute and memor
 at different numerical precisions. The ML infrastructure planner uses your view to compare a shortlist at a
 workload-relevant precision and check what model weights would fit. The semiconductor analyst uses other views.
 
-See the [r2 handoff](post-evaluation.md) for configuration, bandwidth and weights checks.
+Verify `data/processed/SNAPSHOT.txt` reads `2026-11-04-r2`. See the [r2 handoff](post-evaluation.md)
+for configuration, bandwidth and weights checks.
 
 ## Start from the shared foundation
 
 Clone `https://github.com/tanushsavadi/ramageddon-cs571.git` or update a clean checkout. Fetch `origin`
-and branch from `origin/main` as `feat/chip-model-comparison`. If that branch exists, inspect its history and
-resume it. Own [#6](https://github.com/tanushsavadi/ramageddon-cs571/issues/6) and
+and branch from the r2 `origin/main` as `feat/chip-model-comparison`. If that branch exists, inspect its history,
+resume it and bring in the updated `origin/main`. Own [#6](https://github.com/tanushsavadi/ramageddon-cs571/issues/6) and
 [#7](https://github.com/tanushsavadi/ramageddon-cs571/issues/7), plus the report assembly part of
 [#2](https://github.com/tanushsavadi/ramageddon-cs571/issues/2).
 
 From the root run `python3 -m http.server 8765 --bind 127.0.0.1`. Open
 `http://127.0.0.1:8765/dashboard/?demo=1#comparison`. The fixture preselects real H100 SXM5 80GB,
-H200 SXM and B200 IDs and works before the explorer is merged. The normal route without the query has an
+H200 SXM and B200 IDs. The normal route without the query has an
 empty selection. Use `#hardware` to change the arithmetic precision. Run `node --test dashboard/tests/*.test.mjs`
 with Node 22+. D3 7.9.0 is bundled.
 

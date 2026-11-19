@@ -43,7 +43,8 @@ The one-page Gradescope assignment requires one team PDF, up to two pages of tex
 tagged by question. A URL is optional. If something is unfinished, use an explicitly labeled sketch or mockup
 and describe the planned interaction in its caption.
 
-Use the same integrated Git commit and the same corrected data revision for all captures. Start the local server from the README
+Run the [team integration checklist](../../docs/task-data-traceability.md#team-integration-checklist).
+Use the same integrated Git commit and `2026-11-04-r2` data revision for all captures. Start the local server from the README
 and use a desktop viewport around 1440 × 960 at 100% zoom. Reload without the demo query for the overview.
 For the linked state, record the precision, manufacturer, year range and selected stable IDs in the caption or
 source note. For comparison, use the demo shortlist and choose DeepSeek-V3 with 16-bit and 8-bit storage.

@@ -6,6 +6,7 @@
   <title>RAMageddon · When Moore Met the Memory Wall</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./views/roofline.css">
   <script defer src="./vendor/d3.min.js"></script>
   <script type="module" src="./app.mjs"></script>
 </head>
@@ -32,6 +33,7 @@
       <section id="hardware" class="view-stack" aria-label="Hardware trends">
         <div id="hardware-controls"></div>
         <section id="explorer-view" class="panel"></section>
+        <details id="roofline" class="panel roofline"></details>
         <section id="growth-view" class="panel"></section>
       </section>
       <section id="comparison" class="panel" hidden></section>

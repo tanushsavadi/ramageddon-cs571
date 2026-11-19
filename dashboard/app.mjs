@@ -2,6 +2,7 @@ import { loadData } from './data.mjs';
 import { createStore } from './state.mjs';
 import { mountControls } from './controls.mjs';
 import { mount as mountExplorer } from './views/explorer.mjs';
+import { mountRoofline } from './views/roofline.mjs';
 import { mount as mountGrowth } from './views/growth.mjs';
 import { mount as mountComparison } from './views/comparison.mjs';
 import { mount as mountPrices } from './views/prices.mjs';
@@ -28,6 +29,7 @@ async function start() {
   const comparison = { ...hardware, models: data.models, modelsByName: data.modelsByName, official: data.official };
   const updateControls = mountControls($('hardware-controls'), { d3, data: hardware, actions });
   const updateExplorer = mountExplorer($('explorer-view'), { d3, data: hardware, actions });
+  const updateRoofline = mountRoofline($('roofline'), { d3, data: hardware });
   const updateGrowth = mountGrowth($('growth-view'), { d3, data: hardware, actions });
   const updateComparison = mountComparison($('comparison'), { d3, data: comparison, actions });
   const updatePrices = mountPrices($('prices'), { d3, data: { prices: data.prices } });
@@ -39,6 +41,7 @@ async function start() {
     count.textContent = state.selectedChipIds.length;
     updateControls(state);
     updateExplorer(state);
+    updateRoofline(state);
     updateGrowth(state);
     updateComparison(state);
   }

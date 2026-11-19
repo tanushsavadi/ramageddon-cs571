@@ -95,3 +95,89 @@ Rubin appears twice because NVIDIA lists two per-GPU bandwidths (19.2 TB/s for N
 
 - `audit_growth_sample.csv`: for each chip, whether it is in each growth-rate specification (see `docs/audits/growth_rates.md`).
 - `audit_dram_level_vs_matched.csv`: level-based vs matched year-over-year change by month (see `docs/audits/ddr5_price_audit.md`).
+
+## Dashboard contract
+
+`dashboard/data.mjs` loads six files from the repository root. Parsed rows retain their CSV column names.
+Numeric fields become numbers, blank cells become `null`, and `exclude_bandwidth` and `low_n_flag` become
+booleans. Use positive numeric values on logarithmic scales. The browser fetches the existing files and
+does no preprocessing or source refresh.
+
+| File | Key and fields used by the dashboard |
+| --- | --- |
+| `data/processed/accelerators.csv` | Stable `chip_id` from the frozen source, `name`, `manufacturer`, `type`, `segment`, `release_date` (ISO) plus `releaseDate` (UTC Date), `release_year` (month-resolution decimal year), `memory_gb`, `bandwidth_tbps`, `formats_available`, `lowest_float_format`, compute and ratio columns below, `datasheet`, `spec_flag`, `exclude_bandwidth`. |
+| `data/processed/models.csv` | Unique `model` name in this snapshot, `organization`, `publication_date`, `publication_year`, `parameters` (count), `confidence`, `open_weights`, and `weights_gb_16bit`, `weights_gb_8bit`, `weights_gb_4bit` for validation. |
+| `data/processed/dram_matched_yoy.csv` | `segment` + `month`, `median_yoy_pct` in percentage points relative to 0% change, `pairs` (matched products), `low_n_flag`. The loader returns DDR4/DDR5 only, sorted by month, and adds `monthDate` (UTC first day). |
+| `data/processed/nvidia_official_ratios.csv` | `spec_id`, `chip`, `configuration`, `epoch_hardware_name`, `bandwidth_tbps`, `fpb_fp16_dense`, `fpb_fp8_dense`, `fpb_fp4_dense`, `lowest_float_format`, `fpb_lowest_float_dense`, `source_url`. |
+| `data/manual/nvidia_official_specs.csv` | Joined by `spec_id`. Adds `accessed_utc`, `fp16_bf16_dense_tflops`, `fp8_dense_tflops`, `fp4_dense_tflops`, `memory_gb`, `fp16_basis`, `fp8_basis`, `fp4_basis`, `bandwidth_basis`, `memory_basis`, `notes`. |
+| `data/manual/spec_flags.csv` | `hardware_name`, `flag`, `action`, `reason`. Exact name lookup attaches `bandwidth_note`. |
+
+Manufacturers are NVIDIA, Huawei, Google, AMD, Cambricon, Kunlunxin Baidu, Intel, Meta, Amazon AWS, Microsoft,
+MetaX, Iluvatar CoreX, National University of Defense Technology, Moore Threads (Tencent), Sunway, Biren, Tesla,
+Hygon, Alibaba, PEZY and OpenAI, plus one blank. Chip types are GPU, TPU, NPU, XPU-R, GPGPU, Other, XPU, ASIC,
+LPU, Hybrid CPU and DCU (GPGPU), plus blanks. Segment values are `datacenter/other` and `consumer/workstation`.
+
+| Precision ID | Compute in TFLOP/s | Ratio in FLOP/byte |
+| --- | --- | --- |
+| `fp32` | `fp32_tflops` | `fpb_fp32` |
+| `tensor16` | `tensor16_tflops` | `fpb_tensor16` |
+| `fp8` | `fp8_tflops` | `fpb_fp8` |
+| `fp4` | `fp4_tflops` | `fpb_fp4` |
+| `lowest` | `lowest_float_tflops` | `fpb_lowest_float` |
+
+The `lowest` option takes the maximum reported floating-point throughput in the cleaner. Its
+`lowest_float_format` can differ by chip and includes conventional FP16 as well as tensor FP16/BF16.
+Ratio is TFLOP/s ÷ TB/s. Both use decimal tera units. Both model size and chip capacity use decimal GB
+(10⁹ bytes). The weights estimate is independent of the hardware arithmetic precision.
+
+`uncertain_compute` is the frozen audit screen. It marks a non-NVIDIA row when both FP8 and tensor16 rates are
+positive and their ratio differs from 2 by at least 0.05. It identifies eight dated rows and leaves the original values
+intact. A flagged ratio can be valid. A row without a flag has no guarantee of verification. For individual official
+evidence, `official_configs` lists records with an exact `epoch_hardware_name` join. The independent `rubin_hgx`
+configuration lacks that key and is available through the comparison view's `official` list. Keep its provenance
+when presenting it beside `rubin_nvl72`. Do not collapse conflicting configurations into a single number.
+
+`exclude_bandwidth` always excludes the row from off-chip bandwidth and ratio plots or fits. Other attributes
+can remain eligible. On-chip-only capacity is unsuitable for estimating weights in off-chip accelerator memory.
+A chip without a release date stays available by ID for lookup and is ineligible for time plots and fits. The snapshot
+does not provide a general verified-shipment flag.
+
+### State and view modules
+
+`dashboard/state.mjs` exports `PRECISIONS`, `METRICS`, `SEGMENTS`, `matchesHardware(chip, state)` and
+`inYearRange(chip, state.dateRange)`. The first predicate handles manufacturers, segment and the uncertainty toggle.
+The second handles inclusive calendar years and returns false for absent dates. Keep these checks separate when
+counting why a row is absent.
+
+| State or action | Meaning |
+| --- | --- |
+| `precision` | Default `tensor16`. Sets explorer/comparison compute precision and highlights a growth row. |
+| `metric` | Explorer only. `ratio` (default), `bandwidth`, `capacity`, `compute`. |
+| `manufacturers` | `null` means all, `[]` means none, otherwise exact names. The empty string represents the unknown manufacturer. |
+| `segment` | `datacenter/other` (default), `consumer/workstation` or `all`. |
+| `dateRange` | `[fromYear, toYear]`, inclusive. `null` means open-ended on either side. |
+| `includeUncertain` | Defaults true to match D1. It controls the compute-ratio audit screen. |
+| `selectedChipIds` | Ordered list of selected stable IDs. Selection persists across filters and navigation. |
+| `actions.setHardware(patch)` | Supply changed fields. Treat current state and data as read-only. |
+| `actions.toggleChip(id)`, `clearSelection()`, `resetFilters()` | Change membership, clear the shortlist, or restore the default filters while keeping the shortlist. |
+
+Each view exports `mount(container, { d3, data, actions })`. It builds its DOM once, handles local interaction
+inside the module and returns `update(state)` for hardware-driven renders. Explorer and growth get
+`data.accelerators` and `data.chipsById` (`Map`). Comparison additionally gets `data.models`,
+`data.modelsByName` (`Map`) and `data.official`. `prices.mjs` receives `{ d3, data: { prices } }`;
+it renders on mount or via an optional zero-argument callback and receives no hardware state or actions.
+Containers may initially be hidden. Use a responsive SVG viewBox or react to width changes with ResizeObserver.
+
+Each view owns its container. Scope new CSS to that container or load a view-specific stylesheet from the
+module so teammates can work without editing `index.html`, `styles.css` or `app.mjs`. The shared CSS
+defines `.panel`, `.note`, `.chart`, `.axis-label`, button/focus styles and color variables. Keyboard focus
+should expose the same details as hover and names should be available in text. Use keyed D3 bindings for chips,
+model names for model options, and `segment` plus `month` for price points. The shared fixture is
+`/dashboard/?demo=1#comparison`. It uses the same loader and three real chips.
+
+`dashboard/trends.mjs` exposes the D1 paired and deduplicated sample through
+`pairedRows(accelerators, state, precision)`. `fitLogTrend(rows, valueOf)` returns a two-year `growth`
+factor, an approximate 95% `interval`, `n`, the decimal-year `span` and `meanAt(decimalYear)`
+for the fitted line and mean confidence band. It returns `null` for insufficient data or constant dates.
+Reuse the same paired rows for compute, bandwidth and ratio fits. Shared-precision samples are a growth
+view responsibility.

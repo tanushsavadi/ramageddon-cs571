@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { snapshot } from './snapshot.mjs';
+import { createStore, inYearRange, matchesHardware } from '../state.mjs';
+
+test('frozen dashboard tables retain their IDs, missing values and source flags', async () => {
+  const data = await snapshot();
+  assert.equal(data.chipsById.size, 183);
+  assert.equal(data.accelerators.filter(row => !row.releaseDate).length, 18);
+  assert.equal(data.accelerators.filter(row => row.exclude_bandwidth).length, 4);
+  assert.equal(data.accelerators.filter(row => row.uncertain_compute && row.releaseDate).length, 8);
+  const groq = data.chipsById.get('groqchip-lpu-v1');
+  assert.equal(groq.exclude_bandwidth, true);
+  assert.match(groq.bandwidth_note, /SRAM/);
+  const rubin = data.chipsById.get('nvidia-vr200-vera-rubin');
+  assert.equal(rubin.fp32_tflops, null);
+  assert.equal(rubin.releaseDate.toISOString(), '2026-09-30T00:00:00.000Z');
+  assert.equal(rubin.official_configs[0].bandwidth_tbps, 19.2);
+  assert.equal(data.official.find(row => row.spec_id === 'rubin_hgx').bandwidth_tbps, 22);
+  assert.equal(data.modelsByName.size, 1092);
+  assert.equal(data.modelsByName.get('DeepSeek-V3').parameters, 671e9);
+  assert.equal(data.modelsByName.get('Gemini 4 Carbon').parameters, null);
+  assert.equal(data.prices.length, 50);
+  const october = data.prices.find(row => row.segment === 'ddr5' && row.month === '2026-10');
+  assert.deepEqual([october.median_yoy_pct, october.pairs, october.low_n_flag], [322.79, 61, false]);
+});
+
+test('shared state preserves real chip selections when filters change or reset', async () => {
+  const data = await snapshot();
+  const store = createStore(data.chipsById, true);
+  const id = 'nvidia-h100-sxm5-80gb';
+  const chip = data.chipsById.get(id);
+  const history = [];
+  const unsubscribe = store.subscribe(state => history.push(state));
+  assert.ok(store.getState().selectedChipIds.includes(id));
+  store.actions.setHardware({ precision: 'fp4', manufacturers: [] });
+  assert.equal(matchesHardware(chip, store.getState()), false);
+  assert.ok(store.getState().selectedChipIds.includes(id));
+  store.actions.resetFilters();
+  assert.equal(matchesHardware(chip, store.getState()), true);
+  assert.ok(inYearRange(chip, [2022, 2022]));
+  assert.ok(!inYearRange(chip, [2023, null]));
+  assert.equal(store.getState().precision, 'tensor16');
+  assert.ok(store.getState().selectedChipIds.includes(id));
+  store.actions.toggleChip(id);
+  store.actions.toggleChip('invalid-id');
+  assert.ok(!store.getState().selectedChipIds.includes(id));
+  assert.equal(history.length, 3);
+  unsubscribe();
+  store.actions.clearSelection();
+  assert.deepEqual(store.getState().selectedChipIds, []);
+  assert.equal(history.length, 3);
+});

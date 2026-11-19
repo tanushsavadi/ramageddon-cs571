@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAMageddon · When Moore Met the Memory Wall</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./vendor/d3.min.js"></script>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="#hardware">RAMageddon</a>
+      <span class="course">UMass Amherst · COMPSCI 571</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <p class="eyebrow">When Moore Met the Memory Wall</p>
+      <h1>Has compute outpaced memory bandwidth?</h1>
+      <p>Explore peak AI accelerator specifications over time and see how the answer changes with numerical precision.</p>
+    </div>
+    <nav class="navigation" aria-label="Dashboard views">
+      <a href="#hardware">Hardware trends</a>
+      <a href="#comparison">Chip comparison <span id="selection-count" class="selection-count" hidden></span></a>
+      <a href="#prices">RAM price context</a>
+    </nav>
+    <p id="load-status" class="panel" role="status">Loading the November 4 data snapshot…</p>
+    <div id="dashboard" hidden>
+      <section id="hardware" class="view-stack" aria-label="Hardware trends">
+        <div id="hardware-controls"></div>
+        <section id="explorer-view" class="panel"></section>
+        <section id="growth-view" class="panel"></section>
+      </section>
+      <section id="comparison" class="panel" hidden></section>
+      <section id="prices" class="panel" hidden></section>
+    </div>
+    <noscript>Enable JavaScript to view the dashboard.</noscript>
+    <footer>
+      <span>Data snapshot · November 4, 2026</span>
+      <a href="../docs/SOURCES.md">Sources and attribution</a>
+    </footer>
+  </main>
+</body>
+</html>

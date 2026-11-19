@@ -1,0 +1,57 @@
+import { loadData } from './data.mjs';
+import { createStore } from './state.mjs';
+import { mountControls } from './controls.mjs';
+import { mount as mountExplorer } from './views/explorer.mjs';
+import { mount as mountGrowth } from './views/growth.mjs';
+import { mount as mountComparison } from './views/comparison.mjs';
+import { mount as mountPrices } from './views/prices.mjs';
+
+const sections = ['hardware', 'comparison', 'prices'];
+const $ = id => document.getElementById(id);
+
+function navigate() {
+  const hash = location.hash.slice(1);
+  const view = sections.includes(hash) ? hash : 'hardware';
+  for (const id of sections) $(id).hidden = id !== view;
+  for (const link of document.querySelectorAll('.navigation a')) {
+    if (link.hash === `#${view}`) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+async function start() {
+  const d3 = globalThis.d3;
+  const data = await loadData(d3);
+  const demo = new URLSearchParams(location.search).get('demo') === '1';
+  const { actions, getState, subscribe } = createStore(data.chipsById, demo);
+  const hardware = { accelerators: data.accelerators, chipsById: data.chipsById };
+  const comparison = { ...hardware, models: data.models, modelsByName: data.modelsByName, official: data.official };
+  const updateControls = mountControls($('hardware-controls'), { d3, data: hardware, actions });
+  const updateExplorer = mountExplorer($('explorer-view'), { d3, data: hardware, actions });
+  const updateGrowth = mountGrowth($('growth-view'), { d3, data: hardware, actions });
+  const updateComparison = mountComparison($('comparison'), { d3, data: comparison, actions });
+  const updatePrices = mountPrices($('prices'), { d3, data: { prices: data.prices } });
+  updatePrices?.();
+
+  const count = $('selection-count');
+  function update(state) {
+    count.hidden = !state.selectedChipIds.length;
+    count.textContent = state.selectedChipIds.length;
+    updateControls(state);
+    updateExplorer(state);
+    updateGrowth(state);
+    updateComparison(state);
+  }
+  subscribe(update);
+  navigate();
+  window.addEventListener('hashchange', navigate);
+  $('dashboard').hidden = false;
+  update(getState());
+  $('load-status').hidden = true;
+}
+
+start().catch(error => {
+  console.error(error);
+  $('dashboard').hidden = true;
+  $('load-status').textContent = 'The dashboard could not load its data. Serve the repository root and reload this page.';
+});

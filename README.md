@@ -5,7 +5,7 @@ COMPSCI 571 (Fall 2026) semester visualization project by Tanush Savadi, Gaurang
 **Question.** Has AI accelerator compute improved faster than memory bandwidth, and does the answer change with numerical
 precision (FP32, dense FP16/BF16, FP8, FP4)? A secondary view looks at the 2025–26 rise in consumer DDR4/DDR5 prices.
 
-**Preliminary finding.** At the lowest floating-point precision each chip supports, peak FLOP/s per byte of memory
+**Preliminary finding.** Using each chip’s highest-throughput reported floating-point format, peak FLOP/s per byte of memory
 bandwidth grew about 1.67× per two years (2012–2026, 87 datacenter chips). At a fixed precision it barely moved: FP32
 0.98×, dense FP16/BF16 1.13×. These are theoretical peak specifications. A higher ratio does not by itself show that a given
 workload is memory-bound (see the roofline caveat in the report). Details: `docs/audits/growth_rates.md`.
@@ -41,6 +41,9 @@ node --test dashboard/tests/*.test.mjs
 Use Node 22 or later to run the checks. See the [data and component contract](docs/DATA_DICTIONARY.md#dashboard-contract),
 the [design and schedule](docs/project-direction.md), and the handoffs for
 [Gaurang](docs/team-handoff/gaurang.md) and [Aarya](docs/team-handoff/aarya.md).
+
+On the hardware explorer branch, the scatterplot and chip selection are usable. The growth, comparison
+and price routes provide development placeholders. See the [explorer figures and browser checks](deliverables/d2/explorer.md).
 
 ## Data sources
 

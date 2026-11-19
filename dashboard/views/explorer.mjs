@@ -194,8 +194,10 @@ export function mount(container, { d3, data, actions }) {
   let focusId = null;
   let keyboardChipId = null;
 
+  const isDetailControl = node => node === pick.node() || detail.node().contains(node);
+
   function renderDetail() {
-    const id = pointerId ?? focusId ?? inspectedId;
+    const id = pick.node().matches(':focus-visible') ? inspectedId : pointerId ?? focusId ?? inspectedId;
     const chip = data.chipsById.get(id);
     pick.property('hidden', !chip || id !== inspectedId)
       .text(state.selectedChipIds.includes(id) ? 'Remove from comparison' : 'Add to comparison');
@@ -294,6 +296,13 @@ export function mount(container, { d3, data, actions }) {
   });
   pick.on('click', () => {
     if (inspectedId) actions.toggleChip(inspectedId);
+  });
+  root.select('.chip-sidebar').on('focusout', event => {
+    if (!isDetailControl(event.target) || isDetailControl(event.relatedTarget)) return;
+    // The browser may still be removing the blurred element.
+    queueMicrotask(() => {
+      if (!isDetailControl(document.activeElement)) renderDetail();
+    });
   });
   root.select('.clear-chips').on('click', () => {
     actions.clearSelection();
@@ -432,7 +441,8 @@ export function mount(container, { d3, data, actions }) {
       pointerId = id;
       marks.classed('is-hovered', ({ chip }) => chip.chip_id === pointerId);
       chart.classed('has-pointer-chip', Boolean(pointerId));
-      renderDetail();
+      const active = document.activeElement;
+      if (!isDetailControl(active) || !active.matches(':focus-visible')) renderDetail();
     }
 
     chart

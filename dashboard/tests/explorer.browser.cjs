@@ -198,6 +198,32 @@ async function verifyDesktop(browser) {
   assert.match(await page.locator('.shortlist').innerText(), /NVIDIA Rubin CPX/);
   await page.getByRole('button', { name: 'Clear', exact: true }).click();
   assert.equal(await page.locator('.chip-list li').count(), 0);
+
+  await page.mouse.move(1, 1);
+  await search.fill('h100 sxm5');
+  await search.press('Enter');
+  await page.keyboard.press('Tab');
+  const source = details.getByRole('link', { name: 'Official specifications' });
+  assert.equal(await source.evaluate(node => node === document.activeElement), true);
+  const h200Dot = await point(h200).locator('.chip-dot').boundingBox();
+  await page.mouse.move(h200Dot.x + h200Dot.width / 2, h200Dot.y + h200Dot.height / 2);
+  assert.equal(await source.evaluate(node => node === document.activeElement), true);
+  assert.match(await details.innerText(), /NVIDIA H100 SXM5 80GB/);
+  await page.keyboard.press('Tab');
+  const pick = page.getByRole('button', { name: 'Add to comparison' });
+  assert.equal(await pick.evaluate(node => node === document.activeElement), true);
+  await page.keyboard.press('Enter');
+  assert.equal(await page.getByRole('button', { name: 'Remove from comparison' })
+    .evaluate(node => node === document.activeElement), true);
+  assert.equal(await point(h100).getAttribute('aria-pressed'), 'true');
+  assert.equal(await point(h200).getAttribute('aria-pressed'), 'false');
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Shift+Tab');
+  assert.equal(await search.evaluate(node => node === document.activeElement), true);
+  assert.match(await details.innerText(), /NVIDIA H200 SXM/);
+  await page.mouse.move(1, 1);
+  assert.match(await details.innerText(), /NVIDIA H100 SXM5 80GB/);
+
   assert.deepEqual(faults, []);
   await page.close();
 }

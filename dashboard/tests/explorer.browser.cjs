@@ -60,10 +60,10 @@ async function verifyDesktop(browser) {
   await page.waitForFunction(() => document.querySelector('.explorer-svg').viewBox.baseVal.width > 800);
   assert.equal(csvRequests.length, 6);
   assert.ok(csvRequests.every(([, status]) => status === 200));
-  assert.match(await count.innerText(), /63 of 130/);
-  assert.equal(await page.locator('.chip-mark').count(), 63);
+  assert.match(await count.innerText(), /62 of 129/);
+  assert.equal(await page.locator('.chip-mark').count(), 62);
   assert.match(await coverage.innerText(), /63 missing metric · 4 excluded memory specs · 18 undated/);
-  assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.13×.*n = 51/);
+  assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.16×.*n = 50/);
   assert.match(await page.locator('[data-window]').innerText(), /2017–2026/);
   const ticks = await ratioAxis();
 
@@ -87,15 +87,15 @@ async function verifyDesktop(browser) {
   await precision('Lowest float per chip').click();
   assert.deepEqual(await ratioAxis(), ticks);
   assert.match(await page.locator('[data-precision-note]').innerText(), /Mixed precision/);
-  assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.67×.*n = 87/);
+  assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.72×.*n = 86/);
   await capture(page, 'lowest');
 
   await precision('FP4').click();
   assert.deepEqual(await ratioAxis(), ticks);
   assert.equal(await point(h100).count(), 0);
   assert.match(await page.locator('.shortlist').innerText(), /Metric unavailable for this chip/);
-  assert.match(await count.innerText(), /10 of 130/);
-  assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.32×.*n = 10/);
+  assert.match(await count.innerText(), /11 of 129/);
+  assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.22×.*n = 11/);
   assert.match(await page.locator('[data-window]').innerText(), /2024–2026/);
 
   const metric = page.getByRole('combobox', { name: 'Plot metric' });
@@ -142,10 +142,10 @@ async function verifyDesktop(browser) {
   await page.getByRole('button', { name: 'Reset filters' }).click();
   await precision('FP8').click();
   assert.deepEqual(await ratioAxis(), ticks);
-  assert.match(await count.innerText(), /19 of 130/);
-  assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.40×.*n = 18/);
+  assert.match(await count.innerText(), /19 of 129/);
+  assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.30×.*n = 18/);
   await page.getByRole('checkbox', { name: 'Include screened rows' }).uncheck();
-  assert.match(await count.innerText(), /12 of 122/);
+  assert.match(await count.innerText(), /12 of 121/);
   assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.00×.*n = 11/);
   assert.match(await coverage.innerText(), /8 dated screened rows left out/);
   await search.fill('google tpu v8i');
@@ -160,11 +160,11 @@ async function verifyDesktop(browser) {
   await page.getByRole('combobox', { name: dateRange.through }).selectOption('2024');
   assert.deepEqual(await page.locator('.axis-x .tick text').allTextContents(), ['2022', '2023', '2024']);
   await metric.selectOption('capacity');
-  assert.match(await page.locator('.rank-context').innerText(), /Median 64 GB among 45/);
+  assert.match(await page.locator('.rank-context').innerText(), /Median 80 GB among 44/);
   const top = page.locator('.rank-table tbody tr').first();
   assert.match(await top.innerText(), /AMD Instinct MI325X\s+2024\s+256/);
   await top.getByRole('button').click();
-  assert.match(await details.innerText(), /192 GB above the median of 64 GB/);
+  assert.match(await details.innerText(), /176 GB above the median of 80 GB/);
   await capture(page, 'capacity');
   await metric.selectOption('ratio');
   await page.getByRole('button', { name: 'By manufacturer' }).click();
@@ -172,6 +172,7 @@ async function verifyDesktop(browser) {
   assert.match(await page.locator('.vendor-context').innerText(), /2022–2024.*Dense FP16\/BF16/);
   const spread = page.getByRole('table', { name: 'Metric ranges by manufacturer' });
   assert.match(await spread.getByRole('row', { name: /^NVIDIA / }).innerText(), /NVIDIA\s+15[\s\S]+209\.5/);
+  assert.match(await spread.getByRole('row', { name: /^Meta / }).innerText(), /Meta\s+2[\s\S]+577\.6/);
   assert.match(await spread.getByRole('row', { name: /^Biren / }).innerText(), /Biren\s+1[\s\S]+624\.4/);
   assert.equal(await spread.getByRole('row').count(), 10);
   await capture(page, 'manufacturers');
@@ -235,7 +236,7 @@ async function verifyMobile(browser, viewportWidth) {
   await page.waitForFunction(() => document.querySelector('.explorer-svg').viewBox.baseVal.width < 400);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await page.getByRole('button', { name: 'FP8', exact: true }).tap();
-  assert.match(await page.locator('.plot-count').innerText(), /19 of 130/);
+  assert.match(await page.locator('.plot-count').innerText(), /19 of 129/);
   const chart = await page.locator('.explorer-svg').boundingBox();
   assert.ok(chart.width <= viewportWidth);
   const h200Mark = page.locator(`.chip-mark[data-id="${h200}"]`);

@@ -49,10 +49,10 @@ def main():
     dc = lambda a: a["segment"] == "datacenter/other"
     specs = []
 
-    # S0: yesterday's calculation, reproduced exactly: two independent samples.
+    # S0: first-pass method on the current revision, with two independent samples.
     s0c = [a for a in acc if has("epoch_max_tflops")(a)]
     s0b = [a for a in acc if has("bandwidth_tbps")(a)]
-    specs.append(("S0 Reproduce first pass: Epoch 'Max performance' (any format, incl. INT8/INT4 OP/s) and bandwidth "
+    specs.append(("S0 First-pass method: Epoch 'Max performance' (any format, incl. INT8/INT4 OP/s) and bandwidth "
                   "fitted on different rows", s0c, "epoch_max_tflops", s0b, None))
     # S1: same chips for both series.
     s1 = [a for a in acc if has("epoch_max_tflops", "bandwidth_tbps")(a)]
@@ -118,12 +118,11 @@ def main():
     # Sensitivity: non-NVIDIA rows whose FP8/FP16-tensor ratio is not 2.00 (the same screen as
     # check_nvidia_ratios.py) may be sparse figures, a different configuration, or simply FP8 running at the
     # FP16 rate. Their status is unverified, so refit without them and report how much each result moves.
-    screened = {a["name"] for a in acc if a["manufacturer"] != "NVIDIA" and num(a["fp8_tflops"])
-                and num(a["tensor16_tflops"]) and abs(num(a["fp8_tflops"]) / num(a["tensor16_tflops"]) - 2) >= 0.05}
+    screened = {a["name"] for a in acc if a["uncertain_compute"] == "True"}
     lines += ["", f"**Sensitivity to the {len(screened)} screened non-NVIDIA rows** ({', '.join(sorted(screened))}). "
               "FLOP/byte growth per 2 years with and without them (datacenter, deduplicated, flagged rows removed).", "",
               "| Format | With them: n, FLOP/byte x/2yr | Without them: n, FLOP/byte x/2yr |", "| --- | --- | --- |"]
-    for key, label in (("tensor16_tflops", "FP16/BF16 tensor"), ("fp8_tflops", "FP8"), ("fp4_tflops", "FP4"),
+    for key, label in (("fp32_tflops", "FP32"), ("tensor16_tflops", "FP16/BF16 tensor"), ("fp8_tflops", "FP8"), ("fp4_tflops", "FP4"),
                        ("lowest_float_tflops", "Lowest float format")):
         cells = []
         for keep in (lambda a: True, lambda a: a["name"] not in screened):
@@ -131,8 +130,9 @@ def main():
             fit = growth([(a["year"], num(a[key]) / num(a["bandwidth_tbps"])) for a in rows])
             cells.append(f"{fit['n']}, {cell(fit)}")
         lines.append(f"| {label} | {cells[0]} | {cells[1]} |")
-    lines += ["", "FP16/BF16 and lowest-float results barely move. The FP8 trend depends on these rows, so the FP8 "
-              "(and FP4) fits should be read as unreliable until the rows are checked against vendor datasheets."]
+    lines += ["", "Screen membership comes from the frozen rates. TPU v8i's disputed FP8 and tensor16 "
+              "rates are withheld in both settings. FP8 remains sensitive to which rows are used. "
+              "The FP4 sample and time span are short."]
 
     official = read_csv(PROCESSED_DIR / "nvidia_official_ratios.csv")
     first, last = official[0], next(o for o in official if o["spec_id"] == "rubin_nvl72")

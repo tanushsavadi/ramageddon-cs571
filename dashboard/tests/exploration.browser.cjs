@@ -75,8 +75,8 @@ async function verifyGuides(browser) {
   await apply.focus();
   await apply.press('Enter');
   assert.equal(await apply.evaluate(node => node === document.activeElement), true);
-  assert.match(await fit.innerText(), /1\.67×.*n = 87/);
-  assert.match(await guides.locator('.guide-evidence').innerText(), /1\.13×.*n = 51.*0\.98×.*n = 65/s);
+  assert.match(await fit.innerText(), /1\.72×.*n = 86/);
+  assert.match(await guides.locator('.guide-evidence').innerText(), /1\.16×.*n = 50.*1\.03×.*n = 64/s);
   assert.equal(await through.inputValue(), '');
   assert.equal(await from.inputValue(), '');
   assert.equal(await screening.isChecked(), true);
@@ -84,14 +84,14 @@ async function verifyGuides(browser) {
   assert.match(await shortlist.innerText(), /NVIDIA B200/);
 
   await guides.getByRole('button', { name: 'FP32', exact: true }).click();
-  assert.match(await fit.innerText(), /0\.98×.*n = 65/);
+  assert.match(await fit.innerText(), /1\.03×.*n = 64/);
   assert.match(await guides.getByRole('status').innerText(), /starting view is shown/);
   await guides.getByRole('button', { name: 'Dense FP16/BF16', exact: true }).click();
-  assert.match(await fit.innerText(), /1\.13×.*n = 51/);
+  assert.match(await fit.innerText(), /1\.16×.*n = 50/);
   await capture(explorer, 'guided-precision-desktop');
   await from.selectOption('2023');
   assert.match(await guides.getByRole('status').innerText(), /View customized/);
-  assert.match(await guides.locator('.guide-evidence').innerText(), /1\.67×/);
+  assert.match(await guides.locator('.guide-evidence').innerText(), /1\.72×/);
   await guides.getByRole('button', { name: 'Lowest float', exact: true }).click();
   assert.equal(await from.inputValue(), '2023');
   await undo.focus();
@@ -125,19 +125,19 @@ async function verifyGuides(browser) {
   assert.equal(await from.inputValue(), '2022');
   assert.equal(await through.inputValue(), '2024');
   const ranking = explorer.locator('.memory-ranking');
-  assert.match(await ranking.innerText(), /Median 64 GB among 45/);
+  assert.match(await ranking.innerText(), /Median 80 GB among 44/);
   assert.match(await ranking.locator('tbody tr').first().innerText(), /MI325X\s+2024\s+256/);
 
   await picker.selectOption('screening');
   await apply.click();
-  assert.match(await fit.innerText(), /1\.40×.*n = 18/);
+  assert.match(await fit.innerText(), /1\.30×.*n = 18/);
   await guides.getByRole('button', { name: 'Exclude screened rows' }).click();
   assert.equal(await screening.isChecked(), false);
   assert.match(await fit.innerText(), /1\.00×.*n = 11/);
   assert.match(await interval.innerText(), /0\.61–1\.62×/);
   await capture(explorer, 'guided-fp8-desktop');
   await page.getByRole('button', { name: 'Reset filters' }).click();
-  assert.match(await fit.innerText(), /1\.13×/);
+  assert.match(await fit.innerText(), /1\.16×/);
   assert.match(await guides.getByRole('status').innerText(), /View customized/);
   assert.match(await shortlist.innerText(), /NVIDIA B200/);
   assert.deepEqual(faults, []);
@@ -201,7 +201,7 @@ async function verifyRoofline(browser) {
   await precision.selectOption('tensor16');
 
   for (const [id, name, reason] of [
-    ['amazon-trainium3', 'Amazon Trainium3', /No off-chip bandwidth/],
+    ['amazon-trainium3', 'Amazon Trainium3', /Compute-limited/],
     ['groqchip-lpu-v1', 'GroqChip LPU v1', /SRAM/],
     ['intel-habana-gaudi2', 'Intel Habana Gaudi2', /Compute-limited/],
   ]) {

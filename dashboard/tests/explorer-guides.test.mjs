@@ -30,21 +30,21 @@ test('guided starting views reset filters and keep or extend the shortlist', asy
   assert.equal(original.selectedChipIds.length, 2);
 });
 
-test('guides derive the case evidence from the frozen explorer sample', async () => {
+test('guides derive the case evidence from the corrected explorer sample', async () => {
   const data = await snapshot();
   const values = id => guideFindings(data, id).results.map(([, ...value]) => value.join(' · '));
   const [lowest, half, single] = values('precision');
-  assert.match(lowest, /^1\.67×.*n = 87/);
-  assert.match(half, /^1\.13×.*n = 51/);
-  assert.match(single, /^0\.98×.*n = 65/);
+  assert.match(lowest, /^1\.72×.*n = 86/);
+  assert.match(half, /^1\.16×.*n = 50/);
+  assert.match(single, /^1\.03×.*n = 64/);
   assert.deepEqual(values('bandwidth'), [
     '295.4 FLOP/byte · 989.5 TFLOP/s peak · 3.35 TB/s bandwidth',
     '206.1 FLOP/byte · 989.5 TFLOP/s peak · 4.8 TB/s bandwidth',
   ]);
   const capacity = guideFindings(data, 'capacity');
-  assert.deepEqual(capacity.results, [['AMD Instinct MI325X', '256 GB'], ['Sample median', '64 GB']]);
-  assert.match(capacity.note, /45 plotted.*2022–2024/);
+  assert.deepEqual(capacity.results, [['AMD Instinct MI325X', '256 GB'], ['Sample median', '80 GB']]);
+  assert.match(capacity.note, /44 plotted.*2022–2024/);
   const [included, excluded] = values('screening');
-  assert.match(included, /^1\.40×.*n = 18.*1\.04–1\.89/);
+  assert.match(included, /^1\.30×.*n = 18.*0\.98–1\.74/);
   assert.match(excluded, /^1\.00×.*n = 11.*0\.61–1\.62/);
 });

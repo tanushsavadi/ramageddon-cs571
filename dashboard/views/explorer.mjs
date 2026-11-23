@@ -29,13 +29,6 @@ const yearText = ([first, last]) => first === last ? String(first) : `${first}â€
 
 const chartMargins = { top: 14, left: 67, right: 20, bottom: 49 };
 
-function loadStyle() {
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = new URL('./explorer.css', import.meta.url).href;
-  document.head.append(link);
-}
-
 function monthDate(decimalYear) {
   const year = Math.floor(decimalYear);
   return new Date(Date.UTC(year, Math.round((decimalYear - year) * 12), 1));
@@ -55,14 +48,10 @@ function officialStatus(chip, compute, precision, official) {
 }
 
 export function mount(container, { d3, data, actions }) {
-  loadStyle();
   container.classList.add('explorer');
   container.innerHTML = `
     <div class="explorer-heading">
-      <div>
-        <h2 id="explorer-title"></h2>
-        <p class="note" data-metric-copy></p>
-      </div>
+      <h2 id="explorer-title"></h2>
       <div class="explorer-meta">
         <p class="plot-count" role="status"></p>
         <p class="note" data-window></p>
@@ -113,6 +102,7 @@ export function mount(container, { d3, data, actions }) {
             <tbody></tbody>
           </table>
         </div>
+        <p class="note" data-metric-copy></p>
         <p class="note coverage" data-coverage></p>
         <details class="fit-method">
           <summary>How to read the sample and fit</summary>

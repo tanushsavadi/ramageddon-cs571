@@ -1,29 +1,29 @@
-.explorer .explorer-heading { display: flex; align-items: start; justify-content: space-between; gap: .65rem 1.2rem; margin-bottom: .8rem; }
-.explorer .explorer-heading h2 { margin-bottom: .32rem; }
+.explorer .explorer-heading { display: flex; align-items: start; justify-content: space-between; gap: .55rem 1rem; margin-bottom: .85rem; }
+.explorer .explorer-heading h2 { margin-bottom: .4rem; }
 .explorer .explorer-meta { text-align: right; }
-.explorer .plot-count { font-size: .89rem; font-weight: 720; color: var(--accent-deep); white-space: nowrap; }
+.explorer .plot-count { font-size: .89rem; font-weight: 700; color: var(--accent-deep); font-variant-numeric: tabular-nums; }
 .explorer .explorer-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .9rem; margin-bottom: .38rem; }
 .explorer .explorer-modes { display: flex; flex-wrap: wrap; gap: .25rem; }
 .explorer .explorer-modes button { min-height: 32px; font-size: .8rem; font-weight: 650; }
 .explorer .explorer-modes button[aria-pressed="true"] { background: var(--pale-blue); border-color: var(--accent); color: var(--accent-deep); }
 .explorer .precision-context { margin-bottom: .55rem; }
-.explorer .explorer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(236px, 280px); align-items: start; gap: 1rem 1.2rem; }
+.explorer .explorer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(185px, 23%); align-items: start; gap: 1rem 1.2rem; }
 .explorer .explorer-chart { min-width: 0; }
-.explorer .fit-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .75rem; margin-bottom: .12rem; }
-.explorer .fit-header [data-fit-summary] { font-size: .88rem; color: var(--accent-deep); font-weight: 700; }
+.explorer .fit-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .7rem; padding-block: .42rem; border-top: 1px solid var(--line); }
+.explorer .fit-header [data-fit-summary] { font-size: .9rem; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
 .explorer .plot-empty {
   display: grid;
   place-items: center;
   align-content: center;
   gap: .7rem;
   padding: 1rem;
-  min-height: 150px;
+  min-height: 160px;
   text-align: center;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  background: var(--paper);
+  border-block: 1px solid var(--line);
   font-size: .88rem;
 }
-.explorer .axis-x .tick line { stroke: #96a5ba; }
+.explorer .axis-x .tick line { stroke: var(--axis); }
 .explorer .fit-band { fill: #d8e5f5; }
 .explorer .fit-line { fill: none; stroke: #264361; stroke-width: 1.65; }
 .explorer .chip-mark { outline: none; }
@@ -33,11 +33,11 @@
 .explorer .chip-mark .selection-ring { fill: none; stroke: var(--selection); stroke-width: 1.35; opacity: 0; pointer-events: none; }
 .explorer .selected-outline { fill: none; stroke: var(--selection); stroke-width: 1.35; pointer-events: none; }
 .explorer .chip-mark:focus-visible .selection-ring, .explorer .chip-mark.is-hovered .selection-ring { opacity: 1; }
-.explorer .chip-mark:focus-visible .selection-ring { stroke: #084b9e; stroke-width: 2.8; }
+.explorer .chip-mark:focus-visible .selection-ring { stroke: var(--focus); stroke-width: 2.8; }
 .explorer .point-label { pointer-events: none; }
 .explorer .point-label circle { fill: none; stroke: var(--selection); stroke-width: 1.5; stroke-dasharray: 2 2; }
-.explorer .point-label text { fill: var(--ink); font-weight: 700; paint-order: stroke; stroke: white; stroke-width: 3px; stroke-linejoin: round; }
-.explorer .plot-legends { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; padding-block: .6rem .45rem; }
+.explorer .point-label text { fill: var(--ink); font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.explorer .plot-legends { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; padding-block: .6rem .45rem; border-top: 1px solid var(--line); }
 .explorer .plot-legends ul { display: flex; flex-wrap: wrap; list-style: none; gap: .3rem .85rem; margin: 0; padding: 0; }
 .explorer .plot-legends li { display: flex; gap: .3rem; align-items: center; font-size: .76rem; color: var(--muted); white-space: nowrap; }
 .explorer .legend-dot, .explorer .legend-trend { display: inline-block; flex: 0 0 auto; width: .59rem; height: .59rem; border-radius: 50%; background: var(--vendor); }
@@ -45,13 +45,14 @@
 .explorer .legend-dot.selected { outline: 1.35px solid var(--selection); outline-offset: 2px; background: var(--selection); margin-inline: 2px; width: .45rem; height: .45rem; }
 .explorer .legend-trend { width: .9rem; height: .65rem; border-radius: 0; background: #d8e5f5; position: relative; }
 .explorer .legend-trend::after { content: ''; position: absolute; inset: calc(50% - .75px) 0 auto; height: 1.5px; background: #264361; }
-.explorer .explorer-chart > .note { margin-top: .35rem; }
+.explorer .explorer-chart > .note { margin-top: .35rem; max-inline-size: 72ch; }
 .explorer .explorer-toolbar [data-precision-note] { color: var(--accent-deep); font-weight: 610; }
 .explorer .fit-method { margin-top: .45rem; font-size: .8rem; }
 .explorer .fit-method summary { color: var(--accent-deep); }
 .explorer .fit-method p { margin-top: .35rem; max-width: 82ch; }
-.explorer .chip-sidebar { display: flex; flex-direction: column; min-width: 0; gap: .55rem; padding: .85rem; background: #f4f7fb; border: 1px solid var(--line); border-radius: 8px; }
-.explorer .chip-search { min-width: 0; width: 100%; background: white; border: 1px solid #bac8dc; border-radius: 6px; padding: .35rem .6rem; min-height: 36px; }
+.explorer .chip-sidebar { display: flex; flex-direction: column; min-width: 0; gap: .7rem; padding-inline-start: .9rem; border-inline-start: 1px solid var(--line); }
+.explorer .chip-search { min-width: 0; width: 100%; background: var(--surface); border: 1px solid var(--field-line); border-radius: var(--radius); padding: .35rem .6rem; min-height: 36px; }
+.explorer .chip-search::placeholder { color: var(--muted); }
 .explorer .chip-search-panel ul { list-style: none; padding: 0; margin: .15rem 0 0; }
 .explorer .chip-search-panel button, .explorer .rank-table button { padding: .24rem .3rem; text-align: left; border-color: transparent; overflow-wrap: anywhere; }
 .explorer .chip-search-panel button { width: 100%; }
@@ -60,10 +61,10 @@
 .explorer .pick-chip { align-self: start; }
 .explorer .chip-detail { min-height: 3.15rem; padding-block: .55rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .explorer .chip-detail h3 { overflow-wrap: anywhere; line-height: 1.25; margin-bottom: .22rem; }
-.explorer .chip-detail dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .42rem .5rem; margin: .65rem 0; }
+.explorer .chip-detail dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem .65rem; margin: .7rem 0; }
 .explorer .chip-detail dl div { display: grid; gap: .07rem; }
 .explorer .chip-detail dt { font-size: .73rem; color: var(--muted); }
-.explorer .chip-detail dd { font-size: .88rem; font-weight: 670; margin: 0; }
+.explorer .chip-detail dd { font-size: .88rem; font-weight: 690; margin: 0; font-variant-numeric: tabular-nums; }
 .explorer .chip-detail .note { margin-bottom: .26rem; }
 .explorer .memory-difference { color: var(--accent-deep); font-size: .8rem; font-weight: 650; margin-bottom: .35rem; }
 .explorer .spec-status { margin: .45rem 0 .23rem; color: var(--accent-deep); font-size: .76rem; font-weight: 650; }
@@ -72,7 +73,7 @@
 .explorer .shortlist-heading h3 { font-size: .87rem; }
 .explorer .chip-list { list-style: none; margin: .15rem 0 0; padding: 0; }
 .explorer .chip-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem; align-items: start; border-bottom: 1px solid var(--line); padding-block: .25rem; }
-.explorer .chip-list button { min-height: 30px; border: 0; }
+.explorer .chip-list button { min-height: 32px; border: 0; }
 .explorer .chip-list button:hover { background: var(--pale-blue); }
 .explorer .inspect-chip { text-align: left; padding-inline: 0; overflow-wrap: anywhere; }
 .explorer .remove-chip { padding: .05rem .46rem; }
@@ -91,15 +92,16 @@
 .explorer .spread-table thead th:nth-child(2) { width: 3.35rem; text-align: right; }
 .explorer .spread-table thead th:last-child { width: 4.6rem; }
 .explorer .spread-unit { font-weight: 500; }
-.explorer .spread-axis { height: 1rem; margin-top: .28rem; position: relative; border-top: 1px solid #96a5ba; }
-.explorer .spread-axis span { position: absolute; top: .15rem; transform: translateX(-50%); font: .67rem/1.1 system-ui, sans-serif; }
+.explorer .spread-axis { height: 1rem; margin-top: .28rem; position: relative; border-top: 1px solid var(--axis); }
+.explorer .spread-axis span { position: absolute; top: .15rem; transform: translateX(-50%); font: .69rem/1.1 var(--sans); font-variant-numeric: tabular-nums; }
 .explorer .spread-range { height: 20px; position: relative; }
 .explorer .spread-line, .explorer .spread-dot { position: absolute; top: 50%; transform: translateY(-50%); }
-.explorer .spread-line { height: 2px; background: #657790; }
+.explorer .spread-line { height: 2px; background: var(--axis); }
 .explorer .spread-dot { width: 8px; height: 8px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--accent-deep); }
 .explorer .explorer-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 790px) {
-  .explorer .explorer-grid { grid-template-columns: 1fr; }
+  .explorer .explorer-grid { grid-template-columns: minmax(0, 1fr); }
+  .explorer .chip-sidebar { border-inline-start: 0; padding: .85rem 0 0; border-top: 1px solid var(--field-line); }
   .explorer .explorer-heading { flex-wrap: wrap; }
   .explorer .explorer-meta { text-align: left; }
   .explorer .plot-count { white-space: normal; }
@@ -121,7 +123,7 @@
 .guide-preview, .guide-note { max-width: 85ch; }
 .guide-actions, .guide-options { display: flex; flex-wrap: wrap; gap: .35rem; }
 .guide-options button[aria-pressed="true"] { background: var(--pale-blue); border-color: var(--accent); }
-.guide-evidence { background: var(--paper); border-radius: 6px; padding: .65rem .8rem; }
+.guide-evidence { background: var(--surface); border-block: 1px solid var(--line); padding: .65rem .8rem; }
 .guide-evidence h3 { font-size: .88rem; }
 .guide-evidence dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .5rem 1.1rem; margin: .6rem 0; }
 .guide-evidence dt { color: var(--muted); font-size: .78rem; }
@@ -131,3 +133,11 @@
 .guide-measure { margin-top: .15rem; }
 .guide-options, .guide-roofline { margin-top: .55rem; }
 .guide-status:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.guide-body { max-inline-size: 68rem; }
+.guide-preview, .guide-note { max-inline-size: 72ch; }
+.guide-actions [data-apply] { background: var(--accent); border-color: var(--accent); color: white; }
+.guide-actions [data-apply]:not(:disabled):hover { background: var(--accent-deep); }
+@media (pointer: coarse) {
+  .explorer .explorer-modes button, .explorer .chip-search, .explorer .chip-list button { min-height: 40px; }
+}

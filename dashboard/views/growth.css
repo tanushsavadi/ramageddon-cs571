@@ -10,9 +10,9 @@
 .growth .growth-svg .growth-reference-label, .growth .growth-svg .growth-axis-title { fill: var(--ink); font-weight: 650; }
 .growth .growth-row { cursor: pointer; outline: none; }
 .growth .growth-row-bg { fill: transparent; stroke: transparent; }
-.growth .growth-row[aria-pressed="true"] .growth-row-bg { fill: #eaf1fb88; stroke: var(--accent); }
+.growth .growth-row[aria-pressed="true"] .growth-row-bg { fill: var(--accent-wash); fill-opacity: .65; stroke: var(--accent); }
 .growth .growth-row:hover .growth-row-bg { stroke: var(--accent); }
-.growth .growth-row:focus-visible .growth-row-bg { stroke: #084b9e; stroke-width: 3; }
+.growth .growth-row:focus-visible .growth-row-bg { stroke: var(--focus); stroke-width: 3; }
 .growth .growth-svg .growth-row-label { fill: var(--ink); font-size: 13px; font-weight: 700; }
 .growth .growth-svg .growth-row-result { fill: #176b61; font-weight: 650; }
 .growth .growth-unavailable { fill: var(--muted); }
@@ -22,7 +22,7 @@
 .growth .growth-values table { width: 100%; border-collapse: collapse; margin-block: .5rem; font-size: .76rem; font-variant-numeric: tabular-nums; }
 .growth :is(th, td) { padding: .5rem; text-align: left; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .growth caption { text-align: left; color: var(--muted); padding-block: .4rem; }
-.growth .growth-caveat { margin-block: .8rem; max-width: 100ch; }
+.growth .growth-caveat { margin-block: .8rem; max-inline-size: 64ch; }
 .growth .growth-method p { margin-top: .5rem; max-width: 100ch; }
 .growth .growth-membership { margin-top: .6rem; overflow-wrap: anywhere; }
 .growth .growth-membership p { margin-top: .5rem; }
@@ -31,4 +31,11 @@
   .growth .growth-values :is(table, tbody, tr, th, td) { display: block; }
   .growth .growth-values td::before { content: attr(data-label) ': '; font-weight: 650; }
   .growth .growth-values th { margin-top: .5rem; background: var(--paper); }
+}
+
+.growth .growth-row-bg { rx: var(--radius); }
+.growth .growth-selected { border-block: 1px solid var(--line); padding-block: .55rem; }
+.growth .growth-values th[scope="row"] { font-weight: 700; }
+@media (min-width: 701px) {
+  .growth .growth-values :is(th, td):not(:first-child) { text-align: right; }
 }

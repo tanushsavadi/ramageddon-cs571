@@ -16,14 +16,15 @@ async function capture(page, name) {
   const controls = await page.locator('#hardware-controls').boundingBox();
   const region = await page.locator('#explorer-view').boundingBox();
   const viewport = page.viewportSize();
-  const x = Math.floor(region.x - 8);
+  const x = Math.floor(Math.min(controls.x, region.x) - 8);
   const y = Math.floor(controls.y - 8);
-  const height = Math.ceil(region.y + region.height + 8 - y);
+  const width = Math.ceil(Math.max(controls.x + controls.width, region.x + region.width) + 8 - x);
+  const height = Math.ceil(Math.max(controls.y + controls.height, region.y + region.height) + 8 - y);
   await mkdir(figures, { recursive: true });
   if (y + height > viewport.height) await page.setViewportSize({ ...viewport, height: y + height });
   await page.screenshot({
     path: join(figures, `explorer-${name}.png`),
-    clip: { x, y, width: Math.ceil(region.width + 16), height },
+    clip: { x, y, width, height },
   });
   if (y + height > viewport.height) await page.setViewportSize(viewport);
 }
@@ -57,7 +58,10 @@ async function verifyDesktop(browser) {
   await page.goto(base);
   await count.waitFor({ state: 'visible' });
   await page.locator('.explorer-svg').waitFor({ state: 'visible' });
-  await page.waitForFunction(() => document.querySelector('.explorer-svg').viewBox.baseVal.width > 800);
+  await page.waitForFunction(() => {
+    const plot = document.querySelector('.explorer-svg');
+    return Math.abs(plot.viewBox.baseVal.width - plot.getBoundingClientRect().width) <= 1;
+  });
   assert.equal(csvRequests.length, 6);
   assert.ok(csvRequests.every(([, status]) => status === 200));
   assert.match(await count.innerText(), /62 of 129/);
@@ -250,6 +254,14 @@ async function verifyMobile(browser, viewportWidth) {
   assert.equal(await page.getByRole('searchbox', { name: 'Find a chip' }).evaluate(node => node === document.activeElement), true);
   await page.getByRole('button', { name: 'FP8', exact: true }).tap();
   assert.match(await page.locator('.plot-count').innerText(), /19 of 129/);
+  const sampleFilters = page.locator('.sample-filters > summary');
+  const screenedRows = page.getByRole('checkbox', { name: 'Include screened rows' });
+  assert.equal(await screenedRows.isVisible(), false);
+  await sampleFilters.tap();
+  await screenedRows.uncheck();
+  assert.match(await page.locator('.plot-count').innerText(), /12 of /);
+  await screenedRows.check();
+  await sampleFilters.tap();
   const chart = await page.locator('.explorer-svg').boundingBox();
   assert.ok(chart.width <= viewportWidth);
   const h200Mark = page.locator(`.chip-mark[data-id="${h200}"]`);

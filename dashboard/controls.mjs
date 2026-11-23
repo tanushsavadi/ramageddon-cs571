@@ -1,12 +1,8 @@
 import { METRICS, PRECISIONS, SEGMENTS } from './state.mjs';
 
 export function mountControls(container, { d3, data, actions }) {
-  container.className = 'panel controls';
+  container.className = 'controls';
   container.innerHTML = `
-    <div class="hardware-entry">
-      <div id="explorer-guide-slot"></div>
-      <button type="button" class="quiet-button mobile-chip-search">Jump to chip search</button>
-    </div>
     <div class="control-row">
       <div class="field precision-field">
         <span id="precision-label" class="field-label">Numerical precision</span>
@@ -14,36 +10,40 @@ export function mountControls(container, { d3, data, actions }) {
       </div>
       <label class="field metric-field">Plot metric <select data-control="metric"></select></label>
     </div>
-    <div class="filter-row">
-      <details class="vendor-filter">
-        <summary>Manufacturers <span></span></summary>
-        <div class="vendor-menu">
-          <div class="vendor-actions">
-            <button type="button" class="quiet-button" data-vendors="all">Select all</button>
-            <button type="button" class="quiet-button" data-vendors="none">Clear all</button>
+    <details class="sample-filters">
+      <summary>Hardware sample filters</summary>
+      <div class="filter-row">
+        <details class="vendor-filter">
+          <summary>Manufacturers <span></span></summary>
+          <div class="vendor-menu">
+            <div class="vendor-actions">
+              <button type="button" class="quiet-button" data-vendors="all">Select all</button>
+              <button type="button" class="quiet-button" data-vendors="none">Clear all</button>
+            </div>
+            <div class="vendor-options"></div>
           </div>
-          <div class="vendor-options"></div>
-        </div>
-      </details>
-      <label class="inline-field">Chip segment <select data-control="segment" aria-describedby="segment-note"></select></label>
-      <fieldset class="year-range">
-        <legend>Release years</legend>
-        <select data-control="start" aria-label="From release year"></select>
-        <span aria-hidden="true">–</span>
-        <select data-control="end" aria-label="Through release year"></select>
-      </fieldset>
-      <label class="check-field"><input type="checkbox" data-control="uncertain" aria-describedby="screening-note"> Include screened rows</label>
-      <button type="button" class="quiet-button reset" data-control="reset">Reset filters</button>
-    </div>
-    <div class="note filter-notes">
-      <p id="segment-note">Segments use chip names and a documented Radeon exception. Datacenter / other includes unclassified devices.</p>
-      <p id="screening-note">The screen flags unusual FP8-to-FP16 rates for review. Unchecking excludes entire variants, including from memory views.</p>
-      <details>
-        <summary>What do the formats mean?</summary>
+        </details>
+        <label class="field segment-field">Chip segment <select data-control="segment" aria-describedby="segment-note"></select></label>
+        <fieldset class="year-range">
+          <legend>Release years</legend>
+          <select data-control="start" aria-label="From release year"></select>
+          <span aria-hidden="true">–</span>
+          <select data-control="end" aria-label="Through release year"></select>
+        </fieldset>
+        <label class="check-field"><input type="checkbox" data-control="uncertain" aria-describedby="screening-note"> Include screened rows</label>
+        <button type="button" class="quiet-button reset" data-control="reset">Reset filters</button>
+      </div>
+      <details class="note filter-notes">
+        <summary>Filter and precision notes</summary>
+        <p id="segment-note">Segments use chip names and a documented Radeon exception. Datacenter / other includes unclassified devices.</p>
+        <p id="screening-note">The screen flags unusual FP8-to-FP16 rates for review. Unchecking excludes entire variants, including from memory views.</p>
         <p>FP numbers indicate bits per floating-point value. BF16 is another 16-bit format. Dense peaks assume all values are used, without a throughput boost for skipping zeros.</p>
       </details>
-    </div>
+    </details>
   `;
+
+  const sampleFilters = container.querySelector('.sample-filters');
+  sampleFilters.open = !window.matchMedia('(max-width: 700px)').matches;
 
   const root = d3.select(container);
   const manufacturers = [...new Set(data.accelerators.map(chip => chip.manufacturer ?? ''))]

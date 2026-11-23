@@ -6,7 +6,10 @@
   <title>RAMageddon · When Moore Met the Memory Wall</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./views/explorer.css">
   <link rel="stylesheet" href="./views/roofline.css">
+  <link rel="stylesheet" href="./views/growth.css">
+  <link rel="stylesheet" href="./views/prices.css">
   <script defer src="./vendor/d3.min.js"></script>
   <script type="module" src="./app.mjs"></script>
 </head>
@@ -19,9 +22,11 @@
   </header>
   <main class="wrap">
     <div class="intro">
-      <p class="eyebrow">When Moore Met the Memory Wall</p>
-      <h1>Has compute outpaced memory bandwidth?</h1>
-      <p>Explore peak AI accelerator specifications over time and see how the answer changes with numerical precision.</p>
+      <h1>When Moore Met the Memory Wall</h1>
+      <div class="intro-question">
+        <p><strong>Has compute outpaced memory bandwidth?</strong></p>
+        <p>Explore peak AI accelerator specifications over time and see how the answer changes with numerical precision.</p>
+      </div>
     </div>
     <nav class="navigation" aria-label="Dashboard views">
       <a href="#hardware">Hardware trends</a>
@@ -32,6 +37,10 @@
     <p id="load-status" class="panel" role="status">Loading the November 4 data snapshot…</p>
     <div id="dashboard" hidden>
       <section id="hardware" class="view-stack" aria-label="Hardware trends">
+        <div class="hardware-entry">
+          <div id="explorer-guide-slot"></div>
+          <button type="button" class="quiet-button mobile-chip-search">Jump to chip search</button>
+        </div>
         <div id="hardware-controls"></div>
         <section id="explorer-view" class="panel"></section>
         <details id="roofline" class="panel roofline"></details>

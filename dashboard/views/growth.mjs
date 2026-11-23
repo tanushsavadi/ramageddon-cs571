@@ -47,7 +47,6 @@ const exactFit = fit => fit ? `${factor(fit.growth, 6)} [${factor(fit.interval[0
 export function mount(container, { d3, data, actions }) {
   container.classList.add('growth');
   container.innerHTML = `
-    <link rel="stylesheet" href="${new URL('./growth.css', import.meta.url).href}">
     <h2>Growth by precision</h2>
     <p class="note">Has peak compute grown faster than off-chip bandwidth? Compare estimated growth per two years.</p>
     <div class="growth-toolbar">
@@ -130,15 +129,26 @@ export function mount(container, { d3, data, actions }) {
       .attr('x', Math.max(46, Math.min(width - 46, x(1)))).attr('y', 15).attr('text-anchor', 'middle').text('1× · no change');
     svg.selectAll('.growth-axis-title').data([null]).join('text').attr('class', 'growth-axis-title')
       .attr('x', (left + width - right) / 2).attr('y', height - 5).attr('text-anchor', 'middle').text('Growth per two years · log scale');
+    const rowLabel = d => PRECISIONS[d.precision].label;
+    const rowSample = d => `n = ${d.rows.length} · ${d.period}`;
+    const rowResult = d => d.reason ? '' : `FLOP/byte ${factor(d.fits.ratio.growth)}`;
+    const rowUnavailable = d => d.reason ? (d.rows.length < 3
+      ? `${d.rows.length} chips · need at least 3 to fit`
+      : 'No usable release-date variation or estimate') : '';
     const rows = svg.selectAll('.growth-row').data(results, d => d.precision).join(enter => {
       const row = enter.append('g').attr('class', 'growth-row').attr('role', 'button').attr('tabindex', 0);
       row.append('rect').attr('class', 'growth-row-bg');
-      for (const name of ['label', 'sample', 'result']) row.append('text').attr('class', `growth-row-${name}`);
+      for (const name of ['label', 'sample', 'result']) {
+        // Adjacent SVG text elements need whitespace when read as a single label.
+        row.append('text').attr('class', `growth-row-${name}`).each(function() { this.after(' '); });
+      }
       row.append('text').attr('class', 'growth-unavailable');
       return row;
     }).attr('data-precision', d => d.precision)
       .attr('aria-pressed', d => String(state.precision === d.precision))
-      .attr('aria-label', d => `${PRECISIONS[d.precision].label}, ${d.rows.length} chips, ${d.period}. ${d.reason ?? `FLOP/byte ${exactFit(d.fits.ratio)} per two years`}. Select Explorer precision.`)
+      .attr('aria-label', d => [rowLabel(d), rowSample(d), rowResult(d) || rowUnavailable(d)].join(' '))
+      .attr('aria-description', d => (d.reason ??
+        `Exact FLOP/byte growth ${exactFit(d.fits.ratio)} per two years.`) + ' Select Explorer precision.')
       .attr('transform', (_, i) => `translate(0,${top + i * rowHeight})`)
       .on('click', (_, d) => actions.setHardware({ precision: d.precision }))
       .on('keydown', function(event, d) {
@@ -150,11 +160,11 @@ export function mount(container, { d3, data, actions }) {
         }
       });
     rows.select('.growth-row-bg').attr('x', 0).attr('y', 0).attr('width', width).attr('height', rowHeight - 5).attr('rx', 6);
-    rows.select('.growth-row-label').attr('x', 10).attr('y', mobile ? 19 : 27).text(d => PRECISIONS[d.precision].label);
-    rows.select('.growth-row-sample').attr('x', 10).attr('y', mobile ? 36 : 46).text(d => `n = ${d.rows.length} · ${d.period}`);
-    rows.select('.growth-row-result').attr('x', 10).attr('y', mobile ? 52 : 66).text(d => d.reason ? '' : `FLOP/byte ${factor(d.fits.ratio.growth)}`);
+    rows.select('.growth-row-label').attr('x', 10).attr('y', mobile ? 19 : 27).text(rowLabel);
+    rows.select('.growth-row-sample').attr('x', 10).attr('y', mobile ? 36 : 46).text(rowSample);
+    rows.select('.growth-row-result').attr('x', 10).attr('y', mobile ? 52 : 66).text(rowResult);
     rows.select('.growth-unavailable').attr('x', mobile ? 10 : left).attr('y', mobile ? 83 : 45)
-      .text(d => d.reason ? (d.rows.length < 3 ? `${d.rows.length} chips · need at least 3 to fit` : 'No usable release-date variation or estimate') : '');
+      .text(rowUnavailable);
     // On mobile the row heading sits above its marks. Keep the reference line
     // inside each plotting area so it cannot run through the precision labels.
     rows.selectAll('.growth-row-reference').data(mobile ? [null] : []).join('line').attr('class', 'growth-row-reference')
@@ -162,7 +172,7 @@ export function mount(container, { d3, data, actions }) {
     let clipped = false;
     rows.each(function(result) {
       const marks = d3.select(this).selectAll('.growth-estimate').data(result.reason ? [] : plotted, d => d.key).join('g').attr('class', 'growth-estimate')
-        .attr('data-measure', d => d.key).attr('transform', (_, i) => `translate(0,${(mobile ? 76 : 27) + i * 20})`);
+        .attr('aria-hidden', 'true').attr('data-measure', d => d.key).attr('transform', (_, i) => `translate(0,${(mobile ? 76 : 27) + i * 20})`);
       marks.each(function(measure) {
         const fit = result.fits[measure.key], g = d3.select(this);
         g.selectAll('*').remove();

@@ -28,7 +28,6 @@ export function priceSeries(prices) {
 export function mount(container, { d3, data }) {
   container.classList.add('prices');
   container.innerHTML = `
-    <link rel="stylesheet" href="${new URL('./prices.css', import.meta.url).href}">
     <h2>Consumer RAM price changes</h2>
     <p class="note">Matched-product median year-over-year retail change · independent market context</p>
     <ul class="prices-legend" aria-label="RAM generations and sample markers">

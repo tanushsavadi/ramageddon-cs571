@@ -2,7 +2,7 @@
 
 ## Copy-ready rationale
 
-**Growth · T2, T5, T7.** We help the hardware analyst discover, compare and summarize whether
+**Growth · T2 and T5, with T7 in the Explorer.** We help the hardware analyst discover and compare whether
 reported peak compute has grown faster than off-chip memory bandwidth, and whether the answer
 depends on precision. The underlying items are accelerator specifications; the displayed items
 are fitted estimates for FP32, dense FP16/BF16, FP8, FP4 and each chip's fastest reported float.
@@ -10,7 +10,9 @@ Attributes include precision, measure, two-year growth factor, approximate 95% i
 count and release period. We align point and whisker marks by categorical precision rows on one
 logarithmic quantitative axis. Common position supports comparison; equal ratios occupy equal
 distances. The 1× reference means no estimated change. Hue and circle/square/diamond symbols
-distinguish compute, bandwidth and FLOP/byte without depending on color alone.
+distinguish compute, bandwidth and FLOP/byte. The legend identifies whiskers as approximate 95%
+intervals. For T7, use the Explorer's By manufacturer view with the same precision and release
+window to compare vendor ranges, medians and counts. Growth provides context for the filtered cohort.
 
 We keep all five precision rows visible and emphasize the Explorer's selected precision with an
 outline and background. Activating a row with a pointer, Enter or Space changes the shared
@@ -24,7 +26,9 @@ Our main tradeoff is showing all intervals on a common adaptive domain: wide FP4
 the space available for small differences near 1×, but remain visible evidence about the fit.
 The axis can change with filters or shared mode, so comparisons should use the labeled scale,
 not remembered pixel positions across settings. Numerical extremes beyond 10⁻⁶–10⁶ are clipped
-with arrowheads and a visible notice; their numerical intervals remain available in the table.
+with outward arrowheads and a visible notice. An interval wholly outside the axis uses one arrow
+at the relevant edge. The table uses scientific notation for extreme values so tiny positive
+bounds retain their magnitude.
 Shared mode plots just the two FLOP/byte estimates to make the format comparison direct; all
 three measures remain in the exact table. Sparse and identical-date samples receive an unavailable
 message instead of fitted marks.
@@ -38,7 +42,7 @@ DDR5 uses a brown dashed line and squares. Hollow triangles identify fewer than 
 products. We preserve absent calendar months as line gaps.
 
 We provide a local month selector and Previous/Next buttons, along with pointer and keyboard
-inspection of every plotted observation. Arrow keys move by month or generation, and Home/End
+inspection of every plotted observation. One Tab stop enters the chart. Arrow keys move by month or generation, and Home/End
 move to the first/last available observation. A vertical guide and outlines identify the selected
 month; a persistent, politely announced detail table shows both generations' exact values and
 sample status. Mobile layouts preserve these values as labeled records. Hardware filters,
@@ -116,9 +120,7 @@ The full series preserves all 50 loaded observations: 25 per generation, October
 
 The following panel crops are from the functioning dashboard at 1440 × 960 CSS px and 1× density,
 with revision **2026-11-04-r2**. They omit unrelated teammate views, preserving labels and exact
-readouts for use at page width. Implementation commit: **425b4b2c32110b805983e619b3c11674bb9b21d9**. The later documentation
-commit only adds this rationale and the generated PNGs. No final report assembly or issue #2 work
-is included.
+readouts for use at page width. The captures use implementation commit **98584d00eda0821702a8d8142e25aacab9070d93**.
 
 | Figure | Inputs and selected state | Purpose and numerical readout |
 | --- | --- | --- |
@@ -171,7 +173,8 @@ Omit the Playwright path if Node resolves it and omit the Chrome path if Playwri
 installed. `RAMAGEDDON_URL` overrides the localhost dashboard URL. `RAMAGEDDON_REVIEW` optionally
 writes desktop and both mobile panel captures outside the repository.
 
-The new suite passed **12 browser scenarios**, with **0 console, page or network faults**. It checks
+The original suite passed **12 browser scenarios**. After the review fixes, **13 scenarios** passed
+with **0 console, page or network faults**. The suite checks
 all five rows, exact values, both directions of precision coordination, retained keyboard focus,
 screening, both shared modes, empty/filter recovery, all 50 price marks, pointer and keyboard
 inspection, low counts, independence from every hardware filter and shortlist, hidden-mount
@@ -181,11 +184,29 @@ labels do not overlap. Both existing browser suites passed: Explorer's desktop/t
 and guided states, Roofline and share links at desktop/390/320 px. The mechanical UI detector
 reported no findings. We inspected desktop and mobile captures and corrected mobile Growth tick
 crowding, reference lines crossing headings, the price-axis endpoint label and sparse labels on narrow shared-sample axes.
+The PR review added direct taps on overlapping mobile price marks, a keyboard exit and re-entry check,
+and real-data 2017 and 2022 regressions for clipped arrows and tiny positive Growth bounds.
 
 These automated checks and visual reviews are not a participant study or a complete screen-reader
 audit. The charts have keyboard focus, named controls and live exact readouts; screen-reader behavior
 across browser/assistive-technology combinations remains unmeasured. The five PNGs are contribution
 evidence for #4/#5; the team can select them when assembling its report separately.
+
+## D2 integration handoff
+
+- Use the Growth overview and October 2026 Prices figures for the main rationale. The screened
+  FP8, shared-sample and April low-count captures show how the views expose sensitivity and data
+  limits. Identify the r2 revision, the Growth cohort and two-year unit, the interval convention,
+  and the price denominator and survivorship limitation in the captions or text.
+- Describe Growth as a fixed-precision trend and a paired compute/bandwidth comparison for T2 and
+  T5. For T7, cite the Explorer's manufacturer ranges and counts. Describe Prices as matched
+  retail context for T8 and T9. Its first positive published YoY observations do not establish
+  a month-over-month turning point or the cause of the price changes.
+- After integrating comparison and the weight estimator, start from a shared shortlist, choose a
+  Growth precision, and verify the comparison still has the same ordered chip IDs and uses that
+  precision where relevant. Verify the estimator's storage format remains local. Reload the share
+  URL and confirm navigation and hardware state restore. Then inspect a price month and confirm
+  that hardware and estimator interactions leave the price readout intact.
 
 Sources: [growth audit](../../docs/audits/growth_rates.md),
 [r2 fit baselines](../../data/processed/audit_hardware_revision.csv),

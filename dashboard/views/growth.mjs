@@ -101,10 +101,16 @@ export function mount(container, { d3, data, actions }) {
       const value = multiple * 10 ** power;
       if (value >= x.domain()[0] && value <= x.domain()[1]) ticks.push(value);
     }
-    const capacity = Math.max(3, Math.floor((width - left - right) / 45));
-    const candidates = ticks.length > capacity ? ticks.filter(value => Math.abs(Math.log10(value) - Math.round(Math.log10(value))) < 1e-8) : ticks;
-    const stride = Math.max(1, Math.ceil(candidates.length / capacity));
-    const axisTicks = candidates.filter((value, i) => i % stride === 0 || value === 1);
+    // A narrow domain such as 0.54–1.99 contains just one 1/2/5 tick. Add
+    // intermediate labeled values, then thin by actual screen position.
+    const candidates = ticks.length < 3 ? [...new Set([1, ...d3.ticks(...x.domain(), 6)])] : ticks;
+    const axisTicks = [1];
+    const label = value => `${d3.format('~g')(value)}×`;
+    for (const value of candidates) {
+      if (value === 1) continue;
+      if (axisTicks.every(other => Math.abs(x(value) - x(other)) >= Math.max(40, (label(value).length + label(other).length) * 3 + 10))) axisTicks.push(value);
+    }
+    axisTicks.sort((a, b) => a - b);
     const axis = d3.axisBottom(x).tickValues(axisTicks)
       .tickFormat(d => `${d3.format('~g')(d)}×`).tickSize(mobile ? 6 : -(height - 78));
     svg.selectAll('.growth-axis').data([null]).join('g').attr('class', 'growth-axis')

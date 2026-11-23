@@ -88,10 +88,12 @@ async function main() {
       assert.match(await page.locator('.growth-context').innerText(), /Shared sample: 36 chips/);
       assert.match(await growthRow(page, 'fp32').textContent(), /FLOP\/byte 1\.09×/);
       assert.match(await growthRow(page, 'tensor16').textContent(), /FLOP\/byte 1\.23×/);
+      assert.ok(await page.locator('.growth-axis .tick').count() >= 3, 'shared FP32/FP16 scale needs labeled quantitative context');
       await sample.selectOption('tensor16-fp8');
       assert.match(await page.locator('.growth-context').innerText(), /Shared sample: 17 chips/);
       assert.match(await growthRow(page, 'tensor16').textContent(), /FLOP\/byte 0\.86×/);
       assert.match(await growthRow(page, 'fp8').textContent(), /FLOP\/byte 1\.28×/);
+      assert.ok(await page.locator('.growth-axis .tick').count() >= 3, 'shared FP16/FP8 scale needs labeled quantitative context');
       await capture(page, '#growth-view', figures, 'growth-shared-sample');
       await sample.selectOption('all');
       assert.equal(await page.locator('.growth-row').count(), 5);
@@ -207,6 +209,13 @@ async function main() {
       await capture(mobile, '#growth-view', review, `growth-mobile-${width}`);
       const tickBounds = await mobile.locator('.growth-axis .tick text').evaluateAll(nodes => nodes.map(n => { const b = n.getBoundingClientRect(); return [b.left, b.right]; }));
       assert.ok(tickBounds.every((b, i) => !i || b[0] > tickBounds[i - 1][1]), 'growth tick labels overlap');
+      for (const mode of ['fp32-tensor16', 'tensor16-fp8']) {
+        await mobile.getByRole('combobox', { name: 'Comparison sample' }).selectOption(mode);
+        assert.ok(await mobile.locator('.growth-axis .tick').count() >= 3);
+        const bounds = await mobile.locator('.growth-axis .tick text').evaluateAll(nodes => nodes.map(n => { const b = n.getBoundingClientRect(); return [b.left, b.right]; }));
+        assert.ok(bounds.every((b, i) => !i || b[0] > bounds[i - 1][1]), `${mode} tick labels overlap`);
+        await capture(mobile, '#growth-view', review, `growth-${mode}-${width}`);
+      }
       assert.ok((await mobile.locator('.growth-svg').boundingBox()).width <= width);
       await mobile.getByRole('link', { name: 'RAM price context' }).tap();
       assert.equal(await mobile.getByRole('combobox', { name: 'Inspect month' }).inputValue(), '2025-05');

@@ -8,6 +8,7 @@ import {
 
 const ROW_HEIGHT = 34;
 const AXIS_HEIGHT = 30;
+const AXIS_GAP = 4;
 const PLOT_TOP = 36;
 const LABEL_WIDTH = 190;
 const STATUS_TEXT = { missing: 'Not reported', excluded: 'Excluded', withheld: 'Withheld' };
@@ -297,7 +298,8 @@ export function mount(container, { d3, data, actions }) {
     const columnsPerBand = width >= 860 ? 4 : width >= 520 ? 2 : 1;
     const labelWidth = Math.min(LABEL_WIDTH, Math.max(120, width * 0.28));
     const columnWidth = (width - labelWidth) / columnsPerBand;
-    const bandHeight = PLOT_TOP + rows.length * ROW_HEIGHT + AXIS_HEIGHT;
+    const plotBottom = PLOT_TOP + rows.length * ROW_HEIGHT + AXIS_GAP;
+    const bandHeight = plotBottom + AXIS_HEIGHT;
     const bands = Math.ceil(MEASURES.length / columnsPerBand);
     const gap = 18;
     svg.attr('width', width).attr('height', bands * bandHeight + (bands - 1) * gap)
@@ -312,12 +314,14 @@ export function mount(container, { d3, data, actions }) {
       const inner = columnWidth - 34;
       const domain = shortlistDomain(ids, data, measure.key);
       const x = d3.scaleLog().domain(domain ?? [1, 10]).range([8, inner]);
-      const precisionNote = measure.precisionDependent && columnsPerBand > 1 ? ` · ${PRECISIONS[state.precision].label}` : '';
+      const unit = `${measure.unit} · log`;
       g.append('text').attr('class', 'comparison-measure-title').attr('x', 8).attr('y', 12).text(measure.label);
-      g.append('text').attr('class', 'comparison-measure-sub').attr('x', 8).attr('y', 27)
-        .text(`${measure.unit} · log${precisionNote}`);
+      const subtitle = g.append('text').attr('class', 'comparison-measure-sub').attr('x', 8).attr('y', 27).text(unit);
+      if (measure.precisionDependent) {
+        subtitle.text(`${unit} · ${PRECISIONS[state.precision].label}`);
+        if (subtitle.node().getComputedTextLength() > columnWidth - 16) subtitle.text(unit);
+      }
       const plotTop = PLOT_TOP;
-      const plotBottom = plotTop + rows.length * ROW_HEIGHT;
       const ticks = domain ? logTicks(domain) : [];
       g.append('g').attr('class', 'comparison-grid').selectAll('line').data(ticks).join('line')
         .attr('x1', d => x(d)).attr('x2', d => x(d)).attr('y1', plotTop).attr('y2', plotBottom);
@@ -378,10 +382,14 @@ export function mount(container, { d3, data, actions }) {
       const labels = chart.append('g').attr('class', 'comparison-labels').attr('transform', `translate(0,${top})`);
       rows.forEach((row, rowIndex) => {
         const y = rowIndex * ROW_HEIGHT + ROW_HEIGHT / 2;
+        const fullName = `${rowIndex + 1}. ${row.chip.name}`;
         const label = labels.append('text').attr('class', `comparison-chip-label${row.id === inspectedId ? ' is-inspected' : ''}`)
           .attr('x', labelWidth - 10).attr('y', y + 4).attr('text-anchor', 'end')
           .style('cursor', 'pointer').on('click', () => setInspected(row.id))
-          .text(truncate(`${rowIndex + 1}. ${row.chip.name}`, Math.floor((labelWidth - 14) / 6.4)));
+          .text(fullName);
+        for (let limit = fullName.length - 1; limit > 1 && label.node().getComputedTextLength() > labelWidth - 14; limit -= 1) {
+          label.text(truncate(fullName, limit));
+        }
         label.append('title').text(row.chip.name);
         if (row.screened) {
           labels.append('text').attr('class', 'comparison-screen-tag').attr('x', labelWidth - 10).attr('y', y + 15)
@@ -484,7 +492,7 @@ export function mount(container, { d3, data, actions }) {
         ? `<h4>${escapeHTML(model.model)}</h4><p class="comparison-limit is-missing">Parameter count unavailable, so weight memory cannot be estimated.</p><p class="note">${facts}</p>`
         : `<h4>${escapeHTML(model.model)}</h4>
           <p class="comparison-weight"><strong>${formatWeight(weight)}</strong> of weights at ${format.label}</p>
-          <p class="note">${formatCount(model.parameters)} total parameters × ${format.bytes} bytes ÷ 10<sup>9</sup> · ${facts}</p>`;
+          <p class="note">${formatCount(model.parameters)} total parameters × ${format.bytes} ${format.bytes === 1 ? 'byte' : 'bytes'} ÷ 10<sup>9</sup> · ${facts}</p>`;
     }
     const items = model ? weightRows(model, storage, rows) : [];
     const max = Math.max(1, ...items.map(item => item.count ?? 0));

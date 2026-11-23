@@ -57,9 +57,11 @@ export function mount(container, { d3, data }) {
     </details>`;
   const root = d3.select(container), svg = root.select('.prices-svg');
   const { months, series } = priceSeries(data.prices);
+  const monthDates = months.map(month => new Date(`${month}-01T00:00:00Z`));
   const records = series.flatMap(s => s.rows).filter(row => Number.isFinite(row.median_yoy_pct));
   const select = container.querySelector('.prices-month');
   let selected = months.at(-1), width = 1000;
+  let keyboardPoint = records.at(-1);
   root.select('.prices-month').selectAll('option').data(months).join('option')
     .attr('value', d => d).text(d => monthLabel(new Date(`${d}-01T00:00:00Z`)));
   root.select('.prices-turning').text(series.map(s => {
@@ -69,7 +71,7 @@ export function mount(container, { d3, data }) {
   const symbol = row => d3.symbol().type(row.low_n_flag ? d3.symbolTriangle : row.segment === 'ddr4' ? d3.symbolCircle : d3.symbolSquare).size(row.low_n_flag ? 70 : 40)();
   let x, y;
 
-  function inspect(month) {
+  function inspect(month, preferredSegment = keyboardPoint?.segment) {
     selected = month;
     select.value = month ?? '';
     const index = months.indexOf(month);
@@ -86,11 +88,14 @@ export function mount(container, { d3, data }) {
       tr.append('td').attr('data-label', 'Sample status').attr('class', row.low_n_flag ? 'prices-low' : null)
         .text(!Number.isFinite(row.median_yoy_pct) ? 'No observation' : row.low_n_flag ? 'Low sample · fewer than 20' : '20 or more matched products');
     });
-    svg.selectAll('.prices-point').attr('aria-pressed', row => String(row.month === selected));
+    const available = chosen.filter(row => Number.isFinite(row.median_yoy_pct));
+    keyboardPoint = available.find(row => row.segment === preferredSegment) ?? available[0] ?? keyboardPoint;
+    svg.selectAll('.prices-point').attr('aria-pressed', row => String(row.month === selected))
+      .attr('tabindex', row => row === keyboardPoint ? 0 : -1);
     svg.selectAll('.prices-selection').data(selected && x ? [selected] : []).join('line').attr('class', 'prices-selection')
       .attr('x1', d => x(new Date(`${d}-01T00:00:00Z`))).attr('x2', d => x(new Date(`${d}-01T00:00:00Z`)))
       .attr('y1', 35).attr('y2', 325).lower();
-    svg.selectAll('.prices-selected-mark').data(chosen.filter(row => Number.isFinite(row.median_yoy_pct) && x), d => d.segment).join('path')
+    svg.selectAll('.prices-selected-mark').data(x ? available : [], d => d.segment).join('path')
       .attr('class', 'prices-selected-mark').attr('d', symbol)
       .attr('transform', row => `translate(${x(row.monthDate)},${y(row.median_yoy_pct)}) scale(1.9)`);
   }
@@ -103,11 +108,22 @@ export function mount(container, { d3, data }) {
       // Skip missing observations for point focus; the selector still inspects gaps.
       while (index >= 0 && index < months.length && !records.some(r => r.segment === segment && r.month === months[index])) index += direction;
     } else if (['ArrowUp', 'ArrowDown'].includes(event.key)) segment = segment === 'ddr4' ? 'ddr5' : 'ddr4';
-    else if (['Enter', ' '].includes(event.key)) { event.preventDefault(); inspect(row.month); return; }
+    else if (['Enter', ' '].includes(event.key)) { event.preventDefault(); inspect(row.month, row.segment); return; }
     else return;
     event.preventDefault();
     const node = svg.selectAll('.prices-point').filter(r => r.segment === segment && r.month === months[index]).node();
     node?.focus();
+  }
+
+  function activatePoint(event, row) {
+    // Adjacent hit targets can overlap on narrow screens. Both series share
+    // the readout, so use the closest month on the time axis for pointer input.
+    const [pointerX] = d3.pointer(event, svg.node());
+    const month = event.detail ? months[d3.bisectCenter(monthDates, x.invert(pointerX))] : row.month;
+    inspect(month, row.segment);
+    if (keyboardPoint !== row && keyboardPoint?.month === month && this === document.activeElement) {
+      svg.selectAll('.prices-point').filter(point => point === keyboardPoint).node()?.focus({ preventScroll: true });
+    }
   }
 
   function draw() {
@@ -117,7 +133,7 @@ export function mount(container, { d3, data }) {
     svg.property('hidden', !available).attr('viewBox', `0 0 ${width} ${height}`);
     select.disabled = !months.length;
     if (!available) { inspect(selected); return; }
-    const extent = d3.extent(months, d => new Date(`${d}-01T00:00:00Z`));
+    const extent = [monthDates[0], monthDates.at(-1)];
     if (+extent[0] === +extent[1]) extent[1] = d3.utcMonth.offset(extent[1], 1);
     x = d3.scaleUtc().domain(extent).range([left, width - right]);
     const min = Math.min(0, ...records.map(r => r.median_yoy_pct)), max = Math.max(0, ...records.map(r => r.median_yoy_pct));
@@ -141,14 +157,14 @@ export function mount(container, { d3, data }) {
       .attr('data-segment', s => s.segment).attr('d', s => line(s.rows)).attr('stroke', s => colors[s.segment])
       .attr('stroke-dasharray', s => s.segment === 'ddr5' ? '7 4' : null);
     const points = svg.selectAll('.prices-point').data(records, row => `${row.segment}-${row.month}`).join(enter => {
-      const point = enter.append('g').attr('class', 'prices-point').attr('role', 'button').attr('tabindex', 0);
+      const point = enter.append('g').attr('class', 'prices-point').attr('role', 'button');
       point.append('circle').attr('r', 10).attr('class', 'prices-hit');
       point.append('path').attr('class', 'prices-symbol');
       return point;
     }).attr('data-month', row => row.month).attr('data-segment', row => row.segment)
       .attr('aria-label', row => `${monthLabel(row.monthDate)}, ${row.segment.toUpperCase()}, ${pricePercent(row.median_yoy_pct)}, ${row.pairs} matched products${row.low_n_flag ? ', low sample: fewer than 20' : ''}`)
       .attr('transform', row => `translate(${x(row.monthDate)},${y(row.median_yoy_pct)})`)
-      .on('click', (_, row) => inspect(row.month)).on('focus', (_, row) => inspect(row.month)).on('keydown', movePoint);
+      .on('click', activatePoint).on('focus', (_, row) => inspect(row.month, row.segment)).on('keydown', movePoint);
     points.select('.prices-symbol').attr('d', symbol).attr('fill', row => row.low_n_flag ? 'white' : colors[row.segment]).attr('stroke', row => colors[row.segment]);
     inspect(selected);
   }

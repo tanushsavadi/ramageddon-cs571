@@ -36,7 +36,12 @@ const measures = [
   { key: 'bandwidth', label: 'Memory bandwidth', color: '#9a4c13', shape: 'square' },
   { key: 'ratio', label: 'FLOP/byte', color: '#176b61', shape: 'diamond' },
 ];
-const factor = (value, digits = 2) => !Number.isFinite(value) ? (value === Infinity ? '∞' : 'Unavailable') : `${value.toFixed(digits)}×`;
+const factor = (value, digits = 2) => {
+  if (!Number.isFinite(value)) return value === Infinity ? '∞' : 'Unavailable';
+  if (value === 0) return 'Below numerical range';
+  const fixed = value.toFixed(digits);
+  return `${Number(fixed) === 0 || value >= 1e6 ? value.toExponential(digits) : fixed}×`;
+};
 const exactFit = fit => fit ? `${factor(fit.growth, 6)} [${factor(fit.interval[0], 6)}, ${factor(fit.interval[1], 6)}]` : 'Unavailable';
 
 export function mount(container, { d3, data, actions }) {
@@ -56,7 +61,9 @@ export function mount(container, { d3, data, actions }) {
       <p class="note">Activate a row to select the Explorer precision.</p>
     </div>
     <p class="growth-context note"></p>
-    <ul class="growth-legend" aria-label="Growth measures"></ul>
+    <ul class="growth-legend" aria-label="Growth chart legend">
+      <li class="growth-legend-interval"><svg viewBox="-9 -9 18 18" aria-hidden="true"><path d="M-7,-4V4M-7,0H7M7,-4V4" fill="none" stroke="currentColor"/></svg>Whiskers · approximate 95% intervals</li>
+    </ul>
     <svg class="growth-svg chart" role="group" aria-label="Growth estimates by precision; activate a row to change Explorer precision"></svg>
     <p class="growth-range-note note" hidden>Intervals beyond the displayed range have arrowheads. Exact values are below.</p>
     <p class="growth-selected" role="status" aria-live="polite"></p>
@@ -78,7 +85,8 @@ export function mount(container, { d3, data, actions }) {
   const modeSelect = container.querySelector('.growth-mode');
   let state, results = [], width = 1000;
   const symbol = measure => d3.symbol().type({ circle: d3.symbolCircle, square: d3.symbolSquare, diamond: d3.symbolDiamond }[measure.shape]).size(52)();
-  const legend = root.select('.growth-legend').selectAll('li').data(measures).join('li');
+  const legend = root.select('.growth-legend').selectAll('.growth-legend-measure').data(measures)
+    .join(enter => enter.insert('li', '.growth-legend-interval').attr('class', 'growth-legend-measure'));
   legend.append('svg').attr('viewBox', '-9 -9 18 18').attr('aria-hidden', 'true')
     .append('path').attr('d', symbol).attr('fill', d => d.color);
   legend.append('span').text(d => d.label);
@@ -93,6 +101,7 @@ export function mount(container, { d3, data, actions }) {
     const bounded = values.map(value => Math.max(1e-6, Math.min(1e6, value)));
     const lo = Math.min(...bounded, 0.8), hi = Math.max(...bounded, 1.25);
     const x = d3.scaleLog().domain([Math.max(1e-6, lo / 1.15), Math.min(1e6, hi * 1.15)]).range([left, width - right]).clamp(true);
+    const [min, max] = x.domain();
     svg.attr('viewBox', `0 0 ${width} ${height}`);
     // D3 log ticks can include every minor tick even with a small count hint.
     // Select 1/2/5 ticks explicitly so labels remain separate at 320 px.
@@ -118,7 +127,7 @@ export function mount(container, { d3, data, actions }) {
     svg.selectAll('.growth-reference').data([null]).join('line').attr('class', 'growth-reference')
       .attr('x1', x(1)).attr('x2', x(1)).attr('y1', 25).attr('y2', height - 45).attr('visibility', mobile ? 'hidden' : null);
     svg.selectAll('.growth-reference-label').data([null]).join('text').attr('class', 'growth-reference-label')
-      .attr('x', x(1)).attr('y', 15).attr('text-anchor', 'middle').text('1× · no change');
+      .attr('x', Math.max(46, Math.min(width - 46, x(1)))).attr('y', 15).attr('text-anchor', 'middle').text('1× · no change');
     svg.selectAll('.growth-axis-title').data([null]).join('text').attr('class', 'growth-axis-title')
       .attr('x', (left + width - right) / 2).attr('y', height - 5).attr('text-anchor', 'middle').text('Growth per two years · log scale');
     const rows = svg.selectAll('.growth-row').data(results, d => d.precision).join(enter => {
@@ -157,15 +166,25 @@ export function mount(container, { d3, data, actions }) {
       marks.each(function(measure) {
         const fit = result.fits[measure.key], g = d3.select(this);
         g.selectAll('*').remove();
-        g.append('line').attr('x1', x(fit.interval[0])).attr('x2', x(fit.interval[1])).attr('stroke', measure.color).attr('stroke-width', 2);
-        fit.interval.forEach((value, i) => {
-          const cut = value < x.domain()[0] || value > x.domain()[1];
-          clipped ||= cut;
-          if (cut) g.append('path').attr('d', i ? 'M-5,-4L0,0L-5,4' : 'M5,-4L0,0L5,4').attr('transform', `translate(${x(value)},0)`).attr('fill', 'none').attr('stroke', measure.color);
-          else g.append('line').attr('x1', x(value)).attr('x2', x(value)).attr('y1', -4).attr('y2', 4).attr('stroke', measure.color);
-        });
-        g.append('path').attr('d', symbol(measure)).attr('transform', `translate(${x(fit.growth)},0)`)
-          .attr('fill', measure.color).attr('stroke', 'white').attr('stroke-width', 1);
+        const [lower, upper] = fit.interval;
+        if (upper >= min && lower <= max) {
+          g.append('line').attr('x1', x(lower)).attr('x2', x(upper)).attr('stroke', measure.color).attr('stroke-width', 2);
+        }
+        for (const [value, outside, arrow] of [
+          [lower, lower < min, 'M5,-4L0,0L5,4'],
+          [upper, upper > max, 'M-5,-4L0,0L-5,4'],
+        ]) {
+          if (outside) {
+            clipped = true;
+            g.append('path').attr('d', arrow).attr('transform', `translate(${x(value)},0)`).attr('fill', 'none').attr('stroke', measure.color);
+          } else if (value >= min && value <= max) {
+            g.append('line').attr('x1', x(value)).attr('x2', x(value)).attr('y1', -4).attr('y2', 4).attr('stroke', measure.color);
+          }
+        }
+        if (fit.growth >= min && fit.growth <= max) {
+          g.append('path').attr('d', symbol(measure)).attr('transform', `translate(${x(fit.growth)},0)`)
+            .attr('fill', measure.color).attr('stroke', 'white').attr('stroke-width', 1);
+        }
         g.append('title').text(`${measure.label}: ${exactFit(fit)}`);
       });
     });
@@ -174,6 +193,7 @@ export function mount(container, { d3, data, actions }) {
 
   function render() {
     const mode = modeSelect.value;
+    legend.property('hidden', measure => mode !== 'all' && measure.key !== 'ratio');
     results = growthResults(data.accelerators, state, mode);
     root.select('.growth-context').text(`${state.segment === 'all' ? 'All segments' : state.segment} · ${state.manufacturers === null ? 'All manufacturers' : `${state.manufacturers.length} manufacturers`} · ${state.dateRange[0] ?? 'earliest'}–${state.dateRange[1] ?? 'latest'} · screened rows ${state.includeUncertain ? 'included' : 'excluded'}. ${mode === 'all' ? 'Separate paired sample per precision; all five rows remain visible.' : `Shared sample: ${results[0].rows.length} chips, ${results[0].period}. Both formats required; deduplicated on ${PRECISIONS[results[0].precision].label}. Only FLOP/byte is plotted.`}`);
     const selected = results.find(d => d.precision === state.precision);

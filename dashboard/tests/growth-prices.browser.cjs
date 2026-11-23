@@ -31,6 +31,7 @@ async function main() {
     page.on('pageerror', error => faults.push(error.message));
     page.on('console', message => { if (['warning', 'error'].includes(message.type())) faults.push(message.text()); });
     page.on('response', response => { if (response.status() >= 400) faults.push(`${response.status()} ${response.url()}`); });
+    page.on('requestfailed', request => faults.push(`${request.failure()?.errorText} ${request.url()}`));
     const sample = page.getByRole('combobox', { name: 'Comparison sample' });
     const month = page.getByRole('combobox', { name: 'Inspect month' });
     const panel = page.locator('.prices-inspection');
@@ -139,9 +140,15 @@ async function main() {
     });
 
     await scenario('keyboard month/series navigation, selector and Previous/Next preserve visible exact values', async () => {
+      assert.equal(await page.locator('.prices-point[tabindex="0"]').count(), 1);
       await pricePoint(page, 'ddr4', '2025-04').focus();
       await page.keyboard.press('ArrowRight');
       assert.equal(await month.inputValue(), '2025-05');
+      assert.equal(await pricePoint(page, 'ddr4', '2025-05').getAttribute('tabindex'), '0');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.getByRole('button', { name: 'Previous price month' }).evaluate(n => n === document.activeElement), true);
+      await page.keyboard.press('Shift+Tab');
+      assert.equal(await pricePoint(page, 'ddr4', '2025-05').evaluate(n => n === document.activeElement), true);
       await page.keyboard.press('ArrowDown');
       assert.equal(await pricePoint(page, 'ddr5', '2025-05').evaluate(n => n === document.activeElement), true);
       await page.keyboard.press('Home');
@@ -191,10 +198,22 @@ async function main() {
     for (const width of [390, 320]) await scenario(`${width}px: hidden-mount resizing, touch, exact values and no horizontal overflow`, async () => {
       const mobile = await browser.newPage({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true });
       mobile.on('pageerror', error => faults.push(error.message));
+      mobile.on('console', message => { if (['warning', 'error'].includes(message.type())) faults.push(message.text()); });
+      mobile.on('response', response => { if (response.status() >= 400) faults.push(`${response.status()} ${response.url()}`); });
+      mobile.on('requestfailed', request => faults.push(`${request.failure()?.errorText} ${request.url()}`));
       await mobile.goto(`${base}#prices`);
       await mobile.locator('.prices-point').first().waitFor();
       await mobile.waitForFunction(() => document.querySelector('.prices-svg').viewBox.baseVal.width < 400);
       assert.equal(await noOverflow(mobile), true);
+      const targetMonth = width === 320 ? '2025-04' : '2026-02';
+      const target = pricePoint(mobile, 'ddr5', targetMonth);
+      await target.scrollIntoViewIfNeeded();
+      const center = await target.evaluate(point => {
+        const { e, f } = point.getScreenCTM();
+        return { x: e, y: f };
+      });
+      await mobile.touchscreen.tap(center.x, center.y);
+      assert.equal(await mobile.getByRole('combobox', { name: 'Inspect month' }).inputValue(), targetMonth);
       await mobile.getByRole('combobox', { name: 'Inspect month' }).selectOption('2025-04');
       assert.match(await mobile.locator('.prices-inspection').innerText(), /-20\.85%/);
       await mobile.getByRole('button', { name: 'Next price month' }).tap();
@@ -240,6 +259,27 @@ async function main() {
       assert.ok(result.paths.every(path => (path.match(/M/g) || []).length === 2));
       assert.match(result.details, /April 2025/);
       assert.equal((result.details.match(/No observation/g) || []).length, 2);
+    });
+
+    await scenario('filtered growth shows one outward arrow for an off-scale interval and preserves tiny positive bounds', async () => {
+      await page.getByRole('link', { name: 'Hardware trends' }).click();
+      const from = page.getByRole('combobox', { name: 'From release year' });
+      const through = page.getByRole('combobox', { name: 'Through release year' });
+      await from.selectOption('2017');
+      await through.selectOption('2017');
+      const estimate = growthRow(page, 'tensor16').locator('[data-measure="compute"]');
+      assert.deepEqual(await estimate.locator('path').evaluateAll(nodes => nodes.map(node => node.getAttribute('d'))), ['M-5,-4L0,0L-5,4']);
+      assert.equal(await page.locator('.growth-range-note').isVisible(), true);
+      await reset();
+      await from.selectOption('2022');
+      await through.selectOption('2022');
+      await sample.selectOption('fp32-tensor16');
+      await page.locator('.growth-values > summary').click();
+      const bounds = await page.locator('.growth-values tr').filter({ hasText: 'FP32' }).locator('[data-label="FLOP/byte"]').innerText();
+      assert.match(bounds, /\[1\.479179e-10×,/);
+      await page.locator('.growth-values > summary').click();
+      await sample.selectOption('all');
+      await reset();
     });
 
     await scenario('synthetic same-date, tiny, empty, extreme-interval growth and empty prices mount without invalid SVG', async () => {

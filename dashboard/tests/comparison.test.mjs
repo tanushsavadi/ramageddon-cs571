@@ -68,6 +68,15 @@ test('the H200/Rubin order depends on configuration at FP16 but not at FP8', asy
   assert.deepEqual(configurationSwaps(comparisonRows([H100, H200], data, 'tensor16')), []);
 });
 
+test('a tie at the end of a configuration range is not an order reversal', () => {
+  const row = (epoch, official) => ({
+    epoch: { ratio: { value: epoch, status: 'ok' } },
+    configs: official.map(value => ({ values: { ratio: { value, status: 'ok' } } })),
+  });
+  assert.deepEqual(configurationSwaps([row(100, [200]), row(200, [])]), []);
+  assert.equal(configurationSwaps([row(100, [200]), row(150, [])]).length, 1);
+});
+
 test('FP32 has no official field and lowest float names the format used', async () => {
   const data = await snapshot();
   const [fp32] = comparisonRows([H100], data, 'fp32');

@@ -46,6 +46,8 @@ async function verifyDemo(browser) {
   await page.keyboard.press('Delete');
   assert.equal((await shortlistNames(page)).length, 2);
   assert.equal(await page.locator('#selection-count').innerText(), '2');
+  assert.match(await page.locator('#comparison [data-inspector] h4').innerText(), /H200 SXM/);
+  assert.equal(await page.locator('#comparison [data-inspect]:focus').getAttribute('aria-pressed'), 'true');
 
   // Weights: keyboard lookup and storage change.
   const input = page.locator('#comparison [data-model-input]');
@@ -70,6 +72,16 @@ async function verifyDemo(browser) {
   await page.locator('#comparison [data-precision-label]', { hasText: 'FP8' }).waitFor();
   assert.match(await finding(page), /At FP8, NVIDIA H100 SXM5 80GB .* 590\.7/);
 
+  await input.fill('MobileNetV2');
+  await input.press('Enter');
+  assert.match(await page.locator('#comparison [data-model-readout]').innerText(), /6\.8 MB of weights/);
+
+  // An unmatched query must never show the previous model's estimate.
+  await input.fill('No such model in the snapshot');
+  await input.press('Tab');
+  assert.match(await page.locator('#comparison [data-model-readout]').innerText(), /No unique model/);
+  assert.match(await weightsTable(page), /Choose a model to calculate chip counts/);
+
   // Missing parameter count.
   const missing = await page.evaluate(async () => {
     const text = await (await fetch('../data/processed/models.csv')).text();
@@ -83,9 +95,14 @@ async function verifyDemo(browser) {
   await input.press('Enter');
   await page.locator('#comparison input[value="fp16"]').check();
 
-  // Empty state.
-  await page.locator('#comparison [data-clear]').click();
-  assert.equal(await page.locator('#comparison [data-empty]').isVisible(), true);
+  // Clear by keyboard and move focus to the visible empty-state link.
+  await page.locator('#comparison [data-clear]').press('Enter');
+  const empty = page.locator('#comparison [data-empty]');
+  assert.equal(await empty.isVisible(), true);
+  assert.equal(await empty.locator('a:focus').count(), 1);
+  await page.goto(`${base}?ramView=1&chip=${H100}#comparison`);
+  await page.locator('#comparison [data-inspect]').press('Delete');
+  assert.equal(await empty.locator('a:focus').count(), 1);
   assert.equal(await page.locator('#comparison [data-t1]').isVisible(), false);
   assert.deepEqual(errors, []);
   await page.close();
@@ -116,12 +133,38 @@ async function verifySharedEdgeCases(browser) {
   await context.close();
 }
 
+async function verifyRankings(browser) {
+  const page = await browser.newPage();
+  await page.goto(`${base}?ramView=1&precision=fp32&chip=${H100}&chip=${H200}#comparison`);
+  await page.locator('#comparison .comparison-epoch').first().waitFor();
+  assert.match(await finding(page), /At FP32.*Epoch snapshot/);
+  assert.doesNotMatch(await finding(page), /official/i);
+  await page.locator('#comparison .comparison-table-wrap summary').click();
+  assert.match(await page.locator('#comparison [data-table]').innerText(), /official table has no FP32 field/i);
+
+  await page.goto(`${base}?ramView=1&chip=nvidia-gb200&chip=nvidia-gb300-blackwell-ultra#comparison`);
+  await page.locator('#comparison .comparison-epoch').first().waitFor();
+  assert.match(await finding(page), /GB200 and NVIDIA GB300 .*tie for the highest Epoch ratio at 312\.5 FLOP\/byte/);
+  assert.match(await finding(page), /Order from highest: NVIDIA GB200 = NVIDIA GB300/);
+  await page.close();
+}
+
 async function verifyMobile(browser, width) {
   const page = await browser.newPage({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true });
   await page.goto(`${base}?demo=1#comparison`);
   await page.locator('#comparison .comparison-epoch').first().waitFor();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(overflow <= 0, `page overflows by ${overflow}px at ${width}px`);
+  // The 320px layout previously clipped the unit line and could put values in the chip-label column.
+  await page.evaluate(() => document.fonts.ready);
+  const clipped = await page.locator('#comparison .comparison-value, #comparison .comparison-measure-sub')
+    .evaluateAll(labels => labels.filter(label => {
+      const box = label.getBBox();
+      const chart = label.ownerSVGElement.getBoundingClientRect();
+      const rect = label.getBoundingClientRect();
+      return box.x < 0 || rect.right > chart.right;
+    }).map(label => label.textContent));
+  assert.deepEqual(clipped, [], `clipped chart text at ${width}px`);
   await page.locator('#comparison input[value="fp8"]').tap();
   assert.match(await page.locator('#comparison [data-model-readout]').innerText(), /671 GB/);
   await page.close();
@@ -135,6 +178,7 @@ async function main() {
   try {
     await verifyDemo(browser);
     await verifySharedEdgeCases(browser);
+    await verifyRankings(browser);
     await verifyMobile(browser, 390);
     await verifyMobile(browser, 320);
     console.log('Chrome passed comparison keyboard, linked precision, weights, shared URL and 390/320 px checks.');

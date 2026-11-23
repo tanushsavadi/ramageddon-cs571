@@ -38,8 +38,8 @@ that adding a far-off chip such as the K80 compresses the rest.
 ## Q3 · Figure choices
 
 All captures come from the running dashboard on the `2026-11-04-r2` data at 1,200 CSS px and 2× density.
-Base: `origin/main` as downloaded on 2026-11-23, plus the `feat/chip-model-comparison` commits (fill in the
-pushed commit hash here: `<commit>`).
+Capture commit: `fd8fc6826a085cc33bb317c2aaf0b7d570904313` on `feat/chip-model-comparison`.
+The original PR implementation and rationale were reviewed at `27cacbdbe5446cdf6b6868a20669b84c89246dd4`.
 
 | Figure | Inputs | What it shows |
 | --- | --- | --- |
@@ -89,8 +89,8 @@ touch layouts without horizontal overflow. `explorer.browser.cjs` still passes.
 
 ## Live demo · 60-second script
 
-1. Open `#comparison?demo=1`. The finding answers T1: H100 needs the most arithmetic per byte at FP16.
+1. Open `/dashboard/?demo=1#comparison`. The finding answers T1: H100 needs the most arithmetic per byte at FP16.
 2. Switch to FP8 in Hardware trends and come back. The values double and the order holds.
-3. Add Vera Rubin. Its two official configurations bracket H200, so the finding says the order depends on configuration.
+3. Switch back to dense FP16/BF16 and add Vera Rubin. Its two official configurations bracket H200, so the finding says the order depends on configuration.
 4. Arrow to B200 and point out Epoch 7.7 vs official 8.0 TB/s, with the source link.
 5. In the calculator, DeepSeek-V3 needs at least 17 H100s at FP16 and 9 at FP8. Stress that this is the weights-only lower bound.

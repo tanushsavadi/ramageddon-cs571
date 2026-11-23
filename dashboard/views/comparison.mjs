@@ -26,7 +26,10 @@ export function formatValue(value) {
   return Number(value.toFixed(digits)).toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
-const formatGB = value => Number(value.toFixed(1)).toLocaleString('en-US', { maximumFractionDigits: 1 });
+function formatWeight(value) {
+  if (value < 1) return `${(value * 1000).toLocaleString('en-US', { maximumSignificantDigits: 4 })} MB`;
+  return `${value.toLocaleString('en-US', { maximumFractionDigits: 1 })} GB`;
+}
 const formatCount = value => value.toLocaleString('en-US');
 
 function cellText(cell) {
@@ -141,7 +144,12 @@ export function mount(container, { d3, data, actions }) {
   modelInput.value = model?.model ?? '';
   container.querySelector(`input[value="${storage}"]`).checked = true;
 
-  $('[data-clear]').addEventListener('click', () => actions.clearSelection());
+  const emptyLink = $('[data-empty] a');
+  $('[data-clear]').addEventListener('click', () => {
+    actions.clearSelection();
+    emptyLink.focus();
+    announce('Shortlist cleared.');
+  });
 
   shortlist.addEventListener('click', event => {
     const remove = event.target.closest('[data-remove]');
@@ -152,7 +160,9 @@ export function mount(container, { d3, data, actions }) {
       actions.toggleChip(id);
       announce(`Removed ${name} from the shortlist.`);
       const buttons = [...shortlist.querySelectorAll('[data-inspect]')];
-      (buttons[Math.min(index, buttons.length - 1)] ?? $('[data-clear]')).focus();
+      const next = buttons[Math.min(index, buttons.length - 1)];
+      if (next) setInspected(next.dataset.inspect);
+      (next ?? emptyLink).focus();
       return;
     }
     const inspect = event.target.closest('[data-inspect]');
@@ -182,20 +192,12 @@ export function mount(container, { d3, data, actions }) {
   });
 
   modelInput.addEventListener('input', () => {
-    const found = findModel(data.modelsByName, modelInput.value);
-    if (found || !modelInput.value.trim()) {
-      model = found;
-      renderWeights(true);
-    } else {
-      renderWeights(false);
-    }
+    model = findModel(data.modelsByName, modelInput.value);
+    renderWeights(Boolean(model));
   });
   modelInput.addEventListener('change', () => {
-    const found = findModel(data.modelsByName, modelInput.value);
-    if (found) {
-      model = found;
-      modelInput.value = found.model;
-    }
+    model = findModel(data.modelsByName, modelInput.value);
+    if (model) modelInput.value = model.model;
     renderWeights(true);
   });
   for (const radio of container.querySelectorAll('input[name="comparison-storage"]')) {
@@ -257,15 +259,29 @@ export function mount(container, { d3, data, actions }) {
     if (ranked.length) {
       const top = ranked[0];
       const format = top.epoch.ratio.format ? ` (${top.epoch.ratio.format})` : '';
-      parts.push(ranked.length > 1
-        ? `At ${label}, ${top.chip.name} needs the most arithmetic per byte: ${formatValue(top.epoch.ratio.value)} FLOP/byte${format} in the Epoch snapshot. Order from highest: ${ranked.map(row => row.chip.name).join(' › ')}.`
-        : `At ${label}, ${top.chip.name} has ${formatValue(top.epoch.ratio.value)} FLOP/byte${format} in the Epoch snapshot.`);
+      const tied = ranked.filter(row => row.epoch.ratio.value === top.epoch.ratio.value);
+      const value = `${formatValue(top.epoch.ratio.value)} FLOP/byte`;
+      if (tied.length > 1) {
+        parts.push(`At ${label}, ${tied.map(row => row.chip.name).join(' and ')} tie for the highest Epoch ratio at ${value}.`);
+      } else {
+        parts.push(ranked.length > 1
+          ? `At ${label}, ${top.chip.name} needs the most arithmetic per byte: ${value}${format} in the Epoch snapshot.`
+          : `At ${label}, ${top.chip.name} has ${value}${format} in the Epoch snapshot.`);
+      }
+      if (ranked.length > 1) {
+        const order = ranked.map((row, index) => {
+          if (!index) return row.chip.name;
+          const same = row.epoch.ratio.value === ranked[index - 1].epoch.ratio.value;
+          return `${same ? ' = ' : ' › '}${row.chip.name}`;
+        }).join('');
+        parts.push(`Order from highest: ${order}.`);
+      }
     }
     const swaps = configurationSwaps(rows);
     if (swaps.length) {
       parts.push(`The order depends on configuration for ${swaps.map(([a, b]) => `${a.chip.name} and ${b.chip.name}`).join('; ')}.`);
-    } else if (ranked.length > 1 && rows.some(row => row.configs.length)) {
-      parts.push('Official NVIDIA configurations do not change this order.');
+    } else if (ranked.length > 1 && ranked.some(row => row.configs.some(config => config.values.ratio.status === 'ok'))) {
+      parts.push('The available official NVIDIA ratios show no order reversal.');
     }
     if (unavailable.length) parts.push(`No comparable ratio for ${unavailable.map(row => row.chip.name).join(', ')}.`);
     finding.textContent = parts.join(' ');
@@ -296,7 +312,7 @@ export function mount(container, { d3, data, actions }) {
       const inner = columnWidth - 34;
       const domain = shortlistDomain(ids, data, measure.key);
       const x = d3.scaleLog().domain(domain ?? [1, 10]).range([8, inner]);
-      const precisionNote = measure.precisionDependent ? ` · ${PRECISIONS[state.precision].label}` : '';
+      const precisionNote = measure.precisionDependent && columnsPerBand > 1 ? ` · ${PRECISIONS[state.precision].label}` : '';
       g.append('text').attr('class', 'comparison-measure-title').attr('x', 8).attr('y', 12).text(measure.label);
       g.append('text').attr('class', 'comparison-measure-sub').attr('x', 8).attr('y', 27)
         .text(`${measure.unit} · log${precisionNote}`);
@@ -335,7 +351,7 @@ export function mount(container, { d3, data, actions }) {
             .attr('d', d3.symbol(d3.symbolDiamond, 120)()).attr('transform', `translate(${x(cell.value)},${y})`);
         }
         if (epoch.status === 'ok') {
-          r.append('circle').attr('class', `comparison-epoch${row.screened ? ' is-screened' : ''}`)
+          r.append('circle').attr('class', `comparison-epoch${row.screened && measure.precisionDependent ? ' is-screened' : ''}`)
             .attr('cx', x(epoch.value)).attr('cy', y).attr('r', 5);
         }
         const values = [epoch.status === 'ok' ? epoch.value : null, ...configs.map(cell => cell.value)]
@@ -344,9 +360,15 @@ export function mount(container, { d3, data, actions }) {
         const label = epoch.status === 'ok' ? unique.join(' / ') : `${unique.join(' / ')} · Epoch ${STATUS_TEXT[epoch.status].toLowerCase()}`;
         const right = x(extent[1]) + 9;
         const text = r.append('text').attr('class', 'comparison-value').attr('y', y + 4).text(label);
-        const estimate = label.length * 6.6;
-        if (right + estimate > columnWidth - 4) text.attr('x', x(extent[0]) - 9).attr('text-anchor', 'end');
-        else text.attr('x', right);
+        const labelWidth = text.node().getComputedTextLength();
+        const left = x(extent[0]) - 9;
+        if (right + labelWidth <= columnWidth - 4) {
+          text.attr('x', right);
+        } else if (left - labelWidth >= 4) {
+          text.attr('x', left).attr('text-anchor', 'end');
+        } else {
+          text.attr('x', 4).attr('y', y + 16);
+        }
         r.append('title').text(`${row.chip.name}: ${label} ${measure.unit}`);
       });
     });
@@ -461,7 +483,7 @@ export function mount(container, { d3, data, actions }) {
       readout.innerHTML = weight === null
         ? `<h4>${escapeHTML(model.model)}</h4><p class="comparison-limit is-missing">Parameter count unavailable, so weight memory cannot be estimated.</p><p class="note">${facts}</p>`
         : `<h4>${escapeHTML(model.model)}</h4>
-          <p class="comparison-weight"><strong>${formatGB(weight)} GB</strong> of weights at ${format.label}</p>
+          <p class="comparison-weight"><strong>${formatWeight(weight)}</strong> of weights at ${format.label}</p>
           <p class="note">${formatCount(model.parameters)} total parameters × ${format.bytes} bytes ÷ 10<sup>9</sup> · ${facts}</p>`;
     }
     const items = model ? weightRows(model, storage, rows) : [];
@@ -471,6 +493,7 @@ export function mount(container, { d3, data, actions }) {
       : `Minimum chips to hold ${model?.model ?? 'the selected model'} at ${format.label}, weights only`;
     $('[data-weights]').innerHTML = !rows.length
       ? '<tr><td colspan="3" class="note">No chips shortlisted.</td></tr>'
+      : !model ? '<tr><td colspan="3" class="note">Choose a model to calculate chip counts.</td></tr>'
       : items.map(item => `<tr class="${item.kind === 'official' ? 'is-official' : ''}">
           <th scope="row">${escapeHTML(item.label)}${item.note ? `<br><span class="note">${escapeHTML(item.note)}</span>` : ''}
             ${item.confirmedBy?.length ? `<br><span class="note">Matches official ${escapeHTML(item.confirmedBy.join(' and '))}</span>` : ''}</th>
@@ -483,7 +506,7 @@ export function mount(container, { d3, data, actions }) {
       const first = items.find(item => item.count !== null);
       announce(!model ? 'No model selected.'
         : weight === null ? `${model.model}: parameter count unavailable.`
-          : `${model.model} at ${format.label}: ${formatGB(weight)} GB of weights.${first ? ` ${first.label} needs at least ${first.count}.` : ''}`);
+          : `${model.model} at ${format.label}: ${formatWeight(weight)} of weights.${first ? ` ${first.label} needs at least ${first.count}.` : ''}`);
     }
   }
 

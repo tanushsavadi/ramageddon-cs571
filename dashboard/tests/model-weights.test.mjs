@@ -36,6 +36,11 @@ test('exact divisibility does not round up an extra chip', () => {
   assert.equal(chipsNeeded(1, 80), 1);
 });
 
+test('a real excess above an exact multiple rounds up', () => {
+  assert.equal(chipsNeeded(0.14, 0.01), 14);
+  assert.equal(chipsNeeded(160.00000000001, 80), 3);
+});
+
 test('missing model counts and inapplicable capacity give unavailable states', async () => {
   const data = await snapshot();
   const unknown = data.models.find(model => model.parameters === null);

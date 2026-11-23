@@ -40,8 +40,10 @@ export function applicableCapacity(chip) {
 // multiple (for example 160 GB on 80 GB chips) gives 2, not 3.
 export function chipsNeeded(weightGB, capacity) {
   if (!positive(weightGB) || !positive(capacity)) return null;
-  const quotient = Number((weightGB / capacity).toPrecision(12));
-  return Math.max(1, Math.ceil(quotient));
+  const quotient = weightGB / capacity;
+  const nearest = Math.round(quotient);
+  const tolerance = Number.EPSILON * nearest;
+  return Math.max(1, Math.abs(quotient - nearest) <= tolerance ? nearest : Math.ceil(quotient));
 }
 
 // Estimator rows: one per shortlisted chip plus its official configurations with a capacity.

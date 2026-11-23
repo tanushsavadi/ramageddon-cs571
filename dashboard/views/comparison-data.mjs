@@ -182,15 +182,14 @@ export function rowExtent(row, measure) {
 }
 
 // Pairs of chips whose FLOP/byte order depends on which source or configuration is used. Two chips swap
-// when their ranges across Epoch and official values overlap and at least one has more than one value.
+// when one can be strictly above or below the other across Epoch and official values.
 export function configurationSwaps(rows) {
   const ranged = rows.map(row => ({ row, extent: rowExtent(row, 'ratio') })).filter(item => item.extent);
   const swaps = [];
   for (let i = 0; i < ranged.length; i += 1) {
     for (let j = i + 1; j < ranged.length; j += 1) {
       const [a, b] = [ranged[i].extent, ranged[j].extent];
-      const overlap = a[0] <= b[1] && b[0] <= a[1];
-      if (overlap && (a[0] !== a[1] || b[0] !== b[1])) swaps.push([ranged[i].row, ranged[j].row]);
+      if (a[0] < b[1] && b[0] < a[1]) swaps.push([ranged[i].row, ranged[j].row]);
     }
   }
   return swaps;

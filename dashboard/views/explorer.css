@@ -136,8 +136,12 @@
 
 .guide-body { max-inline-size: 68rem; }
 .guide-preview, .guide-note { max-inline-size: 72ch; }
-.guide-actions [data-apply] { background: var(--accent); border-color: var(--accent); color: white; }
+.guide-actions [data-apply] { display: inline-flex; align-items: center; gap: .45rem; background: var(--accent); border-color: var(--accent); color: white; }
 .guide-actions [data-apply]:not(:disabled):hover { background: var(--accent-deep); }
+@media (prefers-reduced-motion: no-preference) {
+  .guide-actions [data-apply] svg { transition: transform 160ms ease-out; }
+  .guide-actions [data-apply]:is(:hover, :focus-visible) svg { transform: translateX(2px); }
+}
 @media (pointer: coarse) {
   .explorer .explorer-modes button, .explorer .chip-search, .explorer .chip-list button { min-height: 40px; }
 }

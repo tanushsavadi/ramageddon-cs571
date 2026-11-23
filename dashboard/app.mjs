@@ -37,6 +37,28 @@ async function start() {
     roofline.scrollIntoView({ block: 'start' });
     roofline.querySelector('summary').focus({ preventScroll: true });
   }
+  const chartLinks = [...document.querySelectorAll('.hardware-navigation a')];
+  function navigateToChart() {
+    const current = chartLinks.find(link => link.hash === location.hash);
+    for (const link of chartLinks) {
+      if (link === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    if (!current) return;
+    const target = $(current.hash.slice(1));
+    if (target === roofline) openRoofline();
+    else {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
+    }
+  }
+  for (const link of chartLinks) {
+    link.addEventListener('click', event => {
+      if (link.hash !== location.hash || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      navigateToChart();
+    });
+  }
   const updateExplorer = mountExplorer($('explorer-view'), { d3, data: hardware, actions });
   const updateGuides = mountGuides($('explorer-guide-slot'), { data: hardware, actions, openRoofline });
   $('hardware').querySelector('.mobile-chip-search').addEventListener('click', () => {
@@ -60,11 +82,15 @@ async function start() {
   }
   subscribe(update);
   navigate();
-  window.addEventListener('hashchange', navigate);
+  window.addEventListener('hashchange', () => {
+    navigate();
+    navigateToChart();
+  });
   $('dashboard').hidden = false;
   update(getState());
   mountShare($('share-control'), { getState });
   $('load-status').hidden = true;
+  navigateToChart();
 }
 
 start().catch(error => {

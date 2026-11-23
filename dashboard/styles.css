@@ -101,6 +101,18 @@ h1 { font: 600 clamp(2.25rem, 3.7vw, 3.5rem)/1.02 var(--display); letter-spacing
 .controls { align-self: start; }
 .hardware-entry { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .7rem; }
 #explorer-guide-slot { flex: 1 1 10rem; min-width: 0; }
+.hardware-navigation { display: flex; flex-wrap: wrap; gap: .1rem .95rem; }
+.hardware-navigation a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .8rem;
+  font-weight: 650;
+}
+.hardware-navigation a:is(:hover, [aria-current]) { color: var(--accent-deep); text-decoration: underline; }
+#hardware :is(#explorer-view, #roofline, #growth-view) { scroll-margin-block-start: .75rem; }
 .mobile-chip-search { display: none; font-size: .78rem; padding-block: .15rem; }
 .control-row, .filter-row { display: flex; flex-wrap: wrap; gap: .65rem 1rem; align-items: end; }
 .field, .year-range { font-size: .8rem; font-weight: 650; }
@@ -212,6 +224,7 @@ footer {
   .controls { border-bottom: 0; padding-bottom: 0; }
   .hardware-entry { margin-bottom: -.55rem; }
   .hardware-entry:has(.explorer-guides[open]) #explorer-guide-slot { flex-basis: 100%; }
+  .hardware-navigation { flex: 1 1 100%; }
   .control-row, .filter-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .55rem; }
   .filter-row { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
   .precision-field, .metric-field, .year-range { grid-column: 1 / -1; }
@@ -230,4 +243,5 @@ footer {
 @media (pointer: coarse) {
   button, select, .vendor-filter summary { min-height: 40px; }
   .check-field, .navigation a, .sample-filters > summary { min-height: 42px; }
+  .hardware-navigation a { min-height: 40px; }
 }

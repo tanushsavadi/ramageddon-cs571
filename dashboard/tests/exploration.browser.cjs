@@ -309,6 +309,29 @@ async function verifySharing(browser) {
   await context.close();
 }
 
+async function verifySectionNavigation(browser) {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+  const faults = observe(page);
+  await page.goto(base);
+  const navigation = page.getByRole('navigation', { name: 'Jump to a hardware chart' });
+  const plot = navigation.getByRole('link', { name: 'Plot' });
+  await plot.press('Enter');
+  await page.waitForFunction(() => document.activeElement.id === 'explorer-view');
+  assert.equal(await plot.getAttribute('aria-current'), 'location');
+
+  const roofline = navigation.getByRole('link', { name: 'Roofline' });
+  await roofline.click();
+  await page.waitForFunction(() => document.activeElement === document.querySelector('#roofline > summary'));
+  assert.equal(await page.locator('#roofline').getAttribute('open'), '');
+
+  await page.goto(new URL('#growth-view', base).href);
+  await page.waitForFunction(() => document.activeElement.id === 'growth-view');
+  assert.equal(await navigation.getByRole('link', { name: 'Growth' }).getAttribute('aria-current'), 'location');
+  assert.equal(await page.getByRole('link', { name: 'Hardware trends' }).getAttribute('aria-current'), 'page');
+  assert.deepEqual(faults, []);
+  await page.close();
+}
+
 async function verifyMobile(browser, width) {
   const page = await browser.newPage({
     viewport: { width, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
@@ -351,6 +374,7 @@ async function run() {
     await verifyGuides(browser);
     await verifyRoofline(browser);
     await verifySharing(browser);
+    await verifySectionNavigation(browser);
     await verifyMobile(browser, 390);
     await verifyMobile(browser, 320);
     console.log('Chrome passed guided states, Roofline regimes, share links and 390/320 px touch flows.');

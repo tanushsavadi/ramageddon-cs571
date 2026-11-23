@@ -47,7 +47,7 @@ const exactFit = fit => fit ? `${factor(fit.growth, 6)} [${factor(fit.interval[0
 export function mount(container, { d3, data, actions }) {
   container.classList.add('growth');
   container.innerHTML = `
-    <h2>Growth by precision</h2>
+    <h2 id="growth-title">Growth by precision</h2>
     <p class="note">Has peak compute grown faster than off-chip bandwidth? Compare estimated growth per two years.</p>
     <div class="growth-toolbar">
       <label class="field">Comparison sample

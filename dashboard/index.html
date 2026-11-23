@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RAMageddon · When Moore Met the Memory Wall</title>
   <link rel="icon" href="data:,">
+  <link rel="preload" href="./vendor/fonts/source-serif-4-latin-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./views/explorer.css">
   <link rel="stylesheet" href="./views/roofline.css">
@@ -40,11 +41,16 @@
         <div class="hardware-entry">
           <div id="explorer-guide-slot"></div>
           <button type="button" class="quiet-button mobile-chip-search">Jump to chip search</button>
+          <nav class="hardware-navigation" aria-label="Jump to a hardware chart">
+            <a href="#explorer-view">Plot</a>
+            <a href="#roofline">Roofline</a>
+            <a href="#growth-view">Growth</a>
+          </nav>
         </div>
         <div id="hardware-controls"></div>
-        <section id="explorer-view" class="panel"></section>
+        <section id="explorer-view" class="panel" tabindex="-1" aria-labelledby="explorer-title"></section>
         <details id="roofline" class="panel roofline"></details>
-        <section id="growth-view" class="panel"></section>
+        <section id="growth-view" class="panel" tabindex="-1" aria-labelledby="growth-title"></section>
       </section>
       <section id="comparison" class="panel" hidden></section>
       <section id="prices" class="panel" hidden></section>

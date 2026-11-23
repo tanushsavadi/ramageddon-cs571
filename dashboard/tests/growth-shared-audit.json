@@ -1,0 +1,318 @@
+{
+  "source": "Independent Python scripts/audit_growth.py dedupe() and growth(); frozen 2026-11-04-r2; eligibility requires both formats before first-format deduplication.",
+  "comparisons": [
+    {
+      "mode": "fp32-tensor16",
+      "includeUncertain": true,
+      "ids": [
+        "google-tpu-v2",
+        "nvidia-tesla-v100-sxm2-16-gb",
+        "nvidia-tesla-v100-pcie-16-gb",
+        "nvidia-tesla-v100s-pcie-32-gb",
+        "nvidia-a100",
+        "nvidia-a100-sxm4-40-gb",
+        "nvidia-a100-pcie",
+        "nvidia-a40-pcie",
+        "nvidia-a100-sxm4-80-gb",
+        "amd-radeon-instinct-mi250x",
+        "biren-br100",
+        "nvidia-h100-pcie",
+        "nvidia-h100-sxm5-80gb",
+        "nvidia-l40",
+        "amazon-trainium1",
+        "nvidia-a800-pcie-40-gb",
+        "amd-instinct-mi300a",
+        "nvidia-h800-sxm5",
+        "nvidia-gh100",
+        "nvidia-l4",
+        "meta-mtia-v1-mtia-100",
+        "nvidia-gh200",
+        "nvidia-l20-pcle",
+        "nvidia-hgx-h20",
+        "nvidia-l2-pcle",
+        "amd-instinct-mi300x",
+        "mtt-s4000",
+        "meta-mtia-v2-mtia-200",
+        "intel-habana-gaudi3",
+        "amd-instinct-mi325x",
+        "nvidia-b200",
+        "nvidia-h200-sxm",
+        "nvidia-gb200",
+        "nvidia-gb300-blackwell-ultra",
+        "nvidia-b300-blackwell-ultra",
+        "amazon-trainium3"
+      ],
+      "fits": [
+        {
+          "compute": {
+            "n": 36,
+            "span": "2017-2025",
+            "g": 1.6097006367041942,
+            "lo": 1.1921751451491491,
+            "hi": 2.173452575612721
+          },
+          "bandwidth": {
+            "n": 36,
+            "span": "2017-2025",
+            "g": 1.4794947019854374,
+            "lo": 1.105820721342659,
+            "hi": 1.9794389189463433
+          },
+          "ratio": {
+            "n": 36,
+            "span": "2017-2025",
+            "g": 1.0880070300650784,
+            "lo": 0.8419683246303539,
+            "hi": 1.4059427924331163
+          }
+        },
+        {
+          "compute": {
+            "n": 36,
+            "span": "2017-2025",
+            "g": 1.8180169380328688,
+            "lo": 1.3672008687832038,
+            "hi": 2.417483533283586
+          },
+          "bandwidth": {
+            "n": 36,
+            "span": "2017-2025",
+            "g": 1.4794947019854374,
+            "lo": 1.105820721342659,
+            "hi": 1.9794389189463433
+          },
+          "ratio": {
+            "n": 36,
+            "span": "2017-2025",
+            "g": 1.2288093601100052,
+            "lo": 1.0495987578360888,
+            "hi": 1.4386187409434474
+          }
+        }
+      ]
+    },
+    {
+      "mode": "fp32-tensor16",
+      "includeUncertain": false,
+      "ids": [
+        "google-tpu-v2",
+        "nvidia-tesla-v100-sxm2-16-gb",
+        "nvidia-tesla-v100-pcie-16-gb",
+        "nvidia-tesla-v100s-pcie-32-gb",
+        "nvidia-a100",
+        "nvidia-a100-sxm4-40-gb",
+        "nvidia-a100-pcie",
+        "nvidia-a40-pcie",
+        "nvidia-a100-sxm4-80-gb",
+        "amd-radeon-instinct-mi250x",
+        "biren-br100",
+        "nvidia-h100-pcie",
+        "nvidia-h100-sxm5-80gb",
+        "nvidia-l40",
+        "amazon-trainium1",
+        "nvidia-a800-pcie-40-gb",
+        "amd-instinct-mi300a",
+        "nvidia-h800-sxm5",
+        "nvidia-gh100",
+        "nvidia-l4",
+        "meta-mtia-v1-mtia-100",
+        "nvidia-gh200",
+        "nvidia-l20-pcle",
+        "nvidia-hgx-h20",
+        "nvidia-l2-pcle",
+        "amd-instinct-mi300x",
+        "mtt-s4000",
+        "meta-mtia-v2-mtia-200",
+        "amd-instinct-mi325x",
+        "nvidia-b200",
+        "nvidia-h200-sxm",
+        "nvidia-gb200",
+        "nvidia-gb300-blackwell-ultra",
+        "nvidia-b300-blackwell-ultra"
+      ],
+      "fits": [
+        {
+          "compute": {
+            "n": 34,
+            "span": "2017-2025",
+            "g": 1.6134500371263825,
+            "lo": 1.1822072539336503,
+            "hi": 2.2020005490925767
+          },
+          "bandwidth": {
+            "n": 34,
+            "span": "2017-2025",
+            "g": 1.4468087651104455,
+            "lo": 1.0584925624134807,
+            "hi": 1.9775817772659239
+          },
+          "ratio": {
+            "n": 34,
+            "span": "2017-2025",
+            "g": 1.115178505988119,
+            "lo": 0.8614164630656148,
+            "hi": 1.4436955335077748
+          }
+        },
+        {
+          "compute": {
+            "n": 34,
+            "span": "2017-2025",
+            "g": 1.8112689031487552,
+            "lo": 1.3382763197425174,
+            "hi": 2.4514332287855893
+          },
+          "bandwidth": {
+            "n": 34,
+            "span": "2017-2025",
+            "g": 1.4468087651104455,
+            "lo": 1.0584925624134807,
+            "hi": 1.9775817772659239
+          },
+          "ratio": {
+            "n": 34,
+            "span": "2017-2025",
+            "g": 1.2519062275728523,
+            "lo": 1.0650504231938842,
+            "hi": 1.4715446034336543
+          }
+        }
+      ]
+    },
+    {
+      "mode": "tensor16-fp8",
+      "includeUncertain": true,
+      "ids": [
+        "intel-habana-gaudi2",
+        "nvidia-h100-sxm5-80gb",
+        "aws-inferentia2",
+        "google-tpu-v6e-trillium",
+        "intel-habana-gaudi3",
+        "nvidia-b200",
+        "nvidia-h200-sxm",
+        "amazon-trainium2",
+        "nvidia-gb200",
+        "amd-instinct-mi355x",
+        "amd-instinct-mi350x",
+        "nvidia-b300-blackwell-ultra",
+        "google-tpu-v7-ironwood",
+        "amazon-trainium3",
+        "meta-mtia-300",
+        "amd-instinct-mi455x",
+        "nvidia-vr200-vera-rubin"
+      ],
+      "fits": [
+        {
+          "compute": {
+            "n": 17,
+            "span": "2022-2026",
+            "g": 2.3769597096708535,
+            "lo": 1.379193737859284,
+            "hi": 4.096550982147077
+          },
+          "bandwidth": {
+            "n": 17,
+            "span": "2022-2026",
+            "g": 2.7644639810839866,
+            "lo": 1.7948923561211036,
+            "hi": 4.257782410543116
+          },
+          "ratio": {
+            "n": 17,
+            "span": "2022-2026",
+            "g": 0.8598266159137338,
+            "lo": 0.6219202910358698,
+            "hi": 1.188740454507897
+          }
+        },
+        {
+          "compute": {
+            "n": 17,
+            "span": "2022-2026",
+            "g": 3.5381634307299388,
+            "lo": 1.8274300526500398,
+            "hi": 6.850385569833907
+          },
+          "bandwidth": {
+            "n": 17,
+            "span": "2022-2026",
+            "g": 2.7644639810839866,
+            "lo": 1.7948923561211036,
+            "hi": 4.257782410543116
+          },
+          "ratio": {
+            "n": 17,
+            "span": "2022-2026",
+            "g": 1.2798732249506735,
+            "lo": 0.9481846690475775,
+            "hi": 1.7275911807254107
+          }
+        }
+      ]
+    },
+    {
+      "mode": "tensor16-fp8",
+      "includeUncertain": false,
+      "ids": [
+        "nvidia-h100-sxm5-80gb",
+        "nvidia-b200",
+        "nvidia-h200-sxm",
+        "nvidia-gb200",
+        "amd-instinct-mi355x",
+        "amd-instinct-mi350x",
+        "nvidia-b300-blackwell-ultra",
+        "google-tpu-v7-ironwood",
+        "meta-mtia-300",
+        "nvidia-vr200-vera-rubin"
+      ],
+      "fits": [
+        {
+          "compute": {
+            "n": 10,
+            "span": "2022-2026",
+            "g": 1.4939616565621465,
+            "lo": 0.7488025143028006,
+            "hi": 2.9806542962212452
+          },
+          "bandwidth": {
+            "n": 10,
+            "span": "2022-2026",
+            "g": 1.9265729798144098,
+            "lo": 1.3577018649131571,
+            "hi": 2.7337985919231134
+          },
+          "ratio": {
+            "n": 10,
+            "span": "2022-2026",
+            "g": 0.7754503318665159,
+            "lo": 0.5023569047755302,
+            "hi": 1.1970039855639707
+          }
+        },
+        {
+          "compute": {
+            "n": 10,
+            "span": "2022-2026",
+            "g": 1.8487186107035873,
+            "lo": 0.7996635111723588,
+            "hi": 4.2739983178063765
+          },
+          "bandwidth": {
+            "n": 10,
+            "span": "2022-2026",
+            "g": 1.9265729798144098,
+            "lo": 1.3577018649131571,
+            "hi": 2.7337985919231134
+          },
+          "ratio": {
+            "n": 10,
+            "span": "2022-2026",
+            "g": 0.9595891928691317,
+            "lo": 0.5717423270107315,
+            "hi": 1.610535682893298
+          }
+        }
+      ]
+    }
+  ]
+}

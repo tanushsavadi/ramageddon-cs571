@@ -94,13 +94,23 @@ export function mount(container, { d3, data, actions }) {
     const lo = Math.min(...bounded, 0.8), hi = Math.max(...bounded, 1.25);
     const x = d3.scaleLog().domain([Math.max(1e-6, lo / 1.15), Math.min(1e6, hi * 1.15)]).range([left, width - right]).clamp(true);
     svg.attr('viewBox', `0 0 ${width} ${height}`);
-    const ticks = x.ticks(mobile ? 3 : 6).filter(value => value >= x.domain()[0] && value <= x.domain()[1]);
-    const axis = d3.axisBottom(x).tickValues(ticks.length > (mobile ? 5 : 10) ? x.ticks(2) : ticks)
-      .tickFormat(d => `${d3.format('~g')(d)}×`).tickSize(-(height - 78));
+    // D3 log ticks can include every minor tick even with a small count hint.
+    // Select 1/2/5 ticks explicitly so labels remain separate at 320 px.
+    const ticks = [];
+    for (let power = -6; power <= 6; power++) for (const multiple of [1, 2, 5]) {
+      const value = multiple * 10 ** power;
+      if (value >= x.domain()[0] && value <= x.domain()[1]) ticks.push(value);
+    }
+    const capacity = Math.max(3, Math.floor((width - left - right) / 45));
+    const candidates = ticks.length > capacity ? ticks.filter(value => Math.abs(Math.log10(value) - Math.round(Math.log10(value))) < 1e-8) : ticks;
+    const stride = Math.max(1, Math.ceil(candidates.length / capacity));
+    const axisTicks = candidates.filter((value, i) => i % stride === 0 || value === 1);
+    const axis = d3.axisBottom(x).tickValues(axisTicks)
+      .tickFormat(d => `${d3.format('~g')(d)}×`).tickSize(mobile ? 6 : -(height - 78));
     svg.selectAll('.growth-axis').data([null]).join('g').attr('class', 'growth-axis')
       .attr('transform', `translate(0,${height - 45})`).call(axis);
     svg.selectAll('.growth-reference').data([null]).join('line').attr('class', 'growth-reference')
-      .attr('x1', x(1)).attr('x2', x(1)).attr('y1', 25).attr('y2', height - 45);
+      .attr('x1', x(1)).attr('x2', x(1)).attr('y1', 25).attr('y2', height - 45).attr('visibility', mobile ? 'hidden' : null);
     svg.selectAll('.growth-reference-label').data([null]).join('text').attr('class', 'growth-reference-label')
       .attr('x', x(1)).attr('y', 15).attr('text-anchor', 'middle').text('1× · no change');
     svg.selectAll('.growth-axis-title').data([null]).join('text').attr('class', 'growth-axis-title')
@@ -130,6 +140,10 @@ export function mount(container, { d3, data, actions }) {
     rows.select('.growth-row-result').attr('x', 10).attr('y', mobile ? 52 : 66).text(d => d.reason ? '' : `FLOP/byte ${factor(d.fits.ratio.growth)}`);
     rows.select('.growth-unavailable').attr('x', mobile ? 10 : left).attr('y', mobile ? 83 : 45)
       .text(d => d.reason ? (d.rows.length < 3 ? `${d.rows.length} chips · need at least 3 to fit` : 'No usable release-date variation or estimate') : '');
+    // On mobile the row heading sits above its marks. Keep the reference line
+    // inside each plotting area so it cannot run through the precision labels.
+    rows.selectAll('.growth-row-reference').data(mobile ? [null] : []).join('line').attr('class', 'growth-row-reference')
+      .attr('x1', x(1)).attr('x2', x(1)).attr('y1', 63).attr('y2', 123);
     let clipped = false;
     rows.each(function(result) {
       const marks = d3.select(this).selectAll('.growth-estimate').data(result.reason ? [] : plotted, d => d.key).join('g').attr('class', 'growth-estimate')

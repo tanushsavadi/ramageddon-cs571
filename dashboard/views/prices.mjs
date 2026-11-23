@@ -123,14 +123,15 @@ export function mount(container, { d3, data }) {
     const min = Math.min(0, ...records.map(r => r.median_yoy_pct)), max = Math.max(0, ...records.map(r => r.median_yoy_pct));
     const pad = Math.max(5, (max - min) * .08);
     y = d3.scaleLinear().domain([min - pad, max + pad]).nice().range([325, 35]);
-    svg.selectAll('.prices-axis-x').data([null]).join('g').attr('class', 'prices-axis-x').attr('transform', 'translate(0,325)')
+    const axisX = svg.selectAll('.prices-axis-x').data([null]).join('g').attr('class', 'prices-axis-x').attr('transform', 'translate(0,325)')
       .call(d3.axisBottom(x).ticks(width < 500 ? 3 : 7).tickFormat(d3.utcFormat('%b %Y')));
+    axisX.selectAll('.tick text').attr('text-anchor', date => x(date) > width - right - 30 ? 'end' : x(date) < left + 30 ? 'start' : 'middle');
     svg.selectAll('.prices-axis-y').data([null]).join('g').attr('class', 'prices-axis-y').attr('transform', `translate(${left},0)`)
       .call(d3.axisLeft(y).ticks(5).tickFormat(d => `${d}%`).tickSize(-(width - left - right)));
     svg.selectAll('.prices-zero').data([null]).join('line').attr('class', 'prices-zero')
       .attr('x1', left).attr('x2', width - right).attr('y1', y(0)).attr('y2', y(0));
     svg.selectAll('.prices-zero-label').data([null]).join('text').attr('class', 'prices-zero-label')
-      .attr('x', left + 7).attr('y', y(0) - 7).text('0% · no YoY change');
+      .attr('x', left + 7).attr('y', y(0) - (width < 500 ? 30 : 7)).text('0% · no YoY change');
     svg.selectAll('.prices-axis-title').data([null]).join('text').attr('class', 'prices-axis-title')
       .attr('x', left).attr('y', 16).text('Median YoY change (%)');
     svg.selectAll('.prices-month-title').data([null]).join('text').attr('class', 'prices-month-title')

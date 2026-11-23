@@ -6,7 +6,7 @@
 .growth .growth-legend li { display: flex; align-items: center; gap: .3rem; font-size: .8rem; color: var(--muted); }
 .growth .growth-legend svg { width: 18px; height: 18px; }
 .growth .growth-axis .tick line { stroke: var(--grid); }
-.growth .growth-reference { stroke: var(--ink); stroke-dasharray: 5 4; }
+.growth :is(.growth-reference, .growth-row-reference) { stroke: var(--ink); stroke-dasharray: 5 4; }
 .growth .growth-svg .growth-reference-label, .growth .growth-svg .growth-axis-title { fill: var(--ink); font-weight: 650; }
 .growth .growth-row { cursor: pointer; outline: none; }
 .growth .growth-row-bg { fill: transparent; stroke: transparent; }

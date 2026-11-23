@@ -15,7 +15,7 @@ different hardware samples. [Changes from submitted D1](docs/audits/hardware-rev
 | Milestone | Due | Status |
 | --- | --- | --- |
 | Deliverable 1: data, users, tasks, abstraction | Nov 5, 2026 | `deliverables/d1/RAMageddon_D1_FINAL.pdf` (4 pages), submitted; see `docs/d1-rubric-checklist.md` |
-| Deliverable 2: dashboard prototype | Nov 24, 2026 | Foundation and separate feature workstreams. See the [D2 milestone](https://github.com/tanushsavadi/ramageddon-cs571/milestone/1). |
+| Deliverable 2: dashboard prototype | Nov 24, 2026 | [Five-page D2 report](deliverables/d2/RAMageddon_D2_FINAL.pdf) and [integration checks](deliverables/d2/integration-checks.md). |
 | Final dashboard and demo | Dec 8, 2026 | In development |
 
 ## Run the dashboard
@@ -43,9 +43,8 @@ Use Node 22 or later to run the checks. See the [data and component contract](do
 the [design and schedule](docs/project-direction.md), and the handoffs for
 [Gaurang](docs/team-handoff/gaurang.md) and [Aarya](docs/team-handoff/aarya.md).
 
-Explorer, guided questions, Roofline and sharing are usable in the prototype. The growth, chip comparison,
-model weights and price workstreams are in progress. See the [explorer figures and browser checks](deliverables/d2/explorer.md)
-and the [team integration checklist](docs/task-data-traceability.md#team-integration-checklist).
+The prototype includes Explorer, guided questions, Roofline, Growth, chip comparison, model weights, and
+RAM price context. See the [D2 integration checks](deliverables/d2/integration-checks.md) for the nine task walkthroughs.
 
 ## Data sources
 

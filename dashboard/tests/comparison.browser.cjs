@@ -149,6 +149,22 @@ async function verifyRankings(browser) {
   await page.close();
 }
 
+async function verifyDesktopLayout(browser) {
+  const page = await browser.newPage({ viewport: { width: 1050, height: 900 } });
+  const ids = [H100, H200, 'nvidia-b200', RUBIN];
+  await page.goto(`${base}?ramView=1&precision=lowest&${ids.map(id => `chip=${id}`).join('&')}#comparison`);
+  await page.locator('#comparison .comparison-epoch').first().waitFor();
+  const bounds = await page.locator('#comparison .comparison-measure-sub, #comparison .comparison-chip-label')
+    .evaluateAll(labels => labels.map(label => {
+      const rectangle = label.getBoundingClientRect();
+      return [rectangle.left, rectangle.right];
+    }));
+  const columnStarts = bounds.slice(0, 4).map(([left]) => left);
+  assert.ok(bounds.slice(0, 3).every(([, right], index) => right < columnStarts[index + 1]));
+  assert.ok(bounds.slice(4).every(([left]) => left >= columnStarts[0] - 198));
+  await page.close();
+}
+
 async function verifyMobile(browser, width) {
   const page = await browser.newPage({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true });
   await page.goto(`${base}?demo=1#comparison`);
@@ -179,6 +195,7 @@ async function main() {
     await verifyDemo(browser);
     await verifySharedEdgeCases(browser);
     await verifyRankings(browser);
+    await verifyDesktopLayout(browser);
     await verifyMobile(browser, 390);
     await verifyMobile(browser, 320);
     console.log('Chrome passed comparison keyboard, linked precision, weights, shared URL and 390/320 px checks.');

@@ -16,7 +16,7 @@ import markdown
 
 
 REPORT_DIR = Path(__file__).resolve().parent
-OUTPUT = REPORT_DIR / "RAMageddon_D2_DRAFT.pdf"
+OUTPUT = REPORT_DIR / "RAMageddon_D2_FINAL.pdf"
 MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 
@@ -28,10 +28,10 @@ def main():
     with TemporaryDirectory(prefix="ramageddon-d2-build-") as scratch:
         build_dir = Path(scratch)
         html = build_dir / "report.html"
-        draft = build_dir / OUTPUT.name
+        rendered = build_dir / OUTPUT.name
         html.write_text(
             "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
-            "<title>RAMageddon | Deliverable 2 Prototype Draft</title>"
+            "<title>RAMageddon | Deliverable 2</title>"
             f"<base href='{REPORT_DIR.as_uri()}/'>"
             "<link rel='stylesheet' href='report.css'></head>"
             f"<body>{body}</body></html>",
@@ -39,14 +39,14 @@ def main():
         )
         subprocess.run(
             [chrome, "--headless", "--no-pdf-header-footer",
-             f"--user-data-dir={build_dir / 'chrome'}", f"--print-to-pdf={draft}", html.as_uri()],
+             f"--user-data-dir={build_dir / 'chrome'}", f"--print-to-pdf={rendered}", html.as_uri()],
             check=True,
         )
-        info = subprocess.check_output(["pdfinfo", str(draft)], text=True)
+        info = subprocess.check_output(["pdfinfo", str(rendered)], text=True)
         page_count = re.search(r"^Pages:\s+(\d+)$", info, re.MULTILINE)
         if not page_count or page_count[1] != "5":
             raise SystemExit(f"Expected 5 pages (2 text + 3 figures).\n{info}")
-        copyfile(draft, OUTPUT)
+        copyfile(rendered, OUTPUT)
     print(f"{OUTPUT.name}: 5 pages")
 
 

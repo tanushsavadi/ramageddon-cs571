@@ -1,97 +1,34 @@
-@page {
-  size: letter;
-  margin: 0.49in 0.58in 0.48in;
-}
+/* Use the submitted D1 print styles for typography, margins, tables and captions. */
+@import url("../d1/style.css");
 
-:root {
-  --ink: #18263b;
-  --muted: #485b73;
-  --blue: #254d7a;
-  --line: #cbd7e4;
-  --paper: #f2f6fb;
-}
-
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  color: var(--ink);
-  font: 10.8pt/1.30 system-ui, sans-serif;
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
-}
-.sheet {
-  position: relative;
-  min-height: 704pt;
-  padding-bottom: 22pt;
-  break-after: page;
-}
+.sheet { break-after: page; }
 .sheet:last-child { break-after: auto; }
-p { margin: 0 0 7pt; }
-h1, h2, h3 { line-height: 1.12; margin: 0; }
-h1 { font-size: 35pt; letter-spacing: -0.045em; }
-h2 { font-size: 16pt; letter-spacing: -0.02em; margin: 11pt 0 7pt; }
-h3 { font-size: 11pt; margin: 11pt 0 5pt; }
-a { color: var(--blue); text-decoration-thickness: 0.7pt; }
-.eyebrow {
-  margin-bottom: 7pt;
-  color: var(--blue);
-  font-size: 9pt;
-  font-weight: 700;
-  letter-spacing: 0.045em;
-}
-.cover { border-bottom: 1pt solid var(--line); margin-bottom: 9pt; padding-bottom: 8pt; }
-.cover .subtitle { margin: 3pt 0 6pt; color: var(--muted); font-size: 15pt; font-weight: 530; }
-.cover .byline { margin: 0; font-size: 10pt; }
-.page-foot {
-  position: absolute;
-  inset: auto 0 0;
-  display: flex;
-  justify-content: space-between;
-  padding-top: 5pt;
-  border-top: 0.75pt solid var(--line);
-  color: var(--muted);
-  font-size: 8.5pt;
-}
-.text-sheet > table {
-  width: 100%;
-  margin-block: 10pt;
-  border-collapse: collapse;
-  font-size: 10.2pt;
-  line-height: 1.22;
-}
-.text-sheet > table th, .text-sheet > table td {
-  padding: 4pt 6pt;
-  border-bottom: 0.65pt solid var(--line);
-  text-align: left;
-  vertical-align: top;
-}
-.text-sheet > table th { background: var(--paper); }
-.text-sheet > table td:first-child { width: 28%; }
-.sources { color: var(--muted); font-size: 9pt; }
+.sheet > .fig:last-child { margin-bottom: 0; }
 
-.figure-sheet h2 { margin: 0 0 10pt; font-size: 20pt; }
-figure { margin: 0 0 11pt; break-inside: avoid; }
-figure > p { margin: 0; }
-figure img { display: block; max-width: 100%; border: 0.75pt solid var(--line); }
-figcaption { margin-top: 5pt; font-size: 9.5pt; line-height: 1.29; }
-.wide-figure img { width: 100%; }
-.explorer-figure img { width: 93%; margin-inline: auto; }
-.split-figure {
-  display: grid;
-  grid-template-columns: 63% 1fr;
-  align-items: center;
-  gap: 11pt;
+h3 {
+  font-family: "Helvetica Neue", "Helvetica", sans-serif;
+  font-size: 9.6pt;
+  margin: 6pt 0 2pt;
+  break-after: avoid;
 }
-.split-figure figcaption { margin-top: 0; }
+
+.task-rationale td:first-child { width: 30%; }
+.task-rationale td:nth-child(2) { width: 70%; }
+.refs a { color: inherit; }
+
+.figure-title {
+  font-size: 8.4pt;
+  margin: 0 0 3pt;
+}
+
+.explorer-figure img { width: 95%; margin-inline: auto; }
+.vendors-figure img { width: 76%; margin-inline: auto; }
+.prices-figure img { width: 90%; margin-inline: auto; }
+
 .growth-figure {
   display: grid;
-  margin-bottom: 8pt;
-  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
   column-gap: 10pt;
   align-items: center;
 }
-.growth-figure img { width: 100%; }
 .growth-figure figcaption { grid-column: 1 / -1; }
-.stacked-figure img { width: 366pt; margin-inline: auto; }
-.roofline-figure img { width: 415pt; margin-inline: auto; }
-.chip-figures figure { margin-bottom: 6pt; }

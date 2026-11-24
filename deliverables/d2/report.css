@@ -83,6 +83,15 @@ figcaption { margin-top: 5pt; font-size: 9.5pt; line-height: 1.29; }
   gap: 11pt;
 }
 .split-figure figcaption { margin-top: 0; }
-.stacked-figure img { width: 402pt; margin-inline: auto; }
-.roofline-figure img { width: 425pt; margin-inline: auto; }
-.chip-figures figure { margin-bottom: 8pt; }
+.growth-figure {
+  display: grid;
+  margin-bottom: 8pt;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  column-gap: 10pt;
+  align-items: center;
+}
+.growth-figure img { width: 100%; }
+.growth-figure figcaption { grid-column: 1 / -1; }
+.stacked-figure img { width: 366pt; margin-inline: auto; }
+.roofline-figure img { width: 415pt; margin-inline: auto; }
+.chip-figures figure { margin-bottom: 6pt; }

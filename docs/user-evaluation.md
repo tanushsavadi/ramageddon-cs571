@@ -1,6 +1,6 @@
 # Optional RAMageddon user evaluation
 
-Run a moderated task-based study with 3–5 volunteers after integration and before the December 8 demo.
+Run a moderated task-based study with 3–5 volunteers after Atlas approval and before the December 8 demo.
 The course project brief asks whether the visualization supports its intended users and analytical tasks.
 The optional report covers the method, participants or context, collected data, analysis and findings.
 It is worth up to five bonus points and allows up to two text pages and one figure page.
@@ -27,12 +27,12 @@ reading technical or market charts. Recruit outside the project team.
    and what you think the chart is telling you as you work.” Take written notes with consent and
    follow course-staff instructions for handling them. Keep names and contact details out of study notes.
 3. **1 minute for orientation.** Say “The dashboard contains accelerator specifications, model
-   weight estimates and retail memory prices.” Point out the tab bar and hand over control.
+   weight estimates and retail memory prices.” Point out the masthead navigation and hand over control.
    Give the participant only the prompts below.
 4. **Up to 12 minutes for six core tasks.** Start each task from a fresh Hardware trends state with
    default filters and an empty shortlist, except session tasks 5 and 6. For
    session task 5, open `/dashboard/?ramView=1&chip=nvidia-h100-sxm5-80gb#comparison`.
-   For session task 6, open RAM price context. Reset or reload between tasks so a previous task
+   For session task 6, open **RAM price context** (**RAM price** on narrow screens). Reset or reload between tasks so a previous task
    does not supply the answer. Time from the end of the prompt. After about 60 seconds or when
    asked, use “What would you try next?” If the participant is still stuck, offer one neutral
    hint and record its wording. At about two minutes, record the result and move on. Ask “What
@@ -40,7 +40,9 @@ reading technical or market charts. Recruit outside the project team.
 5. **Optional 2-minute Roofline follow-up.** Decide at the pilot whether it fits the time. If included,
    use it for every participant after the core tasks. Close the guide and start the default example
    pair at dense FP16/BF16 and 100 FLOP/byte. In core task 1, note whether the participant finds
-   the guide independently.
+   **Explore a question** independently. On a phone, **Search** jumps to the chip inspector and a
+   plotted selection offers an **Inspect** button. **Hardware sample filters** opens the
+   manufacturer, release-year, segment and screening controls.
 6. **2–3 minutes for the questionnaire and wrap-up.** Ask what slowed the participant down and what
    they would change. Thank them and explain how their notes will be used.
 
@@ -128,4 +130,4 @@ What one change would have helped most? Where, if anywhere, did you feel least c
   accuracy and a short annotation for repeated issues. Label optional Roofline results separately.
   Use one de-identified example if it explains a design change.
 
-The heuristic walkthrough is documented separately. The human sessions and report findings are pending.
+The internal Chrome pilot verified all six answer-key entries on the final Atlas. The human sessions and report findings are pending.

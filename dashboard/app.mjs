@@ -11,6 +11,12 @@ import { mount as mountPrices } from './views/prices.mjs';
 
 const $ = id => document.getElementById(id);
 
+document.querySelector('.skip-link').addEventListener('click', event => {
+  event.preventDefault();
+  $('main-content').focus({ preventScroll: true });
+  $('main-content').scrollIntoView({ block: 'start' });
+});
+
 function navigate() {
   const view = dashboardView(location.hash);
   for (const id of DASHBOARD_VIEWS) $(id).hidden = id !== view;
@@ -37,9 +43,31 @@ async function start() {
     roofline.scrollIntoView({ block: 'start' });
     roofline.querySelector('summary').focus({ preventScroll: true });
   }
+  const chartLinks = [...document.querySelectorAll('.hardware-navigation a')];
+  function navigateToChart() {
+    const current = chartLinks.find(link => link.hash === location.hash);
+    for (const link of chartLinks) {
+      if (link === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    if (!current) return;
+    const target = $(current.hash.slice(1));
+    if (target === roofline) openRoofline();
+    else {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
+    }
+  }
+  for (const link of chartLinks) {
+    link.addEventListener('click', event => {
+      if (link.hash !== location.hash || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      navigateToChart();
+    });
+  }
   const updateExplorer = mountExplorer($('explorer-view'), { d3, data: hardware, actions });
   const updateGuides = mountGuides($('explorer-guide-slot'), { data: hardware, actions, openRoofline });
-  $('hardware-controls').querySelector('.mobile-chip-search').addEventListener('click', () => {
+  $('hardware').querySelector('.mobile-chip-search').addEventListener('click', () => {
     $('explorer-view').querySelector('.chip-search').focus();
   });
   const updateGrowth = mountGrowth($('growth-view'), { d3, data: hardware, actions });
@@ -49,8 +77,12 @@ async function start() {
 
   const count = $('selection-count');
   function update(state) {
-    count.hidden = !state.selectedChipIds.length;
-    count.textContent = state.selectedChipIds.length;
+    const size = state.selectedChipIds.length;
+    count.hidden = !size;
+    count.textContent = size;
+    count.parentElement.setAttribute('aria-label', size
+      ? `Chip comparison ${size} shortlisted chip${size === 1 ? '' : 's'}`
+      : 'Chip comparison');
     updateControls(state);
     updateExplorer(state);
     updateGuides(state);
@@ -60,11 +92,24 @@ async function start() {
   }
   subscribe(update);
   navigate();
-  window.addEventListener('hashchange', navigate);
+  window.addEventListener('hashchange', () => {
+    navigate();
+    navigateToChart();
+    const id = location.hash.slice(1);
+    if (id === 'hardware') {
+      $('hardware').focus({ preventScroll: true });
+      $('hardware').scrollIntoView({ block: 'start' });
+    } else if (DASHBOARD_VIEWS.includes(id)) {
+      const title = $(id).querySelector('h2');
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+    }
+  });
   $('dashboard').hidden = false;
   update(getState());
-  mountShare($('share-control'), { getState });
+  mountShare($('share-control'), { getState, status: $('share-status') });
   $('load-status').hidden = true;
+  navigateToChart();
 }
 
 start().catch(error => {

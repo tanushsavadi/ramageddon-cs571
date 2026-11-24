@@ -64,18 +64,16 @@ export function readSharedState(search, data) {
   return state;
 }
 
-export function mountShare(container, { getState }) {
+export function mountShare(container, { getState, status }) {
   container.innerHTML = `
-    <button type="button" class="quiet-button share-button" aria-describedby="share-scope">Share filters &amp; shortlist</button>
+    <button type="button" class="quiet-button share-button" aria-label="Share filters &amp; shortlist" aria-describedby="share-scope">Share<span class="share-full"> filters &amp; shortlist</span></button>
     <span id="share-scope" hidden>Copies the dashboard tab, hardware explorer filters and shortlist.</span>
-    <span class="note share-status" role="status"></span>
     <div class="share-fallback" hidden>
       <label class="field">Copy this link <input type="url" readonly></label>
       <button type="button" class="quiet-button">Close</button>
     </div>`;
 
   const button = container.querySelector('.share-button');
-  const status = container.querySelector('.share-status');
   const fallback = container.querySelector('.share-fallback');
   const urlInput = fallback.querySelector('input');
   let attempt = 0;

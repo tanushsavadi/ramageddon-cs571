@@ -26,15 +26,10 @@ const metricCopy = {
 
 const memoryMetrics = new Set(['bandwidth', 'capacity']);
 const yearText = ([first, last]) => first === last ? String(first) : `${first}–${last}`;
+const formatFactor = value => value >= 1e4 || (value > 0 && value < 0.01)
+  ? value.toExponential(2) : value.toFixed(2);
 
 const chartMargins = { top: 14, left: 67, right: 20, bottom: 49 };
-
-function loadStyle() {
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = new URL('./explorer.css', import.meta.url).href;
-  document.head.append(link);
-}
 
 function monthDate(decimalYear) {
   const year = Math.floor(decimalYear);
@@ -55,17 +50,12 @@ function officialStatus(chip, compute, precision, official) {
 }
 
 export function mount(container, { d3, data, actions }) {
-  loadStyle();
   container.classList.add('explorer');
   container.innerHTML = `
     <div class="explorer-heading">
-      <div>
-        <h2 id="explorer-title"></h2>
-        <p class="note" data-metric-copy></p>
-      </div>
+      <h2 id="explorer-title"></h2>
       <div class="explorer-meta">
         <p class="plot-count" role="status"></p>
-        <p class="note" data-window></p>
       </div>
     </div>
     <div class="explorer-toolbar">
@@ -73,9 +63,7 @@ export function mount(container, { d3, data, actions }) {
         <button type="button" data-mode="time" aria-pressed="true">Over time</button>
         <button type="button" data-mode="vendor" aria-pressed="false">By manufacturer</button>
       </div>
-      <p class="note" data-precision-note></p>
     </div>
-    <p class="note precision-context" data-precision-context></p>
     <div class="explorer-grid">
       <div class="explorer-chart">
         <div class="plot-empty" hidden>
@@ -90,6 +78,7 @@ export function mount(container, { d3, data, actions }) {
           <div class="plot-frame">
             <svg class="chart explorer-svg" role="group" aria-labelledby="explorer-title" aria-describedby="plot-instructions"></svg>
           </div>
+          <button type="button" class="quiet-button inspect-picked-chip" hidden></button>
           <div class="plot-legends">
             <ul class="vendor-legend" aria-label="Manufacturers in the plot"></ul>
             <ul class="mark-legend" aria-label="Point and fit markings">
@@ -100,6 +89,14 @@ export function mount(container, { d3, data, actions }) {
           </div>
           <p class="note" id="plot-instructions">Hover or focus to inspect. Click or tap to select. On the chart, use arrow keys to move and Enter to select.</p>
         </div>
+        <section class="fp8-sensitivity" aria-labelledby="fp8-sensitivity-title" hidden>
+          <h3 id="fp8-sensitivity-title">How screening affects the FP8 fit</h3>
+          <p class="note">Fitted change per two years for the current manufacturers, segment and release years.</p>
+          <dl>
+            <div><dt>Screened records included</dt><dd data-fp8-fit="included"></dd></div>
+            <div><dt>Screened records excluded</dt><dd data-fp8-fit="excluded"></dd></div>
+          </dl>
+        </section>
         <div class="vendor-view" hidden>
           <p class="note vendor-context"></p>
           <table class="spread-table">
@@ -113,6 +110,12 @@ export function mount(container, { d3, data, actions }) {
             <tbody></tbody>
           </table>
         </div>
+        <div class="plot-scope">
+          <p class="note" data-precision-note></p>
+          <p class="note" data-window></p>
+        </div>
+        <p class="note precision-context" data-precision-context></p>
+        <p class="note" data-metric-copy></p>
         <p class="note coverage" data-coverage></p>
         <details class="fit-method">
           <summary>How to read the sample and fit</summary>
@@ -127,7 +130,8 @@ export function mount(container, { d3, data, actions }) {
           </table>
         </section>
       </div>
-      <aside class="chip-sidebar" aria-label="Inspect and select chips">
+      <aside class="chip-sidebar" aria-labelledby="chip-inspector-title">
+        <h3 id="chip-inspector-title">Chip inspector</h3>
         <label class="field">Find a chip <input type="search" class="chip-search" placeholder="e.g. H200, MI300X" aria-controls="chip-search-results"></label>
         <div class="chip-search-panel" hidden>
           <p class="note" data-search-status role="status"></p>
@@ -165,6 +169,7 @@ export function mount(container, { d3, data, actions }) {
   const search = root.select('.chip-search');
   const detail = root.select('.chip-detail');
   const pick = root.select('.pick-chip');
+  const inspectPicked = root.select('.inspect-picked-chip');
 
   const formatValue = d3.format(',.4~g');
   const largeTick = d3.format('.3~s');
@@ -184,7 +189,10 @@ export function mount(container, { d3, data, actions }) {
     return [metric, [low / 1.25, high * 1.25]];
   }));
   const searchable = data.accelerators.toSorted((a, b) => a.name.localeCompare(b.name))
-    .map(chip => ({ chip, terms: `${chip.name} ${chip.chip_id}`.toLowerCase() }));
+    .map(chip => {
+      const terms = `${chip.name} ${chip.chip_id}`.toLowerCase();
+      return { chip, terms, tokens: new Set(terms.split(/[^\p{L}\p{N}]+/u)) };
+    });
 
   let state;
   let sample;
@@ -263,10 +271,12 @@ export function mount(container, { d3, data, actions }) {
     inspectedId = id;
     pointerId = null;
     focusId = null;
+    inspectPicked.property('hidden', false).text(`Inspect ${data.chipsById.get(id).name}`);
     renderDetail();
     drawChart();
     if (focusDetail) detail.select('h3').node()?.focus();
   }
+  inspectPicked.on('click', () => inspect(inspectedId, true));
 
   function chooseSearchResult(chip) {
     search.property('value', '');
@@ -278,7 +288,10 @@ export function mount(container, { d3, data, actions }) {
   function renderSearch() {
     const query = search.property('value').trim().toLowerCase();
     const words = query.split(/\s+/);
-    searchMatches = query ? searchable.filter(({ terms }) => words.every(word => terms.includes(word))) : [];
+    const exact = ({ tokens }) => words.every(word => tokens.has(word));
+    searchMatches = query ? searchable
+      .filter(({ terms }) => words.every(word => terms.includes(word)))
+      .sort((a, b) => Number(exact(b)) - Number(exact(a))) : [];
     root.select('.chip-search-panel').property('hidden', !query);
     const shown = searchMatches.slice(0, 6);
     root.select('[data-search-status]').text(searchMatches.length
@@ -528,17 +541,17 @@ export function mount(container, { d3, data, actions }) {
         const row = enter.append('tr');
         row.append('th').attr('scope', 'row');
         row.append('td').attr('class', 'spread-count');
-        const range = row.append('td').attr('class', 'spread-value').append('div').attr('class', 'spread-range');
+        const cell = row.append('td').attr('class', 'spread-value');
+        const range = cell.append('div').attr('class', 'spread-range');
         range.append('span').attr('class', 'spread-line').attr('aria-hidden', 'true');
         range.append('span').attr('class', 'spread-dot').attr('aria-hidden', 'true');
-        range.append('span').attr('class', 'explorer-sr-only');
+        cell.append('span').attr('class', 'spread-endpoints');
         row.append('td').attr('class', 'spread-median');
         return row;
       });
     rows.select('th').text(row => row.name);
     rows.select('.spread-count').text(row => row.count);
-    rows.select('.spread-value').attr('title', row => `${pretty(row.min, unit)} to ${pretty(row.max, unit)}`);
-    rows.select('.spread-value .explorer-sr-only').text(row => `${pretty(row.min, unit)} to ${pretty(row.max, unit)}`);
+    rows.select('.spread-endpoints').text(row => `${formatValue(row.min)}–${formatValue(row.max)}`);
     rows.select('.spread-line').style('left', row => position(row.min))
       .style('width', row => `${scale(row.max) - scale(row.min)}%`);
     rows.select('.spread-dot').style('left', row => position(row.median));
@@ -562,6 +575,23 @@ export function mount(container, { d3, data, actions }) {
     if (showVendors) renderManufacturerSpread();
     renderMemoryRanking();
     drawChart();
+  }
+
+  function renderScreeningSensitivity() {
+    const panel = root.select('.fp8-sensitivity');
+    const show = state.precision === 'fp8' && state.metric === 'ratio' && state.explorerMode === 'time';
+    panel.property('hidden', !show);
+    if (!show) return;
+
+    for (const [label, includeUncertain] of [['included', true], ['excluded', false]]) {
+      const { fit, fitCount } = state.includeUncertain === includeUncertain ? sample
+        : explorerSample(data.accelerators, { ...state, includeUncertain });
+      const cell = panel.select(`[data-fp8-fit="${label}"]`);
+      const interval = fit ? ` · Approx. 95% interval ${fit.interval.map(formatFactor).join('–')}×` : '';
+      cell.selectAll('*').remove();
+      cell.append('strong').text(fit ? `${formatFactor(fit.growth)}×` : 'Fit unavailable');
+      cell.append('span').text(` · n = ${fitCount}${interval}`);
+    }
   }
 
   new ResizeObserver(([entry]) => {
@@ -600,8 +630,6 @@ export function mount(container, { d3, data, actions }) {
     ];
     if (!state.includeUncertain) coverage.push(`${screenedOmitted} dated screened rows left out`);
     root.select('[data-coverage]').text(coverage.join(' · '));
-    const formatFactor = value => value >= 1e4 || (value > 0 && value < 0.01)
-      ? value.toExponential(2) : value.toFixed(2);
     const fitSummary = fit
       ? `Fit ${formatFactor(fit.growth)}× per 2 years · n = ${fitCount} distinct specs · ${yearText(fit.span.map(Math.floor))}`
       : `Fit unavailable · n = ${fitCount} distinct specs`;
@@ -625,6 +653,7 @@ export function mount(container, { d3, data, actions }) {
     root.select('[data-precision-note]').text(precisionNote);
     root.select('[data-precision-context]').text(context).property('hidden', !context);
     renderView();
+    renderScreeningSensitivity();
     renderDetail();
     renderShortlist();
   };

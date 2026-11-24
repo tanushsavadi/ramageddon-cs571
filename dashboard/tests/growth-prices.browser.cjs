@@ -40,6 +40,7 @@ async function main() {
     await scenario('default growth renders five paired rows, 15 estimates and exact accessible audit values', async () => {
       await page.goto(`${base}#hardware`);
       await growthRow(page, 'tensor16').waitFor();
+      await page.locator('.sample-filters > summary').click();
       assert.equal(await page.locator('.growth-row').count(), 5);
       assert.equal(await page.locator('.growth-estimate').count(), 15);
       const counts = [64, 50, 18, 11, 86], ratios = ['1.03', '1.16', '1.30', '1.22', '1.72'];

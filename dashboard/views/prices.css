@@ -1,7 +1,7 @@
 .prices .prices-legend { display: flex; flex-wrap: wrap; list-style: none; gap: .5rem 1.3rem; padding: 0; margin: .9rem 0 .5rem; }
 .prices .prices-legend li { display: flex; gap: .4rem; align-items: center; color: var(--muted); font-size: .8rem; }
 .prices .prices-legend svg { width: 38px; height: 18px; flex: 0 0 auto; }
-.prices .prices-turning { max-width: 105ch; margin-bottom: .65rem; }
+.prices .prices-turning { max-inline-size: 73ch; margin-bottom: .65rem; }
 .prices .prices-svg { margin-block: .5rem; }
 .prices .prices-line { fill: none; stroke-width: 2; }
 .prices .prices-axis-y .tick line { stroke: var(--grid); }
@@ -10,26 +10,42 @@
 .prices .prices-svg :is(.prices-zero-label, .prices-axis-title, .prices-month-title) { fill: var(--ink); font-weight: 650; }
 .prices .prices-hit { fill: transparent; }
 .prices .prices-point { cursor: pointer; outline: none; }
-.prices .prices-point:focus-visible .prices-hit { stroke: #084b9e; stroke-width: 2.5; }
-.prices .prices-point:hover .prices-hit { stroke: var(--ink); stroke-width: 1; }
+.prices .prices-point:focus-visible .prices-hit { stroke: var(--focus); stroke-width: 2.5; }
+.prices .prices-point:hover .prices-hit { stroke: var(--selection); stroke-width: 1; }
 .prices .prices-symbol { stroke-width: 1.5; pointer-events: none; }
-.prices .prices-selection { stroke: var(--muted); stroke-dasharray: 3 4; }
-.prices .prices-selected-mark { stroke: var(--ink); stroke-width: 1; fill: none; pointer-events: none; }
+.prices .prices-selection { stroke: var(--selection); stroke-dasharray: 3 4; }
+.prices .prices-selected-mark { stroke: var(--selection); stroke-width: 1; fill: none; pointer-events: none; }
 .prices .prices-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .4rem .7rem; margin-block: .75rem; }
 .prices .prices-controls button { font-size: .82rem; }
-.prices .prices-inspection { background: var(--paper); padding: .8rem; border-radius: 6px; }
-.prices .prices-inspection h3 { margin-bottom: .45rem; }
+.prices .prices-controls .field { flex: 0 1 10rem; }
+.prices .prices-month { font-variant-numeric: tabular-nums; }
+.prices .prices-inspection { border-block: 1px solid var(--line); padding: .65rem .75rem; background: var(--paper); }
+.prices .prices-inspection h3 {
+  margin-bottom: .35rem;
+  color: var(--accent-deep);
+  font: 600 1.18rem/1.2 var(--display);
+  font-variant-numeric: tabular-nums;
+}
 .prices .prices-inspection table { width: 100%; border-collapse: collapse; font-size: .84rem; font-variant-numeric: tabular-nums; }
 .prices :is(th, td) { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--line); }
 .prices .prices-low { color: var(--warning); font-weight: 650; }
 .prices .prices-help, .prices .prices-source { margin-block: .7rem; max-width: 105ch; }
 .prices .prices-method { font-size: .82rem; }
-.prices .prices-method summary { color: var(--accent-deep); font-weight: 650; }
+.prices .prices-method summary { color: var(--accent-deep); font-weight: 650; padding-block: .25rem; }
 .prices .prices-method p { margin-top: .5rem; max-width: 100ch; }
 @media (max-width: 600px) {
   .prices .prices-inspection thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .prices .prices-inspection :is(table, tbody, tr, th, td) { display: block; }
   .prices .prices-inspection td::before { content: attr(data-label) ': '; font-weight: 650; }
-  .prices .prices-inspection th { margin-top: .4rem; }
+  .prices .prices-inspection tr + tr { border-top: 1px solid var(--line); margin-top: .35rem; padding-top: .35rem; }
+  .prices .prices-inspection :is(th, td) { border-bottom: 0; }
   .prices .prices-controls { gap: .35rem; }
+  .prices .prices-controls .field { flex: 1 1 6rem; }
+}
+
+.prices .prices-inspection td:nth-child(2) { font-weight: 700; }
+.prices .prices-inspection tr:last-child > * { border-bottom: 0; }
+@media (min-width: 601px) {
+  .prices .prices-inspection :is(th, td):nth-child(2),
+  .prices .prices-inspection :is(th, td):nth-child(3) { text-align: right; }
 }

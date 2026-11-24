@@ -57,6 +57,7 @@ async function verifyGuides(browser) {
 
   await addToShortlist(page, 'nvidia b200', 'NVIDIA B200');
   await metric.selectOption('bandwidth');
+  await page.locator('.sample-filters > summary').click();
   await from.selectOption('2025');
   await screening.uncheck();
   const manufacturers = page.locator('.vendor-filter summary');
@@ -242,6 +243,7 @@ async function verifyRoofline(browser) {
     assert.equal(await panel.getByRole('img').isVisible(), true);
   }
   assert.match(await panel.innerText(), /Screened compute specification/);
+  await page.locator('.sample-filters > summary').click();
   await page.getByRole('checkbox', { name: 'Include screened rows' }).uncheck();
   assert.match((await limits())[1], /Screened chip hidden/);
   assert.match(await status.textContent(), /Gaudi2, Screened chip hidden/);
@@ -270,6 +272,7 @@ async function verifySharing(browser) {
   await hardwareLink(page).click();
   await page.getByRole('combobox', { name: 'Plot metric' }).selectOption('bandwidth');
   await page.getByRole('button', { name: 'FP8', exact: true }).click();
+  await page.locator('.sample-filters > summary').click();
   await page.getByRole('combobox', { name: 'Chip segment' }).selectOption('all');
   await page.getByRole('combobox', { name: 'From release year' }).selectOption('2022');
   await page.getByRole('combobox', { name: 'Through release year' }).selectOption('2024');
@@ -298,6 +301,7 @@ async function verifySharing(browser) {
   await hardwareLink(restored).click();
   await restored.reload();
   await restored.getByRole('table', { name: 'Metric ranges by manufacturer' }).waitFor();
+  await restored.locator('.sample-filters > summary').click();
   assert.equal(await restored.getByRole('button', { name: 'FP8', exact: true }).getAttribute('aria-pressed'), 'true');
   assert.equal(await restored.getByRole('combobox', { name: 'Plot metric' }).inputValue(), 'bandwidth');
   assert.equal(await restored.getByRole('combobox', { name: 'Chip segment' }).inputValue(), 'all');
@@ -310,6 +314,7 @@ async function verifySharing(browser) {
 
   await restored.goto(new URL('?ramView=1&group=bad&segment=bad&from=9999&vendor=old&chip=old&chip=nvidia-b200#old', base).href);
   await restored.locator('.explorer-svg').waitFor();
+  await restored.locator('.sample-filters > summary').click();
   assert.equal(await restored.getByRole('combobox', { name: 'From release year' }).inputValue(), '');
   assert.equal(await restored.locator('.vendor-filter summary span').textContent(), 'All');
   assert.deepEqual(await restored.locator('.chip-list .inspect-chip').allTextContents(), ['NVIDIA B200']);

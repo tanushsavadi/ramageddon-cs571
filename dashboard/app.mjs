@@ -11,6 +11,12 @@ import { mount as mountPrices } from './views/prices.mjs';
 
 const $ = id => document.getElementById(id);
 
+document.querySelector('.skip-link').addEventListener('click', event => {
+  event.preventDefault();
+  $('main-content').focus({ preventScroll: true });
+  $('main-content').scrollIntoView({ block: 'start' });
+});
+
 function navigate() {
   const view = dashboardView(location.hash);
   for (const id of DASHBOARD_VIEWS) $(id).hidden = id !== view;
@@ -71,8 +77,12 @@ async function start() {
 
   const count = $('selection-count');
   function update(state) {
-    count.hidden = !state.selectedChipIds.length;
-    count.textContent = state.selectedChipIds.length;
+    const size = state.selectedChipIds.length;
+    count.hidden = !size;
+    count.textContent = size;
+    count.parentElement.setAttribute('aria-label', size
+      ? `Chip comparison ${size} shortlisted chip${size === 1 ? '' : 's'}`
+      : 'Chip comparison');
     updateControls(state);
     updateExplorer(state);
     updateGuides(state);
@@ -85,6 +95,12 @@ async function start() {
   window.addEventListener('hashchange', () => {
     navigate();
     navigateToChart();
+    const id = location.hash.slice(1);
+    if (DASHBOARD_VIEWS.includes(id)) {
+      const title = $(id).querySelector('h2');
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+    }
   });
   $('dashboard').hidden = false;
   update(getState());

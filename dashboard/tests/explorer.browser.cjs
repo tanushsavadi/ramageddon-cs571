@@ -71,6 +71,7 @@ async function verifyDesktop(browser) {
   assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.16×.*n = 50/);
   assert.match(await page.locator('[data-window]').innerText(), /2017–2026/);
   const ticks = await ratioAxis();
+  await page.locator('.sample-filters > summary').click();
 
   await point(h100).focus();
   await page.keyboard.press('Enter');
@@ -151,9 +152,16 @@ async function verifyDesktop(browser) {
   assert.match(await count.innerText(), /19 of 129/);
   assert.match(await page.locator('[data-precision-context]').innerText(), /TPU v8i.*withheld.*10.1 PFLOP\/s at FP4/);
   assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.30×.*n = 18/);
+  assert.match(await page.locator('[data-fp8-fit="included"]').innerText(), /1\.30×.*n = 18.*0\.98–1\.74×/);
+  assert.match(await page.locator('[data-fp8-fit="excluded"]').innerText(), /1\.00×.*n = 11.*0\.61–1\.62×/);
   await page.getByRole('checkbox', { name: 'Include screened rows' }).uncheck();
   assert.match(await count.innerText(), /12 of 121/);
   assert.match(await page.locator('[data-fit-summary]').innerText(), /1\.00×.*n = 11/);
+  assert.match(await page.locator('[data-fp8-fit="included"]').innerText(), /1\.30×.*n = 18/);
+  await page.getByRole('combobox', { name: dateRange.through }).selectOption('2017');
+  assert.match(await page.locator('[data-fp8-fit="included"]').innerText(), /Fit unavailable.*n = 0/);
+  assert.match(await page.locator('[data-fp8-fit="excluded"]').innerText(), /Fit unavailable.*n = 0/);
+  await page.getByRole('combobox', { name: dateRange.through }).selectOption('');
   assert.match(await coverage.innerText(), /8 dated screened rows left out/);
   await search.fill('google tpu v8i');
   await search.press('Enter');
@@ -252,7 +260,7 @@ async function verifyMobile(browser, viewportWidth) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await page.getByRole('button', { name: 'Jump to chip search' }).tap();
   assert.equal(await page.getByRole('searchbox', { name: 'Find a chip' }).evaluate(node => node === document.activeElement), true);
-  await page.getByRole('button', { name: 'FP8', exact: true }).tap();
+  await page.getByRole('combobox', { name: 'Numerical precision' }).selectOption('fp8');
   assert.match(await page.locator('.plot-count').innerText(), /19 of 129/);
   const sampleFilters = page.locator('.sample-filters > summary');
   const screenedRows = page.getByRole('checkbox', { name: 'Include screened rows' });
@@ -270,6 +278,8 @@ async function verifyMobile(browser, viewportWidth) {
   await page.touchscreen.tap(x + width / 2, y + height / 2);
   assert.equal(await h200Mark.getAttribute('aria-pressed'), 'true');
   assert.match(await page.locator('.chip-detail').innerText(), /NVIDIA H200 SXM/);
+  await page.getByRole('button', { name: 'Inspect NVIDIA H200 SXM', exact: true }).tap();
+  assert.equal(await page.locator('.chip-detail h3').evaluate(node => node === document.activeElement), true);
   await page.getByRole('button', { name: 'Clear', exact: true }).tap();
   await page.getByRole('button', { name: 'By manufacturer' }).tap();
   assert.equal(await page.getByRole('table', { name: 'Metric ranges by manufacturer' }).isVisible(), true);

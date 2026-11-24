@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how peak AI accelerator compute and memory bandwidth have changed over time and across numerical formats.">
   <title>RAMageddon · When Moore Met the Memory Wall</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="./vendor/fonts/source-serif-4-latin-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,42 +16,43 @@
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to research</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="wordmark" href="#hardware">RAMageddon</a>
-      <span class="course">UMass Amherst · COMPSCI 571</span>
+      <span class="course"><span class="course-campus">UMass Amherst · </span>COMPSCI 571</span>
+      <nav class="navigation" aria-label="Dashboard views">
+        <a href="#hardware" aria-label="Hardware trends"><span>Hardware<span class="nav-full"> trends</span></span></a>
+        <a href="#comparison" aria-label="Chip comparison">Comparison <span id="selection-count" class="selection-count" aria-hidden="true" hidden></span></a>
+        <a href="#prices" aria-label="RAM price context"><span>RAM price<span class="nav-full"> context</span></span></a>
+        <div id="share-control" class="share-control" hidden></div>
+      </nav>
     </div>
   </header>
-  <main class="wrap">
+  <main class="wrap" id="main-content" tabindex="-1">
     <div class="intro">
-      <h1>When Moore Met the Memory Wall</h1>
+      <h1>Memory Wall Research Atlas</h1>
       <div class="intro-question">
         <p><strong>Has compute outpaced memory bandwidth?</strong></p>
-        <p>Explore peak AI accelerator specifications over time and see how the answer changes with numerical precision.</p>
+        <p>Compare theoretical AI accelerator peaks across numerical formats.</p>
       </div>
     </div>
-    <nav class="navigation" aria-label="Dashboard views">
-      <a href="#hardware">Hardware trends</a>
-      <a href="#comparison">Chip comparison <span id="selection-count" class="selection-count" hidden></span></a>
-      <a href="#prices">RAM price context</a>
-      <div id="share-control" class="share-control" hidden></div>
-    </nav>
     <p id="load-status" class="panel" role="status">Loading the November 4 data snapshot…</p>
     <div id="dashboard" hidden>
       <section id="hardware" class="view-stack" aria-label="Hardware trends">
         <div class="hardware-entry">
-          <div id="explorer-guide-slot"></div>
-          <button type="button" class="quiet-button mobile-chip-search">Jump to chip search</button>
           <nav class="hardware-navigation" aria-label="Jump to a hardware chart">
             <a href="#explorer-view">Plot</a>
-            <a href="#roofline">Roofline</a>
             <a href="#growth-view">Growth</a>
+            <a href="#roofline">Roofline</a>
           </nav>
+          <button type="button" class="quiet-button mobile-chip-search" aria-label="Jump to chip search">Search</button>
+          <div id="explorer-guide-slot"></div>
         </div>
         <div id="hardware-controls"></div>
         <section id="explorer-view" class="panel" tabindex="-1" aria-labelledby="explorer-title"></section>
-        <details id="roofline" class="panel roofline"></details>
         <section id="growth-view" class="panel" tabindex="-1" aria-labelledby="growth-title"></section>
+        <details id="roofline" class="panel roofline"></details>
       </section>
       <section id="comparison" class="panel" hidden></section>
       <section id="prices" class="panel" hidden></section>

@@ -1,4 +1,4 @@
-import { METRICS, PRECISIONS, SEGMENTS } from './state.mjs';
+import { initialState, METRICS, PRECISIONS, SEGMENTS } from './state.mjs';
 
 export function mountControls(container, { d3, data, actions }) {
   container.className = 'controls';
@@ -8,10 +8,11 @@ export function mountControls(container, { d3, data, actions }) {
         <span id="precision-label" class="field-label">Numerical precision</span>
         <div class="precision-options" role="group" aria-labelledby="precision-label"></div>
       </div>
+      <label class="field precision-select">Numerical precision <select data-control="precision"></select></label>
       <label class="field metric-field">Plot metric <select data-control="metric"></select></label>
     </div>
     <details class="sample-filters">
-      <summary>Hardware sample filters</summary>
+      <summary>Hardware sample filters <span class="sample-filter-count"></span></summary>
       <div class="filter-row">
         <details class="vendor-filter">
           <summary>Manufacturers <span></span></summary>
@@ -42,10 +43,8 @@ export function mountControls(container, { d3, data, actions }) {
     </details>
   `;
 
-  const sampleFilters = container.querySelector('.sample-filters');
-  sampleFilters.open = !window.matchMedia('(max-width: 700px)').matches;
-
   const root = d3.select(container);
+  const defaultSegment = initialState().segment;
   const manufacturers = [...new Set(data.accelerators.map(chip => chip.manufacturer ?? ''))]
     .sort((a, b) => (a || 'Unknown').localeCompare(b || 'Unknown'));
   const years = data.accelerators.map(chip => chip.releaseDate?.getUTCFullYear()).filter(Number.isFinite);
@@ -58,9 +57,12 @@ export function mountControls(container, { d3, data, actions }) {
     .join('button').attr('type', 'button').text(([, value]) => value.label)
     .on('click', (_, [value]) => actions.setHardware({ precision: value }));
 
+  fill('precision', Object.entries(PRECISIONS).map(([key, value]) => [
+    key, key === 'lowest' ? 'Fastest float per chip' : value.label,
+  ]));
   fill('metric', Object.entries(METRICS).map(([key, value]) => [key, value.label]));
   fill('segment', [['all', 'All segments'], ...Object.entries(SEGMENTS)]);
-  for (const key of ['metric', 'segment']) {
+  for (const key of ['precision', 'metric', 'segment']) {
     control(key).on('change', event => actions.setHardware({ [key]: event.target.value }));
   }
 
@@ -91,11 +93,17 @@ export function mountControls(container, { d3, data, actions }) {
   return next => {
     state = next;
     precision.attr('aria-pressed', ([key]) => next.precision === key);
+    control('precision').property('value', next.precision);
     control('metric').property('value', next.metric);
     control('segment').property('value', next.segment);
     control('start').property('value', next.dateRange[0] ?? '');
     control('end').property('value', next.dateRange[1] ?? '');
     control('uncertain').property('checked', next.includeUncertain);
+    const changedFilters = [
+      next.manufacturers !== null, next.segment !== defaultSegment,
+      next.dateRange.some(year => year !== null), !next.includeUncertain,
+    ].filter(Boolean).length;
+    root.select('.sample-filter-count').text(changedFilters ? `· ${changedFilters} changed` : '');
     vendors.select('input').property('checked', name => next.manufacturers === null || next.manufacturers.includes(name));
     root.select('.vendor-filter summary span').text(next.manufacturers === null ? 'All' : next.manufacturers.length);
   };

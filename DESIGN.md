@@ -1,48 +1,60 @@
 ---
 name: RAMageddon
-description: An editorial interface for exploring the memory wall
+description: A chart-first research workspace for the memory wall
 colors:
-  ink: "#252328"
-  muted: "#57525b"
-  accent: "#623458"
-  accent-deep: "#4c2143"
-  accent-wash: "#f3e9f0"
-  paper: "#f6f3ed"
+  ink: "#172b30"
+  muted: "#43585c"
+  accent: "#176456"
+  accent-deep: "#104b41"
+  accent-wash: "#dcebe5"
+  paper: "#eff3f0"
   plot: "#ffffff"
-  rule: "#d9d3cb"
-  field-line: "#8f858e"
-  axis: "#817985"
-  focus: "#7b376b"
+  rule: "#c8d7d0"
+  field-line: "#728980"
+  grid: "#e0e8e4"
+  axis: "#718780"
+  focus: "#087463"
+  selection: "#183434"
+  warning: "#844914"
+  warning-paper: "#fdf5ea"
+  masthead: "#142e32"
+  masthead-text: "#f1f7f3"
+  masthead-muted: "#cfdfd9"
+  masthead-accent: "#91e0bc"
+  masthead-line: "#91aa9f"
   chart-blue: "#234e88"
   chart-rust: "#9a4c13"
   chart-ratio: "#176b61"
   roofline-second: "#007963"
   fit-line: "#264361"
   fit-band: "#d8e5f5"
+  official-config: "#b4561b"
+  source-range: "#748399"
+  comparison-axis: "#96a5ba"
 rounded:
-  control: "4px"
+  control: "3px"
 ---
 
 # RAMageddon design
 
 ## Overview
 
-A compact research masthead pairs the study title with its question. Hardware trends is the main working surface. On wide layouts it puts cohort controls beside the scatterplot and chip lookup. Growth and Roofline get full-width plotting space. On a phone, the sample filters open on demand, while precision and the plotted metric remain visible.
+The masthead carries the three research views and sharing. The study title and question lead into the analytical workspace. Hardware trends puts precision and metric above the plot, sample filters in one disclosure and the chip inspector alongside at 1,100 CSS pixels and up. Growth and Roofline use the full content width.
 
 ## Colors
 
-Paper and quiet rules frame the page. White keeps the chart ground stable. Plum denotes interface state and actions. Chart colors retain their scoped meanings. The hardware plot uses manufacturer hue, hollow marks for screened compute and rings for selection. The growth view combines measure colors with circles, squares and diamonds. The price view combines color with line style and marker shape.
+A dark evergreen masthead frames pale working surfaces and white plots. Evergreen denotes interface actions and focus. Chart colors carry their scoped meanings. The hardware plot uses manufacturer hue, hollow marks for screened compute and rings for selection. Growth pairs measure colors with circles, squares and diamonds. Prices pair color with line style and marker shape. Comparison uses both shape and color for official configurations and retains the source labels and warning about weights-only estimates.
 
 ## Typography
 
-Source Serif 4 anchors the research title and analytical view headings. System sans handles controls, chart labels, explanatory copy and tables. Use tabular figures for exact values and align comparable numeric columns to the right. The Source Serif 4 Latin subset is served locally under the included OFL.
+Source Serif 4 anchors the research title. System sans separates analytical headings from labels, and tabular figures keep exact values aligned. The Source Serif 4 Latin subset is served locally under the included OFL.
 
 ## Layout
 
-Place the plot before secondary metadata and link exact values to their underlying marks. Prefer whitespace and an aligned rule for separating groups. Use familiar native form controls and disclosures for fit, sample and source notes. Preserve text labels and symbols alongside hue when indicating a selected or flagged state.
+Use native controls for precision and metrics. The phone uses a labeled precision select and places the fit summary after the plot so more observations are visible at first. The chip inspector and its shortlist move below the chart at narrow widths. A chart selection on narrow layouts offers a direct action to focus its record. Exact manufacturer endpoints sit below aligned range marks.
 
-Hardware chart links take readers straight to the plot, Roofline or Growth and move focus there. The guide's apply arrow responds to pointer hover and keyboard focus when reduced motion is off.
+Hardware chart links focus the plot, Growth or Roofline, and primary navigation focuses the destination heading. The guide's Apply arrow responds to pointer hover and keyboard focus when reduced motion is off. The FP8 time plot displays both screening fits for the current cohort, including counts and approximate 95% intervals.
 
 ## Depth
 
-The manufacturer picker and manual link-copy panel use a shadow to show that they float above the current view. Sections and readouts use flat surfaces and rules.
+Thin rules, whitespace and surface color group analytical content. The manufacturer picker and manual link-copy panel use opaque surfaces and a contrasting border.

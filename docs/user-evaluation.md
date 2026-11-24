@@ -27,7 +27,7 @@ reading technical or market charts. Recruit outside the project team.
    and what you think the chart is telling you as you work.” Take written notes with consent and
    follow course-staff instructions for handling them. Keep names and contact details out of study notes.
 3. **1 minute for orientation.** Say “The dashboard contains accelerator specifications, model
-   weight estimates and retail memory prices.” Point out the tab bar and hand over control.
+   weight estimates and retail memory prices.” Point out the masthead navigation and hand over control.
    Give the participant only the prompts below.
 4. **Up to 12 minutes for six core tasks.** Start each task from a fresh Hardware trends state with
    default filters and an empty shortlist, except session tasks 5 and 6. For
@@ -40,7 +40,9 @@ reading technical or market charts. Recruit outside the project team.
 5. **Optional 2-minute Roofline follow-up.** Decide at the pilot whether it fits the time. If included,
    use it for every participant after the core tasks. Close the guide and start the default example
    pair at dense FP16/BF16 and 100 FLOP/byte. In core task 1, note whether the participant finds
-   the guide independently.
+   **Explore a question** independently. On a phone, **Search** jumps to the chip inspector and a
+   plotted selection offers an **Inspect** button. **Hardware sample filters** opens the
+   manufacturer, release-year, segment and screening controls.
 6. **2–3 minutes for the questionnaire and wrap-up.** Ask what slowed the participant down and what
    they would change. Thank them and explain how their notes will be used.
 

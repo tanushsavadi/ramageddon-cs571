@@ -1,43 +1,64 @@
-# Dashboard visual refinement
+# Memory Wall Research Atlas
+
+RAMageddon asks how AI accelerator compute has changed relative to memory bandwidth, and how that comparison depends on numerical precision. The Atlas opens on the hardware scatterplot, with visible precision and metric controls and a chip inspector. Comparison, Model Weights and RAM Prices share the same navigation and interface.
+
+## Design decision
+
+We explored BL00D.MONEY in Chrome at desktop and phone widths. On desktop, case files sit next to the visualization and record inspection stays in a dedicated panel. A search result highlights its record, and the inspector keeps sources near the values they support. Changing the visualization mode preserves a recognizable workspace. On a phone, the site uses a distinct scroll layout with searchable records. The Atlas adopts the case-to-record flow through guided questions, chart-linked inspection, source links and an ordered shortlist. Time and manufacturer views suit RAMageddon’s dated specifications and categorical groups. [BL00D.MONEY](https://bl00d.money/)
+
+We rendered three Chrome concepts with the 62 real default observations. Field Guide put the plot across the entire workspace and placed inspection below it. Investigation put filters and the chip record in one side rail. Chartbook aligned a separate inspector with the chart and put filters above. We combined the compact masthead, horizontal controls and plot-aligned inspector. The dark evergreen masthead makes navigation distinct from the light working canvas. White plots retain a stable background for the original mark colors and grid.
 
 ## Before and after
 
-The baseline is main at `7495217`. Both captures start at dense FP16/BF16 with the default hardware sample. The Growth pair shows the same fastest-float selection. The prices pair shows October 2026.
+The integrated baseline is main at `b382a7f`. The initial PR is `2dbbd30`. Captures use Chrome with default hardware filters, dense FP16/BF16 and no shortlist, except for the labeled detail states.
 
-| Chrome capture | Before | After |
-| --- | --- | --- |
-| Desktop, 1440 × 1000 | [Before](visual-refinement/before-desktop.webp) | [After](visual-refinement/after-desktop.webp) |
-| Laptop, 1200 × 800 | [Before](visual-refinement/before-laptop.webp) | [After](visual-refinement/after-laptop.webp) |
-| Phone, 390 × 844 | [Before](visual-refinement/before-mobile.webp) | [After](visual-refinement/after-mobile.webp) |
-| Phone, scrolled to plot | [Before](visual-refinement/before-mobile-plot.webp) | [After](visual-refinement/after-mobile-plot.webp) |
-| Growth by precision | [Before](visual-refinement/before-growth.webp) | [After](visual-refinement/after-growth.webp) |
-| RAM prices | [Before](visual-refinement/before-prices.webp) | [After](visual-refinement/after-prices.webp) |
+| Viewport | Integrated main | Initial editorial redesign | Research Atlas |
+| --- | --- | --- | --- |
+| Desktop, 1440 × 1000 | [Integrated](visual-refinement/integrated-1440.webp) | [Editorial](visual-refinement/after-desktop.webp) | [Atlas](visual-refinement/atlas-1440.webp) |
+| Laptop, 1200 × 800 | [Integrated](visual-refinement/integrated-1200.webp) | [Editorial](visual-refinement/after-laptop.webp) | [Atlas](visual-refinement/atlas-1200.webp) |
+| Phone, 390 × 844 | [Integrated](visual-refinement/integrated-390.webp) | [Editorial](visual-refinement/after-mobile.webp) | [Atlas](visual-refinement/atlas-390.webp) |
 
-## Critique
+| Chart SVG measurement | Integrated main | Editorial | Atlas |
+| --- | ---: | ---: | ---: |
+| 1440 px width, chart starts at | 718 px | 452 px | 436 px |
+| 1440 px width, chart width | 949 px | 803 px | 1,067 px |
+| 1200 px width, chart starts at | 735 px | 473 px | 428 px |
+| 1200 px width, chart width | 811 px | 655 px | 874 px |
+| 390 px width, chart starts at | 1,311 px | 945 px | 515 px |
 
-The original already used sound conventions for comparison. The scatterplot shared its precision and filters with Growth, legends disclosed screened measurements, and approachable guided questions led to real analytical differences. The visual hierarchy worked against that structure. The uppercase kicker and large sans-serif question resembled a product landing page. White rounded boxes framed the filters, plots and chip details with similar visual weight. A desktop could fit the header and filters more readily than the plot. At 1200 × 800, the chart SVG began about 735 pixels down. At 390 × 844, it began at 1,311 pixels. The manufacturer table was compact, but filters, fit notes and cohort context competed with the marks. Prices and Roofline repeated the nested panel treatment.
+At 1,100 CSS pixels and up, a scoped chip inspector shares the plot row. Below that point the chart takes the full content width. On phones the fit summary follows the plot, with Search and the selected chip's Inspect action providing direct access to records. Expanded filters and guided evidence take vertical space only when opened.
 
-A dark instrument console, a pure report page and an editorial research dashboard were considered. The editorial approach kept the control density needed for a working dashboard, with a smaller masthead, quiet surfaces, Source Serif 4 headings and a focused white plotting surface. At 1200 × 800 the SVG begins at 473 pixels. On the phone it begins at 945 pixels and is reachable directly from the Plot link. At 1440 pixels the plot itself is 803 pixels wide versus 949 before. That is the cost of keeping filters and inspection alongside it. Growth and Roofline use full-width sections.
+- [Desktop chip inspection](visual-refinement/atlas-inspector.webp) · [Phone chart](visual-refinement/atlas-390-plot.webp) · [Phone chip record](visual-refinement/atlas-mobile-inspector.webp)
+- [FP8 screening fits](visual-refinement/atlas-fp8.webp) · [Comparison and Model Weights](visual-refinement/atlas-comparison.webp) · [Retail RAM prices](visual-refinement/atlas-prices.webp)
 
-## Interaction references
+## Course alignment
 
-- Our World in Data makes view controls easy to find alongside the chart and puts sources and interpretation within reach. The Explorer now gives plot mode and cohort context priority and puts the detailed reading notes after the marks. [Our World in Data Grapher redesign](https://ourworldindata.org/redesigning-our-interactive-data-visualizations)
-- Epoch AI's Trends in AI pairs compact controls with individual research sections, and its overview links lead into those sections. The hardware view now has direct links to the Plot, Roofline and Growth. They move focus to the destination and open Roofline when needed. [Epoch AI Trends in AI](https://epoch.ai/trends)
-- The Magic UI registry supplied the hover-button reference. A small arrow responds to hover or keyboard focus on the guide's Apply button. The effect is disabled with reduced motion. The static dashboard implements it in CSS and SVG. [Magic UI Interactive Hover Button](https://magicui.design/docs/components/interactive-hover-button)
+The submitted D1, revised D2, October 8 Visualization Dashboards lecture, October 15 What–Why–How review and Lecture 3 Marks and Channels informed the design. The Oct 8 lecture’s overview, filtering and details-on-demand sequence sets the page hierarchy. Lecture 3 pp. 30 and 47–48 explain common-scale alignment, position accuracy and the limits of hue discriminability. The primary comparisons use position on explicit axes. Screened, selected and source-specific marks also use shape, fill, outline or line pattern. [Task traceability](task-data-traceability.md) · [D2 integration checks](../deliverables/d2/integration-checks.md)
 
-## Course concepts
+| D1 task | Atlas path and evidence |
+| --- | --- |
+| T1 | Search or select chips and open Comparison. Aligned dot plots, exact specs and official configurations share the shortlist’s arithmetic precision. |
+| T2 | Keep one precision in the time plot. Read the fitted change per two years, approximate interval and distinct-spec count. |
+| T3 | Choose memory capacity or bandwidth and set the release years. Use the ranking, median and sample count. |
+| T4 | Choose a model and weight format in Comparison. Storage precision is independent of arithmetic precision. Chip counts are weights-only lower bounds. |
+| T5 | Jump to Growth and compare paired fits or a shared-chip sample against 1×. The FP8 time plot also shows both fit estimates for the active sample side by side. |
+| T6 | Follow the bandwidth guide to H100 and H200, then open Roofline and change arithmetic intensity. Read the theoretical bandwidth and compute limits. |
+| T7 | Switch to By manufacturer. Compare aligned ranges and medians, with visible endpoints and counts. |
+| T8 | Open RAM price context. Compare DDR4 and DDR5 turning points on a common percentage axis with a 0% reference. |
+| T9 | Inspect a month by touch, keyboard or the month selector. Read the exact change and matched-product count, including low-sample flags. |
 
-- **Marks and Channels and Basic Charts, Scales and Axes.** Temporal horizontal position and quantitative log position still encode release and FLOP/byte. Preserve domains, ticks, reference lines and uncertainty. Keep the grid subordinate to the marks.
-- **Data and Task Abstraction and Visualizing Tables.** The layout separates cohort selection, pattern discovery and exact lookup. Manufacturer ranges and medians remain aligned to a common scale. Precise estimates and price counts use aligned tabular figures.
-- **Visualization Dashboards.** The overview leads on wide screens. A named sample disclosure and direct chart links shorten the phone path. The shortlist and shared precision continue to coordinate views. Methodology and exact values are available on demand.
-- **Colour in Data Visualisation.** Manufacturer and measure colors retain their established meanings. Hollow points and selection outlines, growth symbols and price line patterns give readers additional cues. Plum is used for interface state. [Project task and encoding rationale](task-data-traceability.md)
+The default FP8 sample estimates are 1.30× per two years with screened rows included (n = 18, approximate 95% interval 0.98–1.74×) and 1.00× with those rows excluded (n = 11, 0.61–1.62×). Both use the existing fit function. The guide retains its preset comparison. The live pair follows the manufacturer, segment and date filters and identifies insufficient samples. Retail prices provide separate market context. Hardware results use theoretical peaks and the price series cannot establish causation.
 
-## Verification and limits
+## Verification
 
-- Chrome and Playwright were used to review the masthead, navigation, guide preview and applied states, filters, plot, selected chip, manufacturer spread, rankings, Growth, Roofline, RAM prices, method disclosures and empty states. Browser layout checks at 320, 390, 768, 1024, 1200 and 1440 CSS pixels found no page-wide overflow. At narrow widths, some long technical labels wrap and the axis uses the existing responsive tick policy.
-- The Node suite passed 31 tests. The three main Chrome suites passed, including 13 Growth and Prices scenarios. Hardware chart jumps were exercised by keyboard and touch, and animation was tested with both motion preferences. Chrome was also used for accessibility snapshots, contrast and style inspection, and a local performance trace.
-- A disposable integration preview combined the redesign with PR #13 at `27cacbd`. It passed 47 Node tests and the Comparison Chrome suite, which covers linked precision, the Model Estimator, shared URLs and 320/390-pixel layouts.
-- The final axe WCAG A/AA scans of Hardware, open filters and Roofline, and Prices reported no violations at 1440, 390 and 320 pixels. The final desktop Lighthouse snapshot scored 100 for accessibility. Measured muted-text contrast was 6.86:1 on paper and 7.60:1 on white. A screen-reader usability session and cross-browser testing remain outside this review. The local cold-load layout still shifts when the data-ready dashboard replaces the loading state.
-- Impeccable 4.10 was available in Codex. Product context and design documentation accompany a single-reviewer visual critique, distill, typography, layout, polish and audit pass. The detector was run on the source and rendered localhost, and its screenshot command was run at all three primary sizes. The original scan flagged the kicker, nested cards and overly long notes. The final rendered desktop and phone scans flag the deliberately warm paper palette. The source-only scan additionally flags two insets that Chrome renders with spacing. No design service account was needed. [Impeccable](https://github.com/pbakaus/impeccable)
+- All **49 Node tests**, **four Chrome suites** and **six Python audits** passed. The Growth/Prices suite includes 13 scenarios with zero console, page or network faults. The Python audits ran in a disposable checkout and reproduced the shared-sample fixture byte for byte.
+- Chrome rendered 1440, 1200, 1024, 768, 390 and 320 CSS pixel layouts without page-wide overflow. Keyboard and touch checks covered route focus, the ordered shortlist, chip search and selection, a thin or empty FP8 cohort, and the share-link fallback.
+- Axe 4.14.1 found zero WCAG A/AA violations in 18 scans across three widths and six states, including expanded filters and the FP8 guide, Growth, Roofline, exact Comparison specs, Model Weights and Prices. Lighthouse 13.6 reported 100 for accessibility in a desktop Comparison snapshot and a simulated mobile Hardware navigation. The mobile run measured performance at 91, LCP at 1.2 s and CLS at 0.12.
+- Playwright WebKit 26.6 exercised desktop and 320 px phone flows, including exact manufacturer ranges, FP8, model storage, prices and restored shortlist order. One nonfatal ResizeObserver warning when opening Prices reproduced on the integrated baseline. A manual screen-reader session remains outstanding.
+- Impeccable 4.10 ran on the source and rendered desktop and phone. The rendered scans reported zero primary findings. The static scan reports a cramped title-question divider. The computed desktop inset is 16 px and the divider disappears on phones. Source-specific borders and the weights-only warning maintain visually distinct evidence and scope. [Impeccable](https://github.com/pbakaus/impeccable)
 
-PR #12 owns the D2 report. PR #13 owns Comparison and the Model Estimator. Keep this redesign for review after the November 24, 11:59 PM ET D2 submission, then recapture figures from the integrated final build.
+## Demo and evaluation
+
+Use the local preview from the repository root as described in the [README](../README.md). The course brief gives five minutes, with one to two minutes for the research question, data and intended users. For the live segment, compare the two FP8 fits, inspect H200 and follow a shortlist into Comparison and Model Weights. Close on the independent price context and the study’s limitations. A preloaded [Comparison fixture](http://127.0.0.1:8765/dashboard/?demo=1#comparison) gives a reproducible starting point. Follow the [evaluation protocol](user-evaluation.md) for facilitator prompts and evidence collection.
+
+The integrated prototype is on main. The revised D2 report is in [PR #15](https://github.com/tanushsavadi/ramageddon-cs571/pull/15). Gradescope showed **No Submission** at the November 24 check. [PR #14](https://github.com/tanushsavadi/ramageddon-cs571/pull/14) remains open for design review.

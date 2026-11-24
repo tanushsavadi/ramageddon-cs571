@@ -16,7 +16,7 @@ RAMageddon asks whether peak AI accelerator compute has outpaced off-chip bandwi
 
 ## Capabilities and constraints
 
-The dashboard uses frozen, corrected source data. It keeps sample coverage, screening, theoretical peak assumptions, and estimation uncertainty visible where readers need them. Users can reproduce a hardware view from a shared link, build a chip shortlist, and inspect exact values by keyboard or pointer. The comparison and weights work has its own development branch.
+The dashboard uses the frozen `2026-11-04-r2` snapshot. It keeps sample coverage, screening, theoretical peaks and fit uncertainty visible. Readers can start with a guided question, inspect specifications, and carry an ordered shortlist into Comparison and Model Weights. Share links capture the hardware filters, shortlist and active view. Exact values are available by keyboard, touch and pointer.
 
 ## Evidence on hand
 

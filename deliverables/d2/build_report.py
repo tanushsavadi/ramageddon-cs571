@@ -1,4 +1,4 @@
-"""Render the editable D2 source to a two-text-page, three-figure-page PDF.
+"""Render the editable D2 source to a five-page PDF in the submitted D1 style.
 
 Run from the repository root with .venv/bin/python deliverables/d2/build_report.py.
 Uses python-markdown, Chrome and Poppler pdfinfo, the same export tools as D1.
@@ -31,7 +31,7 @@ def main():
         rendered = build_dir / OUTPUT.name
         html.write_text(
             "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
-            "<title>RAMageddon | Deliverable 2</title>"
+            "<title>RAMageddon: Deliverable 2</title>"
             f"<base href='{REPORT_DIR.as_uri()}/'>"
             "<link rel='stylesheet' href='report.css'></head>"
             f"<body>{body}</body></html>",

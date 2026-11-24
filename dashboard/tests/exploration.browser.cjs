@@ -258,10 +258,16 @@ async function verifySharing(browser) {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: main });
   const page = await context.newPage();
   const faults = observe(page);
+  const shortlist = [h100, h200, 'nvidia-b200'];
+  const comparisonShortlist = tab => tab.locator('#comparison [data-inspect]').evaluateAll(buttons =>
+    buttons.map(button => button.dataset.inspect));
+  const hardwareLink = tab => tab.getByRole('navigation', { name: 'Dashboard views' })
+    .getByRole('link', { name: 'Hardware trends' });
   await page.goto(new URL('?demo=1#comparison', base).href);
   await page.locator('#comparison').waitFor({ state: 'visible' });
-  assert.match(await page.locator('#comparison').innerText(), /H100.*H200.*B200/);
-  await page.getByRole('link', { name: 'Hardware trends' }).click();
+  await page.locator('#comparison [data-inspect]').first().waitFor();
+  assert.deepEqual(await comparisonShortlist(page), shortlist);
+  await hardwareLink(page).click();
   await page.getByRole('combobox', { name: 'Plot metric' }).selectOption('bandwidth');
   await page.getByRole('button', { name: 'FP8', exact: true }).click();
   await page.getByRole('combobox', { name: 'Chip segment' }).selectOption('all');
@@ -279,15 +285,17 @@ async function verifySharing(browser) {
   await page.getByText('Link copied.', { exact: true }).waitFor();
   const url = new URL(await page.evaluate(() => navigator.clipboard.readText()));
   assert.equal(url.hash, '#comparison');
-  assert.deepEqual(url.searchParams.getAll('chip'), [h100, h200, 'nvidia-b200']);
+  assert.deepEqual(url.searchParams.getAll('chip'), shortlist);
   assert.equal(url.searchParams.get('demo'), null);
 
   const restored = await context.newPage();
   const restoreFaults = observe(restored);
   await restored.goto(url.href);
   await restored.locator('#comparison').waitFor({ state: 'visible' });
-  assert.match(await restored.locator('#comparison').innerText(), /H100.*H200.*B200/);
-  await restored.getByRole('link', { name: 'Hardware trends' }).click();
+  await restored.locator('#comparison [data-inspect]').first().waitFor();
+  assert.deepEqual(await comparisonShortlist(restored), shortlist);
+  assert.equal(await restored.locator('#comparison [data-precision-label]').textContent(), 'FP8');
+  await hardwareLink(restored).click();
   await restored.reload();
   await restored.getByRole('table', { name: 'Metric ranges by manufacturer' }).waitFor();
   assert.equal(await restored.getByRole('button', { name: 'FP8', exact: true }).getAttribute('aria-pressed'), 'true');

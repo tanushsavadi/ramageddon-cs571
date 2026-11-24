@@ -96,7 +96,10 @@ async function start() {
     navigate();
     navigateToChart();
     const id = location.hash.slice(1);
-    if (DASHBOARD_VIEWS.includes(id)) {
+    if (id === 'hardware') {
+      $('hardware').focus({ preventScroll: true });
+      $('hardware').scrollIntoView({ block: 'start' });
+    } else if (DASHBOARD_VIEWS.includes(id)) {
       const title = $(id).querySelector('h2');
       title.tabIndex = -1;
       title.focus({ preventScroll: true });

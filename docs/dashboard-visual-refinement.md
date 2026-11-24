@@ -57,8 +57,18 @@ The default FP8 sample estimates are 1.30× per two years with screened rows inc
 - Playwright WebKit 26.6 exercised desktop and 320 px phone flows, including exact manufacturer ranges, FP8, model storage, prices and restored shortlist order. One nonfatal ResizeObserver warning when opening Prices reproduced on the integrated baseline. A manual screen-reader session remains outstanding.
 - Impeccable 4.10 ran on the source and rendered desktop and phone. The rendered scans reported zero primary findings. The static scan reports a cramped title-question divider. The computed desktop inset is 16 px and the divider disappears on phones. Source-specific borders and the weights-only warning maintain visually distinct evidence and scope. [Impeccable](https://github.com/pbakaus/impeccable)
 
+### Final navigation review
+
+At 768 CSS pixels, Share overlapped the course label by about 27 pixels while the page still fit the viewport. The masthead now gives navigation its own row through 849 pixels. Copy confirmation sits below Share and leaves its width stable. Chrome checked the navigation, course label, Share and shortlist count at 14 widths, and an independent review swept every integer width from 720 through 1024 pixels. [Tablet before](visual-refinement/final-before-tablet.webp) · [Tablet after](visual-refinement/final-after-tablet.webp)
+
+Returning from Comparison now focuses the Hardware trends region above the controls. The first Tab reaches Plot, and sequential navigation continues through precision, metric and sample filters. On a 390-pixel phone, the expanded FP8 guide stays open and the focus target is visible. Plot, Growth and Roofline retain their individual destinations. [First Tab before](visual-refinement/final-before-mobile-tab.webp) · [First Tab after](visual-refinement/final-after-mobile-tab.webp)
+
+All 49 Node tests and four Chrome suites passed again with the new regressions. Eight targeted axe scans across four widths found zero WCAG A/AA violations.
+
 ## Demo and evaluation
 
 Use the local preview from the repository root as described in the [README](../README.md). The course brief gives five minutes, with one to two minutes for the research question, data and intended users. For the live segment, compare the two FP8 fits, inspect H200 and follow a shortlist into Comparison and Model Weights. Close on the independent price context and the study’s limitations. A preloaded [Comparison fixture](http://127.0.0.1:8765/dashboard/?demo=1#comparison) gives a reproducible starting point. Follow the [evaluation protocol](user-evaluation.md) for facilitator prompts and evidence collection.
 
-The integrated prototype is on main. The revised D2 report is in [PR #15](https://github.com/tanushsavadi/ramageddon-cs571/pull/15). Gradescope showed **No Submission** at the November 24 check. [PR #14](https://github.com/tanushsavadi/ramageddon-cs571/pull/14) remains open for design review.
+All six participant tasks were piloted internally in Chrome against the final Atlas and matched the facilitator answer key. Participant sessions and findings are pending.
+
+The integrated prototype is on main. The submitted D2 report and approved print formatting are tracked separately in [PR #15](https://github.com/tanushsavadi/ramageddon-cs571/pull/15). [PR #14](https://github.com/tanushsavadi/ramageddon-cs571/pull/14) is awaiting live design review and merge approval.

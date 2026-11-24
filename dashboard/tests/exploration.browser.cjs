@@ -345,6 +345,86 @@ async function verifySectionNavigation(browser) {
   await page.close();
 }
 
+async function verifyHardwareEntry(browser, width) {
+  const mobile = width === 390;
+  const page = await browser.newPage({ viewport: { width, height: 844 }, isMobile: mobile, hasTouch: mobile });
+  const faults = observe(page);
+  await page.goto(base);
+  const views = page.getByRole('navigation', { name: 'Dashboard views' });
+  const guide = page.locator('.explorer-guides');
+  if (mobile) {
+    await guide.locator('summary').press('Enter');
+    await guide.getByRole('combobox', { name: 'Starting question' }).selectOption('screening');
+    await guide.getByRole('button', { name: 'Apply starting view' }).press('Enter');
+  }
+  await views.getByRole('link', { name: 'Chip comparison' }).press('Enter');
+  await page.locator('#comparison').waitFor();
+  await views.getByRole('link', { name: 'Hardware trends' }).press('Enter');
+  await page.locator('#hardware').waitFor();
+  assert.equal(await page.locator(':focus').getAttribute('id'), 'hardware');
+  const plot = await page.getByRole('link', { name: 'Plot', exact: true }).boundingBox();
+  assert.ok(plot.y >= 0 && plot.y + plot.height <= 844);
+  assert.equal(await guide.getAttribute('open') !== null, mobile);
+
+  await page.keyboard.press('Tab');
+  assert.equal(await page.locator(':focus').textContent(), 'Plot');
+  const reached = [];
+  for (let i = 0; i < 20; i++) {
+    await page.keyboard.press('Tab');
+    const control = await page.locator(':focus').evaluate(node => {
+      if (node.matches('.precision-options button:first-child')) return 'precision';
+      if (node.matches('.sample-filters > summary')) return 'sample';
+      return node.dataset.control;
+    });
+    if (control) reached.push(control);
+    if (control === 'sample') break;
+  }
+  assert.deepEqual(reached, ['precision', 'metric', 'sample']);
+  assert.deepEqual(faults, []);
+  await page.close();
+}
+
+async function verifyMastheadLayout(browser) {
+  const context = await browser.newContext();
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: main });
+  const page = await context.newPage();
+  const faults = observe(page);
+  await page.goto(new URL('?demo=1#comparison', base).href);
+  await page.locator('#selection-count').waitFor();
+  assert.equal(await page.locator('#selection-count').textContent(), '3');
+
+  await page.setViewportSize({ width: 950, height: 900 });
+  await page.getByRole('button', { name: 'Share filters & shortlist' }).click();
+  await page.getByText('Link copied.', { exact: true }).waitFor();
+
+  for (const width of [320, 390, 720, 721, 768, 800, 849, 850, 900, 949, 950, 1024, 1200, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const problems = await page.evaluate(() => {
+      const selectors = ['.wordmark', '.course', '.navigation a[href="#hardware"]',
+        '.navigation a[href="#comparison"]', '.navigation a[href="#prices"]', '.share-button'];
+      const rects = selectors.map(selector => document.querySelector(selector).getBoundingClientRect());
+      const problems = [];
+      for (const [i, a] of rects.entries()) {
+        if (a.left < 0 || a.right > innerWidth) problems.push(`${selectors[i]} outside viewport`);
+        for (const [j, b] of rects.entries()) {
+          if (j > i && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) {
+            problems.push(`${selectors[i]} overlaps ${selectors[j]}`);
+          }
+        }
+      }
+      const badge = document.querySelector('#selection-count').getBoundingClientRect();
+      if (badge.width <= 0 || badge.left < rects[3].left || badge.right > rects[3].right) {
+        problems.push('shortlist count outside Comparison link');
+      }
+      if (document.documentElement.scrollWidth > innerWidth) problems.push('page overflow');
+      return problems;
+    });
+    assert.deepEqual(problems, [], `Masthead at ${width} CSS px`);
+  }
+  assert.deepEqual(faults, []);
+  await context.close();
+}
+
 async function verifyMobile(browser, width) {
   const page = await browser.newPage({
     viewport: { width, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
@@ -388,9 +468,12 @@ async function run() {
     await verifyRoofline(browser);
     await verifySharing(browser);
     await verifySectionNavigation(browser);
+    await verifyHardwareEntry(browser, 1200);
+    await verifyHardwareEntry(browser, 390);
+    await verifyMastheadLayout(browser);
     await verifyMobile(browser, 390);
     await verifyMobile(browser, 320);
-    console.log('Chrome passed guided states, Roofline regimes, share links and 390/320 px touch flows.');
+    console.log('Chrome passed guides, Roofline, share links, hardware keyboard entry, masthead layout and 390/320 px touch flows.');
   } finally {
     await browser.close();
   }

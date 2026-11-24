@@ -1,6 +1,6 @@
 # Optional RAMageddon user evaluation
 
-Run a moderated task-based study with 3–5 volunteers after integration and before the December 8 demo.
+Run a moderated task-based study with 3–5 volunteers after Atlas approval and before the December 8 demo.
 The course project brief asks whether the visualization supports its intended users and analytical tasks.
 The optional report covers the method, participants or context, collected data, analysis and findings.
 It is worth up to five bonus points and allows up to two text pages and one figure page.
@@ -32,7 +32,7 @@ reading technical or market charts. Recruit outside the project team.
 4. **Up to 12 minutes for six core tasks.** Start each task from a fresh Hardware trends state with
    default filters and an empty shortlist, except session tasks 5 and 6. For
    session task 5, open `/dashboard/?ramView=1&chip=nvidia-h100-sxm5-80gb#comparison`.
-   For session task 6, open RAM price context. Reset or reload between tasks so a previous task
+   For session task 6, open **RAM price context** (**RAM price** on narrow screens). Reset or reload between tasks so a previous task
    does not supply the answer. Time from the end of the prompt. After about 60 seconds or when
    asked, use “What would you try next?” If the participant is still stuck, offer one neutral
    hint and record its wording. At about two minutes, record the result and move on. Ask “What
@@ -130,4 +130,4 @@ What one change would have helped most? Where, if anywhere, did you feel least c
   accuracy and a short annotation for repeated issues. Label optional Roofline results separately.
   Use one de-identified example if it explains a design change.
 
-The heuristic walkthrough is documented separately. The human sessions and report findings are pending.
+The internal Chrome pilot verified all six answer-key entries on the final Atlas. The human sessions and report findings are pending.

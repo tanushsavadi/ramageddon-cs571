@@ -107,7 +107,7 @@ async function start() {
   });
   $('dashboard').hidden = false;
   update(getState());
-  mountShare($('share-control'), { getState });
+  mountShare($('share-control'), { getState, status: $('share-status') });
   $('load-status').hidden = true;
   navigateToChart();
 }

@@ -213,19 +213,14 @@ footer {
 .share-button:not(:disabled):hover { border-color: var(--masthead-accent); }
 .share-fallback { color: var(--ink); }
 .share-fallback :focus-visible { outline-color: var(--focus); }
-.share-status { font-size: .76rem; }
-.share-status:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.share-status:not(:empty) {
-  position: absolute;
-  inset-inline-end: 0;
-  top: calc(100% + .2rem);
-  z-index: 4;
-  padding: .15rem .4rem;
-  white-space: nowrap;
-  color: var(--accent-deep);
-  background: var(--surface);
-  border: 1px solid var(--line);
+.share-status {
+  grid-column: 2;
+  justify-self: end;
+  padding-block: .1rem .45rem;
+  color: var(--masthead-text);
+  font-size: .76rem;
 }
+.share-status:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .share-fallback {
   position: absolute;
   top: calc(100% + .2rem);
@@ -253,6 +248,7 @@ footer {
   .course { grid-column: 2; font-size: .75rem; }
   .navigation { grid-column: 1 / -1; grid-row: 2; gap: clamp(.4rem, 2vw, .9rem); }
   .navigation a { min-height: 40px; }
+  .share-status { grid-column: 1 / -1; }
 }
 
 @media (max-width: 720px) {

@@ -15,8 +15,8 @@ different hardware samples. [Changes from submitted D1](docs/audits/hardware-rev
 | Milestone | Due | Status |
 | --- | --- | --- |
 | Deliverable 1: data, users, tasks, abstraction | Nov 5, 2026 | `deliverables/d1/RAMageddon_D1_FINAL.pdf` (4 pages), submitted; see `docs/d1-rubric-checklist.md` |
-| Deliverable 2: dashboard prototype | Nov 24, 2026 | [Five-page D2 report](deliverables/d2/RAMageddon_D2_FINAL.pdf) and [integration checks](deliverables/d2/integration-checks.md). |
-| Final dashboard and demo | Dec 8, 2026 | In development |
+| Deliverable 2: dashboard prototype | Nov 24, 2026 | Submitted. [Five-page D2 report](deliverables/d2/RAMageddon_D2_FINAL.pdf) and [integration checks](deliverables/d2/integration-checks.md). |
+| Final dashboard and demo | Dec 8, 2026 | Atlas approved. [Human evaluation](docs/user-evaluation.md) and demo pending. |
 
 ## Run the dashboard
 

@@ -71,4 +71,4 @@ Use the local preview from the repository root as described in the [README](../R
 
 All six participant tasks were piloted internally in Chrome against the final Atlas and matched the facilitator answer key. Participant sessions and findings are pending.
 
-The integrated prototype is on main. The submitted D2 report and approved print formatting are tracked separately in [PR #15](https://github.com/tanushsavadi/ramageddon-cs571/pull/15). [PR #14](https://github.com/tanushsavadi/ramageddon-cs571/pull/14) is awaiting live design review and merge approval.
+The submitted D2 report and approved print formatting are tracked in [PR #15](https://github.com/tanushsavadi/ramageddon-cs571/pull/15). The approved Atlas and its navigation fixes are tracked in [PR #14](https://github.com/tanushsavadi/ramageddon-cs571/pull/14).

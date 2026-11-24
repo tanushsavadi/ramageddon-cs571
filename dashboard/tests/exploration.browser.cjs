@@ -401,7 +401,7 @@ async function verifyMastheadLayout(browser) {
     await page.setViewportSize({ width, height: 900 });
     const problems = await page.evaluate(() => {
       const selectors = ['.wordmark', '.course', '.navigation a[href="#hardware"]',
-        '.navigation a[href="#comparison"]', '.navigation a[href="#prices"]', '.share-button'];
+        '.navigation a[href="#comparison"]', '.navigation a[href="#prices"]', '.share-button', '.share-status'];
       const rects = selectors.map(selector => document.querySelector(selector).getBoundingClientRect());
       const problems = [];
       for (const [i, a] of rects.entries()) {
@@ -415,6 +415,11 @@ async function verifyMastheadLayout(browser) {
       const badge = document.querySelector('#selection-count').getBoundingClientRect();
       if (badge.width <= 0 || badge.left < rects[3].left || badge.right > rects[3].right) {
         problems.push('shortlist count outside Comparison link');
+      }
+      const confirmation = rects.at(-1);
+      const intro = document.querySelector('.intro').getBoundingClientRect();
+      if (confirmation.height <= 0 || confirmation.bottom > intro.top) {
+        problems.push('copy confirmation lacks space above the research intro');
       }
       if (document.documentElement.scrollWidth > innerWidth) problems.push('page overflow');
       return problems;

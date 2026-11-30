@@ -172,7 +172,10 @@ export function mount(container, { d3, data }) {
   container.querySelector('.prices-next').addEventListener('click', () => inspect(months[Math.min(months.length - 1, months.indexOf(selected) + 1)]));
   new ResizeObserver(entries => {
     const measured = entries[0].contentRect.width;
-    if (measured > 0 && measured !== width) { width = measured; draw(); }
+    if (measured > 0 && measured !== width) {
+      width = measured;
+      requestAnimationFrame(draw);
+    }
   }).observe(container);
   draw();
   // No hardware state or actions are accepted; local selection survives navigation.

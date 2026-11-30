@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="An interactive research atlas of accelerator compute, memory and numerical precision.">
+  <title>RAMageddon · Hardware Atlas</title>
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="analysis.css">
+  <link rel="stylesheet" href="matrix.css">
+  <link rel="stylesheet" href="charts.css">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <script src="../dashboard/vendor/d3.min.js" defer></script>
+  <script src="atlas.mjs" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace-title">Skip to visualization</a>
+  <header class="mast">
+    <a class="wordmark" href="./" aria-label="RAMageddon overview">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 5h11l6 6v12H3zm17 6h5v12h-5M7 9h6v4H7zm0 8h9m-5-4v8M3 25v-4m22 4v-4"/></svg>
+      <span>RAMAGEDDON<small>When Moore met the memory wall</small></span>
+    </a>
+    <div class="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="4.6"/><path d="m12 12 4 4"/></svg>
+      <input id="chip-search" type="search" autocomplete="off" placeholder="Search accelerators, e.g. H100 SXM5"
+        aria-label="Search accelerators" aria-controls="search-results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+      <kbd aria-hidden="true">/</kbd>
+      <div class="search-panel" hidden>
+        <p class="search-count" role="status"></p>
+        <ul id="search-results" role="listbox" aria-label="Matching accelerators"></ul>
+      </div>
+    </div>
+    <div class="mast-right">
+      <a class="mast-source" href="../docs/SOURCES.md">Data &amp; sources</a>
+      <button class="control" type="button" id="share">Share view</button>
+      <div class="share-readout" hidden>
+        <label for="share-url">Copy this view</label>
+        <input id="share-url" type="url" readonly>
+        <button class="text-button" type="button" id="close-share">Close</button>
+      </div>
+      <p id="share-status" role="status"></p>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="rail" aria-label="Investigations and filters">
+      <details class="rail-disclosure" open>
+        <summary>Investigations &amp; filters</summary>
+        <div class="rail-content">
+          <h2>Investigations</h2>
+          <div id="investigations"></div>
+          <button type="button" class="text-button" id="restore" hidden>↶ Restore previous view</button>
+          <section class="filters" aria-labelledby="filters-title">
+            <div class="section-head">
+              <h2 id="filters-title">Filters</h2>
+              <button type="button" class="text-button" id="reset-filters">Reset</button>
+            </div>
+            <details class="maker-filters" id="manufacturer">
+              <summary>Manufacturer <span id="manufacturer-label">All</span></summary>
+              <div class="maker-choices" id="manufacturer-choices"></div>
+            </details>
+            <label for="segment">Market segment</label>
+            <select id="segment">
+              <option value="datacenter/other">Datacenter / other</option>
+              <option value="consumer/workstation">Consumer / workstation</option>
+              <option value="all">All segments</option>
+            </select>
+            <label for="precision">Numerical precision</label>
+            <select id="precision"></select>
+            <label class="check"><input type="checkbox" id="screen" checked> Include screened records</label>
+            <details class="date-filters">
+              <summary>Release years <span id="date-label">All</span></summary>
+              <form id="date-form">
+                <div class="date-inputs">
+                  <label for="date-from">From <input type="number" id="date-from" step="1" inputmode="numeric"></label>
+                  <label for="date-through">Through <input type="number" id="date-through" step="1" inputmode="numeric"></label>
+                </div>
+                <button type="submit" class="control">Apply years</button>
+                <button type="button" class="text-button" id="clear-years">Clear</button>
+              </form>
+            </details>
+          </section>
+          <section class="shortlist" aria-labelledby="shortlist-title">
+            <div class="section-head"><h2 id="shortlist-title">Shortlist</h2><span id="shortlist-count"></span></div>
+            <ul id="shortlist"></ul>
+            <button type="button" id="compare" class="text-button" hidden>Open comparison</button>
+          </section>
+        </div>
+      </details>
+    </aside>
+
+    <main class="stage" aria-labelledby="workspace-title">
+      <div class="stage-header">
+        <div>
+          <h1 id="workspace-title" tabindex="-1">Hardware ecosystem</h1>
+          <p id="stage-subtitle" class="stage-subtitle" role="status">Loading the hardware snapshot…</p>
+        </div>
+        <div class="stage-controls">
+          <button type="button" id="unfocus" class="control" hidden>← Overview</button>
+          <label id="labels-control"><span>Labels</span>
+            <select id="labels"><option value="key">Key</option><option value="all">All</option><option value="minimal">Minimal</option></select>
+          </label>
+          <label id="metric-control" hidden><span>Metric</span><select id="metric"></select></label>
+          <label id="timeline-group-control" hidden><span>Arrange by</span><select id="timeline-group">
+            <option value="time">Release date</option><option value="vendor">Manufacturer</option>
+            <option value="tradeoffs">Capacity and bandwidth</option>
+          </select></label>
+          <div class="candidate-tools" hidden>
+            <label for="tradeoff-candidate"><span>Candidate</span><select id="tradeoff-candidate"><option value="">Choose a variant</option></select></label>
+            <button type="button" class="control" id="candidate-shortlist">Shortlist candidates</button>
+            <button type="button" class="text-button" id="clear-candidates">Clear candidates</button>
+          </div>
+          <label id="mobile-picker" for="browse-variants"><span>Inspect</span><select id="browse-variants">
+            <option value="">Browse variants</option>
+          </select></label>
+        </div>
+      </div>
+      <div class="plot" id="plot">
+        <svg id="visualization" role="group" aria-label="Accelerators by manufacturer"></svg>
+        <p id="plot-message" class="plot-message" role="status" hidden></p>
+        <div id="zoom-controls" class="zoom-controls" role="group" aria-label="Map camera">
+          <button type="button" id="zoom-in" aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+          <button type="button" id="zoom-out" aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+          <button type="button" id="zoom-reset" aria-label="Fit map to view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v3m7-3h3v3m0 4v3h-3m-4 0H3v-3"/></svg></button>
+        </div>
+      </div>
+      <section id="matrix-view" class="stage-view" aria-label="Precision specifications" hidden></section>
+      <section id="analysis-view" class="stage-view" aria-label="Quantitative analysis" hidden></section>
+      <div class="chart-caption" id="chart-caption"></div>
+      <footer class="stage-footer">
+        <nav class="mode-dock" aria-label="Visualization modes">
+          <button type="button" data-mode="network" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 4-8 6m-2-10 2 10"/><circle cx="5" cy="5" r="2"/><circle cx="15" cy="9" r="2"/><circle cx="7" cy="15" r="2"/></svg>Network</button>
+          <button type="button" data-mode="floorplan" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zm8 0v14m0-8h6"/></svg>Floorplan</button>
+          <button type="button" data-mode="timeline" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v14h14M6 13l4-5 3 2 4-6"/></svg>Timeline</button>
+          <button type="button" data-mode="matrix" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3zm5 0v12m4-12v12M3 8h14m-14 4h14"/></svg><span>Matrix</span></button>
+          <details class="analysis-nav">
+            <summary aria-label="Analysis views"><span id="analysis-tab">Analysis</span></summary>
+            <div class="analysis-options">
+              <button type="button" data-mode="growth" aria-pressed="false">Growth</button>
+              <button type="button" data-mode="roofline" aria-pressed="false">Roofline</button>
+              <button type="button" data-mode="comparison" aria-pressed="false">Comparison &amp; model planning</button>
+              <button type="button" data-mode="prices" aria-pressed="false">RAM price context</button>
+            </div>
+          </details>
+        </nav>
+      </footer>
+    </main>
+
+    <aside class="context" aria-label="Overview or accelerator dossier">
+      <div class="context-bar"><span id="context-type">Snapshot overview</span><span id="snapshot-id">2026-11-04-r2</span><button type="button" id="dossier-close" class="text-button" hidden>Close</button></div>
+      <div id="context-content" aria-live="polite"></div>
+    </aside>
+  </div>
+</body>
+</html>

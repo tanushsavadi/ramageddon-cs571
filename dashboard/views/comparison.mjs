@@ -212,7 +212,7 @@ export function mount(container, { d3, data, actions }) {
     const next = Math.floor(entries[0].contentRect.width);
     if (next !== width) {
       width = next;
-      renderChart();
+      requestAnimationFrame(renderChart);
     }
   });
   observer.observe(plots);

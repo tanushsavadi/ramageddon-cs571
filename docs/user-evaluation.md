@@ -30,10 +30,11 @@ reading technical or market charts. Recruit outside the project team.
    weight estimates and retail memory prices.” Point out search and the view dock, then hand over control.
    Give the participant only the prompts below.
 4. **Up to 12 minutes for six core tasks.** Reset the snapshot-backed browser state between tasks.
-   Start tasks 1–4 from Network with default filters and an empty shortlist. For task 5, open
+   Start tasks 1–4 from `/atlas/?ramView=1` for Network with default filters and an empty shortlist.
+   For task 5, open
    `/atlas/?ramView=1&mode=comparison&guide=planning&chip=nvidia-h100-sxm5-80gb`.
-   For task 6, open `/atlas/?mode=prices`. Use fresh browser contexts or clear the shortlist and verify
-   the intended opening view. Start timing when the prompt ends. After about 60 seconds or when asked,
+   For task 6, open `/atlas/?ramView=1&mode=prices`. Use a fresh browser context for each
+   participant and verify the intended opening view before each task. Start timing when the prompt ends. After about 60 seconds or when asked,
    use “What would you try next?” If the participant is still stuck, offer one neutral hint and record
    its wording. At about two minutes, record the result and move on. Ask “What told you that?”
    and record the chart, value or label they used.

@@ -120,7 +120,7 @@ function seedRoofline(view, data, state, precision, ids) {
 export function mountAnalysis(container, { d3, data, actions, onInspect }) {
   const context = { d3, data, actions };
   const views = new Map();
-  let currentMode, currentGuide, pendingPlanning = false;
+  let currentMode, currentGuide, pendingPreset;
 
   const mounts = {
     growth(view) {
@@ -145,14 +145,15 @@ export function mountAnalysis(container, { d3, data, actions, onInspect }) {
       const precision = view.querySelector('[data-precision]');
       const fixed = new Set([...precision.options].map(option => option.value));
       let sharedPrecision, shortlist;
-      return state => {
-        if (state.precision !== sharedPrecision && fixed.has(state.precision)) precision.value = state.precision;
+      return (state, preset) => {
+        if (preset === 'bandwidth') precision.value = 'tensor16';
+        else if (state.precision !== sharedPrecision && fixed.has(state.precision)) precision.value = state.precision;
         sharedPrecision = state.precision;
         update(state);
         const guided = state.guide === 'bandwidth';
         const seed = guided ? BANDWIDTH_EXAMPLE_IDS : state.selectedChipIds;
         const next = JSON.stringify([guided, seed]);
-        if (next !== shortlist) {
+        if (preset === 'bandwidth' || next !== shortlist) {
           shortlist = next;
           seedRoofline(view, data, state, precision.value, seed);
         }
@@ -198,7 +199,7 @@ export function mountAnalysis(container, { d3, data, actions, onInspect }) {
       }
 
       let previous;
-      return (state, planning) => {
+      return (state, preset) => {
         const timelineURL = new URL(location.href);
         timelineURL.searchParams.set('mode', 'timeline');
         timeline.href = timelineURL.href;
@@ -207,7 +208,7 @@ export function mountAnalysis(container, { d3, data, actions, onInspect }) {
           previous = next;
           update(state);
         }
-        if (planning) showPlanning();
+        if (preset === 'planning') showPlanning();
       };
     },
     prices(view) {
@@ -220,10 +221,10 @@ export function mountAnalysis(container, { d3, data, actions, onInspect }) {
     },
   };
 
-  return function update(mode, state) {
-    if (state.guide !== currentGuide) {
+  return function update(mode, state, activatedGuide) {
+    if (state.guide !== currentGuide || activatedGuide === state.guide) {
       currentGuide = state.guide;
-      pendingPlanning = currentGuide === 'planning';
+      pendingPreset = currentGuide;
     }
     if (!Object.hasOwn(mounts, mode)) {
       container.hidden = true;
@@ -244,8 +245,9 @@ export function mountAnalysis(container, { d3, data, actions, onInspect }) {
       views.get(mode).element.hidden = false;
       container.scrollTop = 0;
     }
-    const planning = mode === 'comparison' && pendingPlanning;
-    views.get(mode).update(state, planning);
-    if (planning) pendingPlanning = false;
+    const preset = (mode === 'comparison' && pendingPreset === 'planning') ||
+      (mode === 'roofline' && pendingPreset === 'bandwidth') ? pendingPreset : null;
+    views.get(mode).update(state, preset);
+    if (preset) pendingPreset = null;
   };
 }

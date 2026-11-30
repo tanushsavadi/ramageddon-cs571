@@ -209,7 +209,7 @@ export function mountMatrix(container, { data, onInspect, onPrecision }) {
       setCursor(cellRef);
       applySelection();
       showEvidence(cellRef);
-      onInspect(chip.chip_id, event.detail === 0);
+      onInspect(chip.chip_id, event.detail === 0, event.currentTarget);
     });
     return control;
   }

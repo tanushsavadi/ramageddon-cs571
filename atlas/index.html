@@ -95,6 +95,7 @@
         <div>
           <h1 id="workspace-title" tabindex="-1">Hardware ecosystem</h1>
           <p id="stage-subtitle" class="stage-subtitle" role="status">Loading the hardware snapshot…</p>
+          <p id="map-hint" class="map-hint" hidden>Select a chip on the map or search by name to see its specifications.</p>
         </div>
         <div class="stage-controls">
           <button type="button" id="unfocus" class="control" hidden>← Overview</button>
@@ -117,7 +118,7 @@
         </div>
       </div>
       <div class="plot" id="plot">
-        <svg id="visualization" role="group" aria-label="Accelerators by manufacturer"></svg>
+        <svg id="visualization" role="group" aria-label="Accelerators by manufacturer" aria-describedby="chart-caption"></svg>
         <p id="plot-message" class="plot-message" role="status" hidden></p>
         <div id="zoom-controls" class="zoom-controls" role="group" aria-label="Map camera">
           <button type="button" id="zoom-in" aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>

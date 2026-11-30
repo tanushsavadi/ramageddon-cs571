@@ -15,7 +15,7 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const narrow = matchMedia('(max-width: 900px)');
 const dateString = d3.utcFormat('%d %b %Y');
 const shortFormats = { fp32: 'FP32', tensor16: 'Dense FP16/BF16', fp8: 'FP8', fp4: 'FP4', lowest: 'Fastest reported float' };
-const fitNumber = value => value.toFixed(2);
+const fitNumber = value => value > 0 && value < .005 ? value.toExponential(2) : value.toFixed(2);
 const valueNumber = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 });
 const modes = {
   network: { title: 'Hardware ecosystem' },
@@ -57,6 +57,23 @@ function button(text, action, className = 'control') {
   node.type = 'button';
   node.addEventListener('click', action);
   return node;
+}
+
+function appendMapKey(caption, floorplan) {
+  const keys = floorplan
+    ? [['region', 'Manufacturer group'], ['tile', 'Accelerator']]
+    : [['manufacturer', 'Manufacturer'], ['accelerator', 'Accelerator'], ['link', 'Recorded link']];
+  keys.push(['screened', 'Screened compute'], ['unreported', 'Peak unreported']);
+  caption.append(element('strong', 'Map key', 'map-key-title'));
+  for (const [shape, text] of keys) {
+    const key = element('span', null, 'caption-key');
+    const symbol = element('span', null, 'caption-symbol');
+    symbol.dataset.shape = shape;
+    symbol.setAttribute('aria-hidden', 'true');
+    key.append(symbol, text);
+    caption.append(key);
+  }
+  caption.append(element('span', floorplan ? 'Group area shows record count.' : 'Distance is schematic.', 'map-key-note'));
 }
 
 function sourceLink(label, url) {
@@ -102,7 +119,7 @@ function start(data) {
   let returnCamera = history.state?.returnCamera ?? null;
   let focusCamera = Boolean(state.inspectedId && !history.state?.camera);
   let previousGuide = null;
-  let focusTrigger = null;
+  let focusTrigger = null, focusMarkId = null;
   let cohort = [];
   let groups = [];
   let sample;
@@ -122,12 +139,12 @@ function start(data) {
     },
   });
 
-  function readLocation() {
+  function readLocation(entry = history.state) {
     const url = new URL(location.href);
     const shared = readSharedState(url.search, data);
     const hardware = shared ?? initialState();
     if (!shared) {
-      const saved = storage(store => JSON.parse(store.getItem(shortlistKey) ?? '[]'));
+      const saved = entry?.shortlist ?? storage(store => JSON.parse(store.getItem(shortlistKey) ?? '[]'));
       if (Array.isArray(saved)) hardware.selectedChipIds = [...new Set(saved.filter(id => chipsById.has(id)))];
     }
     const inspectedId = url.searchParams.get('inspect');
@@ -161,7 +178,13 @@ function start(data) {
   const cameraState = () => ({ camera: { x: camera.x, y: camera.y, k: camera.k }, returnCamera, shortlist: state.selectedChipIds });
   function commit(patch, options = {}) {
     const next = { ...state, ...patch };
-    if (JSON.stringify(next) === JSON.stringify(state)) return;
+    if (JSON.stringify(next) === JSON.stringify(state)) {
+      if (options.activateGuide) {
+        render(options.activateGuide);
+        options.after?.();
+      }
+      return;
+    }
     history.replaceState(cameraState(), '', location.href);
     if (options.returnCamera !== undefined) returnCamera = options.returnCamera;
     if (options.camera) camera = transform(options.camera);
@@ -171,17 +194,14 @@ function start(data) {
     state = next;
     history.pushState(cameraState(), '', atlasUrl(state));
     storage(store => store.setItem(shortlistKey, JSON.stringify(state.selectedChipIds)));
-    render();
+    render(options.activateGuide);
     options.after?.();
   }
 
   addEventListener('popstate', event => {
     const previous = state;
-    state = readLocation();
+    state = readLocation(event.state);
     candidateIds = [];
-    // The initial browser entry has no serialized shortlist. On Back, restore
-    // its original empty or pre-existing shortlist instead of the latest one.
-    if (Array.isArray(event.state?.shortlist)) state.selectedChipIds = event.state.shortlist;
     returnCamera = event.state?.returnCamera ?? null;
     camera = transform(event.state?.camera);
     focusCamera = Boolean(state.inspectedId && !event.state?.camera);
@@ -190,29 +210,32 @@ function start(data) {
   });
 
   function filterManufacturer(name, moveFocus = false) {
-    const makers = state.manufacturers?.[0] === name ? null : [name];
+    const makers = state.manufacturers?.length === 1 && state.manufacturers[0] === name ? null : [name];
     commit({ manufacturers: makers }, { camera: {}, focusCamera: Boolean(state.inspectedId) });
     if (moveFocus) $('#manufacturer summary').focus();
   }
 
   function openChip(id, keyboard = false, trigger = document.activeElement) {
+    if (!state.inspectedId || trigger?.closest('#plot, #matrix-view')) {
+      focusTrigger = trigger;
+      focusMarkId = trigger?.closest('#visualization [data-chip-id]')?.dataset.chipId ?? null;
+    }
     if (state.inspectedId !== id) {
-      if (!state.inspectedId) focusTrigger = trigger;
       commit({ inspectedId: id }, {
         ...(state.inspectedId ? {} : { returnCamera: cameraState().camera }),
         focusCamera: true,
       });
     }
     if (keyboard || narrow.matches) $('#dossier-title')?.focus({ preventScroll: true });
-
   }
 
   function restoreFocus() {
-    const markId = focusTrigger?.closest?.('[data-chip-id]')?.dataset.chipId;
-    const restoredMark = markId && $(`#visualization [data-chip-id="${CSS.escape(markId)}"]`);
-    const target = restoredMark || (focusTrigger?.isConnected && focusTrigger !== document.body ? focusTrigger : $('#workspace-title'));
+    const triggerVisible = focusTrigger?.isConnected && focusTrigger !== document.body && focusTrigger.getClientRects().length;
+    const restoredMark = focusMarkId && $(`#plot:not([hidden]) [data-chip-id="${CSS.escape(focusMarkId)}"]`);
+    const target = triggerVisible ? focusTrigger : restoredMark || $('#workspace-title');
     target.focus({ preventScroll: !narrow.matches });
     focusTrigger = null;
+    focusMarkId = null;
   }
 
   function clearFocus(toOverview = false) {
@@ -362,6 +385,20 @@ function start(data) {
       if (state.mode !== 'matrix') actions.append(button('View precision matrix', () => setMode('matrix', true), 'text-button'));
       if (state.guide === 'bandwidth' && state.mode !== 'roofline') actions.append(button('Open Roofline', () => setMode('roofline', true), 'text-button'));
       target.append(actions);
+      if (onTimeline && state.explorerMode === 'time') {
+        const point = sample.points.find(row => row.chip.chip_id === chip.chip_id);
+        const peers = point ? sample.points.filter(row => row !== point && row.value === point.value &&
+          row.chip.release_date === chip.release_date) : [];
+        if (peers.length) {
+          const list = element('ul', null, 'candidate-list');
+          for (const { chip: peer } of peers) {
+            const item = element('li');
+            item.append(button(peer.name, () => openChip(peer.chip_id, true), 'text-button'));
+            list.append(item);
+          }
+          target.append(element('h3', 'Other variants at this point', 'subsection'), list);
+        }
+      }
       if (state.mode === 'timeline' && state.explorerMode === 'time' && fits.length) {
         target.append(element('h3', 'Fitted change', 'subsection'), fitValues());
       }
@@ -451,7 +488,7 @@ function start(data) {
         makers.append(li);
       }
       target.append(makers,
-        element('p', 'Select a manufacturer to narrow the map. Select a variant to open the dossier.', 'subsection'),
+        element('p', 'Select a manufacturer to narrow the map.', 'subsection'),
         element('p', 'Record counts describe the snapshot’s coverage.'));
     }
   }
@@ -544,7 +581,7 @@ function start(data) {
 
   }
 
-  function render() {
+  function render(activatedGuide) {
     const { mode } = state;
     const map = isMap(mode);
     const timeline = mode === 'timeline';
@@ -575,6 +612,7 @@ function start(data) {
       : tradeoffs ? `${tradeoffPairs(cohort).length} paired memory records${dateRange}`
       : timeline ? `${METRICS[state.metric].label} · ${shortFormats[state.precision]} · ${sample.points.length} variants${dateRange}`
       : modes[mode].subtitle;
+    $('#map-hint').hidden = !map || Boolean(chip);
     $('#unfocus').hidden = !chip || (!map && !timeline);
     $('#labels-control').hidden = !map;
     $('#metric-control').hidden = !timeline || tradeoffs;
@@ -622,10 +660,7 @@ function start(data) {
     caption.hidden = analysis || matrix;
     caption.replaceChildren();
     if (map) {
-      caption.append(element('span', mode === 'floorplan'
-        ? 'Tiles are variants. Blocks group records by manufacturer.'
-        : 'Diamonds are manufacturers. Lines link recorded variants. Distance is schematic.'));
-      caption.append(element('span', 'Faint variants lack a reported peak at this precision. Hollow marks are screened.'));
+      appendMapKey(caption, mode === 'floorplan');
     } else if (tradeoffs) {
       caption.append(element('span', 'Select a rectangular region or use the candidate list. Selection follows you into comparison when shortlisted.'));
     } else if (vendor) {
@@ -639,7 +674,7 @@ function start(data) {
     renderContext(chip);
     renderShortlist();
     if (matrix) updateMatrix(state, cohort);
-    updateAnalysis(mode, state);
+    updateAnalysis(mode, state, activatedGuide);
     renderPlot();
   }
 
@@ -721,12 +756,16 @@ function start(data) {
 
   for (const [key, config] of Object.entries(guides)) {
     const guide = button(config.title, () => {
-      previousGuide = { state: structuredClone(state), ...cameraState() };
       const existing = GUIDES[key];
       const preset = existing ? guideState(existing, state, chipsById) : {};
       if (config.addIds) preset.selectedChipIds = [...new Set([...state.selectedChipIds, ...config.addIds])];
       const inspectedId = key === 'bandwidth' ? GUIDES.bandwidth.addIds[0] : null;
-      commit({ ...preset, guide: key, inspectedId, mode: config.mode }, {
+      const patch = { ...preset, guide: key, inspectedId, mode: config.mode };
+      if (JSON.stringify({ ...state, ...patch }) !== JSON.stringify(state)) {
+        previousGuide = { state: structuredClone(state), ...cameraState() };
+      }
+      commit(patch, {
+        activateGuide: key,
         after: () => $('#workspace-title').focus(),
       });
     }, 'guide');

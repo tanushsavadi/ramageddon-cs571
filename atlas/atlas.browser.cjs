@@ -167,14 +167,98 @@ async function workflow(page, cohort) {
   console.log('Precision evidence, keyboard, screening, empty-state and Roofline checks passed.');
 }
 
+async function reviewRegressions(page) {
+  const guide = name => page.getByRole('button', { name, exact: true }).click();
+  await page.goto(base + '?ramView=1&mode=roofline');
+  const roofPrecision = page.locator('#analysis-view [data-precision]');
+  const roofSecond = page.locator('#analysis-view [data-chip="1"]');
+  await roofPrecision.selectOption('fp4');
+  await guide('H100 vs. H200');
+  await guide('Open Roofline');
+  assert.equal(await roofPrecision.inputValue(), 'tensor16');
+  assert.equal(await roofSecond.inputValue(), h200);
+  await roofSecond.selectOption('');
+  await mode(page, 'network');
+  await mode(page, 'roofline');
+  assert.equal(await roofSecond.inputValue(), '');
+  await guide('H100 vs. H200');
+  await guide('Open Roofline');
+  assert.equal(await roofSecond.inputValue(), h200);
+
+  await guide('Can this hardware hold DeepSeek-V3?');
+  const model = page.locator('[data-model-input]');
+  await model.fill('GPT-3');
+  await guide('Chip comparison');
+  await guide('Can this hardware hold DeepSeek-V3?');
+  assert.equal(await model.isVisible(), true);
+  assert.equal(await model.inputValue(), 'DeepSeek-V3');
+
+  await page.goto(base + '?ramView=1&vendor=NVIDIA&vendor=AMD');
+  const hub = page.getByRole('button', { name: 'Filter to NVIDIA', exact: true });
+  await hub.focus();
+  await hub.press('Enter');
+  assert.deepEqual(new URL(page.url()).searchParams.getAll('vendor'), ['NVIDIA']);
+
+  await mode(page, 'matrix');
+  const matrixCell = page.locator(`#matrix-view [data-chip-id="${h100}"] [data-precision="tensor16"]`);
+  await matrixCell.focus();
+  await matrixCell.press('Enter');
+  assert.ok(await page.locator('#dossier-title').isVisible());
+  await page.keyboard.press('Escape');
+  assert.ok(await matrixCell.evaluate(node => node === document.activeElement));
+
+  await page.goto(base + '?ramView=1&mode=timeline');
+  const v100 = gb => page.locator(`#visualization [data-chip-id="nvidia-tesla-v100-dgxs-${gb}-gb"]`);
+  await v100(16).focus();
+  await v100(16).press('ArrowRight');
+  assert.ok(await v100(32).evaluate(node => node === document.activeElement));
+  await v100(32).press('Enter');
+  assert.match(await page.locator('#dossier-title').innerText(), /DGXS 32 GB/);
+  await page.keyboard.press('Escape');
+  const bounds = await v100(16).locator('.glyph').boundingBox();
+  await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+  assert.equal(await page.getByRole('heading', { name: 'Other variants at this point' }).count(), 1);
+  const other = page.getByRole('button', { name: 'NVIDIA Tesla V100 DGXS 16 GB', exact: true });
+  if (await other.isVisible()) await other.click();
+  assert.match(await page.locator('#dossier-title').innerText(), /DGXS 16 GB/);
+
+  await page.goto(base + '?ramView=1&mode=timeline&precision=fp32&from=2017&through=2017');
+  assert.match(await page.locator('.fit-values').innerText(), /1\.05e-6–108877\.13×/);
+
+  await page.evaluate(() => localStorage.removeItem('ramageddon-atlas-shortlist'));
+  await page.goto(base);
+  assert.equal(await page.locator('#shortlist-count').innerText(), '0');
+  await search(page, 'H100 SXM5', 'NVIDIA H100 SXM5 80GB');
+  await guide('Add to shortlist');
+  await page.goBack();
+  await page.goBack();
+  assert.equal(await page.locator('#shortlist-count').innerText(), '0');
+  await page.reload();
+  assert.equal(await page.locator('#shortlist-count').innerText(), '0');
+  console.log('Devin regressions passed for guide reapplication, cohorts, focus, shared points, tiny intervals and shortlist history.');
+}
+
+function watchFaults(page) {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
+  return errors;
+}
+
 async function responsive(browser) {
   const viewports = [1440, 1200, 1024, 768, 390, 320];
-  const modes = ['network', 'floorplan', 'timeline', 'matrix', 'growth', 'roofline', 'comparison', 'prices'];
+  const rendered = {
+    network: '.mark', floorplan: '.tile', timeline: '.mark', matrix: '.matrix-cell',
+    growth: '.growth-row', roofline: '.roofline-ceiling', comparison: '.comparison-epoch', prices: '.prices-month',
+  };
   for (const width of viewports) {
     const page = await browser.newPage({ viewport: { width, height: width < 500 ? 844 : 900 } });
+    const errors = watchFaults(page);
     await page.goto(base + '?ramView=1&chip=' + h100 + '&chip=' + h200);
-    for (const name of modes) {
+    for (const [name, selector] of Object.entries(rendered)) {
       await mode(page, name);
+      await page.locator(selector).first().waitFor({ state: 'visible' });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name} at ${width} scrolls horizontally`);
       const primary = page.locator('.mode-dock > button').first();
       const position = await primary.boundingBox();
@@ -184,15 +268,18 @@ async function responsive(browser) {
     await search(page, 'H200 SXM', 'NVIDIA H200 SXM');
     assert.match(await page.locator('#context-content').innerText(), /206\.1 FLOP\/byte/);
     await page.locator('#dossier-close').click();
+    assert.deepEqual(errors, [], `Browser faults at ${width}px`);
     await page.close();
     console.log(`${width}px: eight modes and dossier passed`);
   }
   const touch = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  const touchErrors = watchFaults(touch);
   await touch.goto(base);
   await touch.locator('#browse-variants').selectOption(h100);
   assert.ok(await touch.locator('#dossier-title').evaluate(el => el.getBoundingClientRect().bottom < innerHeight));
   await touch.locator('#dossier-close').tap();
   assert.equal(await touch.locator('#dossier-title').count(), 0);
+  assert.deepEqual(touchErrors, []);
   await touch.close();
   console.log('390px touch picker and dossier dismissal passed.');
 }
@@ -207,18 +294,9 @@ async function responsive(browser) {
     const { accelerators } = await snapshot();
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     page.setDefaultTimeout(8000);
-    const errors = [];
-    await page.addInitScript(() => {
-      addEventListener('error', event => {
-        if (event.message) console.error('Atlas error in ' + (document.documentElement?.dataset.atlasMode ?? 'startup') + ': ' + event.message);
-      });
-    });
-    page.on('console', message => {
-      if (message.text().startsWith('Atlas error in ')) errors.push(message.text());
-    });
-    page.on('pageerror', error => errors.push(error.message));
-    page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
+    const errors = watchFaults(page);
     await workflow(page, accelerators.filter(chip => matchesHardware(chip, initialState())));
+    await reviewRegressions(page);
     assert.deepEqual(errors, []);
     await page.close();
     await responsive(browser);

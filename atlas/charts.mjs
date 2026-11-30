@@ -91,10 +91,10 @@ function useColor(selection, nameOf) {
 }
 
 function keyboardActivate(selection, callback) {
-  selection.on('click', (event, datum) => callback(datum, event.detail === 0)).on('keydown', (event, datum) => {
+  selection.on('click', (event, datum) => callback(datum, event.detail === 0, event)).on('keydown', (event, datum) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      callback(datum, true);
+      callback(datum, true, event);
     }
   });
 }
@@ -135,7 +135,13 @@ function drawMarks(layer, records, { state, onChip, width, height, isMap, pointD
       .text(shortChip(item.chip));
   });
 
-  keyboardActivate(marks, (item, keyboard) => onChip(item.chip.chip_id, keyboard));
+  keyboardActivate(marks, (item, keyboard, event) => {
+    if (!keyboard && state.mode === 'timeline' && state.explorerMode === 'time') {
+      const [x, y] = d3.pointer(event, layer.node());
+      item = d3.least(records, point => Math.hypot(point.x - x, point.y - y)) ?? item;
+    }
+    onChip(item.chip.chip_id, keyboard, event.currentTarget);
+  });
   marks.on('keydown.arrows', function(event) {
     const dx = Number(event.key === 'ArrowRight') - Number(event.key === 'ArrowLeft');
     const dy = Number(event.key === 'ArrowDown') - Number(event.key === 'ArrowUp');
@@ -143,8 +149,10 @@ function drawMarks(layer, records, { state, onChip, width, height, isMap, pointD
     event.preventDefault();
     const from = d3.select(this).datum();
     const candidates = records.filter(item => (item.x - from.x) * dx + (item.y - from.y) * dy > 0);
+    const peers = from.coincident;
+    const nextPeer = dx && peers?.[peers.indexOf(from) + dx];
     const target = event.key === 'Home' ? records[0] : event.key === 'End' ? records.at(-1)
-      : d3.least(candidates, item => Math.hypot(item.x - from.x, item.y - from.y));
+      : nextPeer || d3.least(candidates, item => Math.hypot(item.x - from.x, item.y - from.y));
     if (target) marks.filter(item => item === target).node()?.focus();
   });
   marks.on('focus.roving', function() { marks.attr('tabindex', -1); this.setAttribute('tabindex', '0'); });
@@ -286,8 +294,12 @@ export function drawTimeline(world, sample, accelerators, fits, options) {
   }
   const points = sample.points.map(({ chip, value }) => ({ chip, value, x: x(chip.releaseDate), y: y(value) }));
   const formatDate = d3.utcFormat('%d %b %Y');
+  for (const peers of d3.group(points, item => `${item.chip.release_date}|${item.value}`).values()) {
+    if (peers.length > 1) for (const item of peers) item.coincident = peers;
+  }
   drawMarks(world.append('g'), points, { ...options, candidateIds: [], height: bottom, isMap: false,
-    pointDetail: ({ chip, value }) => `${value} ${unit} · ${formatDate(chip.releaseDate)}` });
+    pointDetail: ({ chip, value, coincident }) => `${value} ${unit} · ${formatDate(chip.releaseDate)}` +
+      (coincident ? ` · ${coincident.length} variants here` : '') });
   drawDateBrush(world, accelerators, options, years, left, right);
 }
 

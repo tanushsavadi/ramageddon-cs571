@@ -135,12 +135,16 @@ function drawMarks(layer, records, { state, onChip, width, height, isMap, pointD
       .text(shortChip(item.chip));
   });
 
+  function pointerMark(event, hit) {
+    if (state.mode !== 'timeline' || state.explorerMode !== 'time') return hit;
+    const [x, y] = d3.pointer(event, layer.node());
+    const distance = point => Math.hypot(point.x - x, point.y - y);
+    return records.reduce((nearest, point) => distance(point) < distance(nearest) ? point : nearest, hit);
+  }
+
   keyboardActivate(marks, (item, keyboard, event) => {
-    if (!keyboard && state.mode === 'timeline' && state.explorerMode === 'time') {
-      const [x, y] = d3.pointer(event, layer.node());
-      item = d3.least(records, point => Math.hypot(point.x - x, point.y - y)) ?? item;
-    }
-    onChip(item.chip.chip_id, keyboard, event.currentTarget);
+    const point = keyboard ? item : pointerMark(event, item);
+    onChip(point.chip.chip_id, keyboard, event.currentTarget);
   });
   marks.on('keydown.arrows', function(event) {
     const dx = Number(event.key === 'ArrowRight') - Number(event.key === 'ArrowLeft');
@@ -188,7 +192,16 @@ function drawMarks(layer, records, { state, onChip, width, height, isMap, pointD
       detailLayer.attr('x', x).attr('y', y + 13).text(value);
     }
   }
-  marks.on('pointerenter', (_, item) => { hoverId = item.chip.chip_id; render(); })
+  function pointerLabel(event, item) {
+    const id = pointerMark(event, item).chip.chip_id;
+    if (id === hoverId && !focusId) return;
+    hoverId = id;
+    focusId = null;
+    render();
+  }
+
+  marks.on('pointerenter', pointerLabel)
+    .on('pointermove', pointerLabel)
     .on('pointerleave', () => { hoverId = null; render(); })
     .on('focus', (_, item) => { focusId = item.chip.chip_id; render(); })
     .on('blur', () => { focusId = null; render(); });

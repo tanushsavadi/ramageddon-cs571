@@ -63,7 +63,7 @@ function appendMapKey(caption, floorplan) {
   const keys = floorplan
     ? [['region', 'Manufacturer group'], ['tile', 'Accelerator']]
     : [['manufacturer', 'Manufacturer'], ['accelerator', 'Accelerator'], ['link', 'Recorded link']];
-  keys.push(['screened', 'Screened compute'], ['unreported', 'Peak unreported']);
+  keys.push(['screened', 'Screened compute'], ['unreported', 'Peak unreported at this precision']);
   caption.append(element('strong', 'Map key', 'map-key-title'));
   for (const [shape, text] of keys) {
     const key = element('span', null, 'caption-key');

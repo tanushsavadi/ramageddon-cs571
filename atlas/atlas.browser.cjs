@@ -184,6 +184,12 @@ async function reviewRegressions(page) {
   await guide('H100 vs. H200');
   await guide('Open Roofline');
   assert.equal(await roofSecond.inputValue(), h200);
+  await page.locator('#precision').selectOption('fp8');
+  await page.goto(page.url());
+  assert.equal(await roofPrecision.inputValue(), 'fp8');
+  assert.equal(await roofSecond.inputValue(), h200);
+  await page.locator('.roofline-intensity input').press('End');
+  assert.deepEqual(await page.locator('.roofline-ceiling').allTextContents(), ['1,979 TFLOP/s', '1,979 TFLOP/s']);
 
   await guide('Can this hardware hold DeepSeek-V3?');
   const model = page.locator('[data-model-input]');
@@ -216,11 +222,16 @@ async function reviewRegressions(page) {
   assert.match(await page.locator('#dossier-title').innerText(), /DGXS 32 GB/);
   await page.keyboard.press('Escape');
   const bounds = await v100(16).locator('.glyph').boundingBox();
-  await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+  const x = bounds.x + bounds.width / 2, y = bounds.y + bounds.height / 2;
+  await page.mouse.move(x, y);
+  const hovered = await page.locator('.active-label').first().textContent();
+  assert.match(hovered, /DGXS (16|32) GB/);
+  await page.mouse.click(x, y);
+  assert.equal(await page.locator('#dossier-title').innerText(), hovered);
   assert.equal(await page.getByRole('heading', { name: 'Other variants at this point' }).count(), 1);
-  const other = page.getByRole('button', { name: 'NVIDIA Tesla V100 DGXS 16 GB', exact: true });
-  if (await other.isVisible()) await other.click();
-  assert.match(await page.locator('#dossier-title').innerText(), /DGXS 16 GB/);
+  const other = hovered.replace(/(16|32) GB$/, size => size === '16 GB' ? '32 GB' : '16 GB');
+  await page.getByRole('button', { name: other, exact: true }).click();
+  assert.equal(await page.locator('#dossier-title').innerText(), other);
 
   await page.goto(base + '?ramView=1&mode=timeline&precision=fp32&from=2017&through=2017');
   assert.match(await page.locator('.fit-values').innerText(), /1\.05e-6–108877\.13×/);
@@ -265,6 +276,7 @@ async function responsive(browser) {
       assert.ok(position.x >= -1, `Dock clipped at ${width}`);
     }
     await mode(page, 'network');
+    assert.match(await page.locator('#chart-caption').innerText(), /Peak unreported at this precision/);
     await search(page, 'H200 SXM', 'NVIDIA H200 SXM');
     assert.match(await page.locator('#context-content').innerText(), /206\.1 FLOP\/byte/);
     await page.locator('#dossier-close').click();

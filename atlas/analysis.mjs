@@ -146,7 +146,7 @@ export function mountAnalysis(container, { d3, data, actions, onInspect }) {
       const fixed = new Set([...precision.options].map(option => option.value));
       let sharedPrecision, shortlist;
       return (state, preset) => {
-        if (preset === 'bandwidth') precision.value = 'tensor16';
+        if (preset === 'bandwidth') precision.value = fixed.has(state.precision) ? state.precision : 'tensor16';
         else if (state.precision !== sharedPrecision && fixed.has(state.precision)) precision.value = state.precision;
         sharedPrecision = state.precision;
         update(state);

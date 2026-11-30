@@ -222,7 +222,10 @@ export function mount(container, { d3, data, actions }) {
   modeSelect.addEventListener('change', () => { if (state) render(); });
   new ResizeObserver(entries => {
     const measured = entries[0].contentRect.width;
-    if (measured > 0 && measured !== width) { width = measured; draw(); }
+    if (measured > 0 && measured !== width) {
+      width = measured;
+      requestAnimationFrame(draw);
+    }
   }).observe(container);
   return nextState => { state = nextState; render(); };
 }

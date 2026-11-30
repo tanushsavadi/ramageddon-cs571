@@ -1,0 +1,30 @@
+.date-context-frame {
+  fill: var(--chrome);
+  stroke: var(--strong-rule);
+}
+
+.date-count { fill: var(--quiet); fill-opacity: .68; }
+.date-bound { fill: var(--quiet); }
+
+.chart-brush { touch-action: none; }
+.chart-brush .selection {
+  fill: var(--accent);
+  fill-opacity: .17;
+  stroke: var(--accent);
+  stroke-width: 1px;
+}
+.timeline-brush .handle { fill: var(--accent); fill-opacity: .56; }
+
+.spread-hit { fill: transparent; }
+.spread-maker { fill: var(--fg); }
+.spread-count { fill: var(--muted); font-family: var(--mono); }
+.spread-range, .spread-end { stroke: var(--maker); stroke-width: 1.6px; }
+.spread-median { fill: var(--maker); stroke: var(--field); stroke-width: .8px; }
+.spread-row:hover .spread-hit { fill: var(--strong-rule); fill-opacity: .18; }
+
+.candidate-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.3px;
+}
+.tradeoff-marks .ring, .candidate-ring { pointer-events: none; }

@@ -12,11 +12,11 @@ An AI hardware planner compares candidates at the format they expect to use. An 
 
 ## Product purpose
 
-RAMageddon asks whether peak AI accelerator compute has outpaced off-chip bandwidth and how the answer changes with numerical precision. The dashboard connects filtered overviews to chip-level specifications, paired growth estimates, and a Roofline explanation. Retail RAM prices give separate market context.
+RAMageddon asks whether peak AI accelerator compute has outpaced off-chip bandwidth and how the answer changes with numerical precision. The hardware atlas connects filtered network and floorplan overviews to chip-level specifications, paired growth estimates, and a Roofline explanation. Retail RAM prices give separate market context.
 
 ## Capabilities and constraints
 
-The dashboard uses the frozen `2026-11-04-r2` snapshot. It keeps sample coverage, screening, theoretical peaks and fit uncertainty visible. Readers can start with a guided question, inspect specifications, and carry an ordered shortlist into Comparison and Model Weights. Share links capture the hardware filters, shortlist and active view. Exact values are available by keyboard, touch and pointer.
+The atlas uses the frozen `2026-11-04-r2` snapshot. It keeps sample coverage, screening, theoretical peaks and fit uncertainty visible. Readers can start with a guided question, inspect specifications, and carry an ordered shortlist into Comparison and Model Weights. Share links capture the hardware filters, inspected chip, shortlist and active view. The release-year brush links the cohort across hardware views. Exact values are available by keyboard, touch and pointer.
 
 ## Evidence on hand
 

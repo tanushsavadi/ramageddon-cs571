@@ -1,17 +1,17 @@
-# Optional RAMageddon user evaluation
+# RAMageddon human evaluation protocol
 
-Run a moderated task-based study with 3–5 volunteers after Atlas approval and before the December 8 demo.
+Run a moderated task-based study with 3–5 volunteers on the integrated atlas before the December 8 demo. This protocol records no participant results.
 The course project brief asks whether the visualization supports its intended users and analytical tasks.
 The optional report covers the method, participants or context, collected data, analysis and findings.
 It is worth up to five bonus points and allows up to two text pages and one figure page.
 
 ## Recruitment message
 
-> Hi! Our COMPSCI 571 team is looking for volunteers to try RAMageddon, a dashboard for comparing
+> Hi! Our COMPSCI 571 team is looking for volunteers to try RAMageddon, an interactive atlas for comparing
 > accelerator specifications and exploring memory prices. We’re looking for people who have worked
 > with GPUs or ML workloads, or who regularly read technical charts and reports. It takes about
 > 15–20 minutes and can be done in person or over screen share. Participation is voluntary, and
-> we’ll take de-identified notes on how the dashboard works for you. If you’re interested, reply
+> we’ll take de-identified notes on how the atlas works for you. If you’re interested, reply
 > with a couple of times you’re free and a sentence about your experience.
 
 Aim for at least one volunteer familiar with GPU selection or ML infrastructure and one comfortable
@@ -22,27 +22,26 @@ reading technical or market charts. Recruit outside the project team.
 1. Pilot all six core tasks on one integrated commit with `2026-11-04-r2`. Confirm the Comparison,
    estimator and RAM price paths. Use that same commit, desktop setup, task order and starting states
    for all participants. One teammate facilitates and a second takes notes when available.
-2. **2 minutes for consent and framing.** Say “We’re testing the dashboard. You can skip any task or
+2. **2 minutes for consent and framing.** Say “We’re testing the atlas. You can skip any task or
    stop at any time. May we take de-identified written notes? Please say what you're looking for
    and what you think the chart is telling you as you work.” Take written notes with consent and
    follow course-staff instructions for handling them. Keep names and contact details out of study notes.
-3. **1 minute for orientation.** Say “The dashboard contains accelerator specifications, model
-   weight estimates and retail memory prices.” Point out the masthead navigation and hand over control.
+3. **1 minute for orientation.** Say “The atlas contains accelerator specifications, model
+   weight estimates and retail memory prices.” Point out search and the view dock, then hand over control.
    Give the participant only the prompts below.
-4. **Up to 12 minutes for six core tasks.** Start each task from a fresh Hardware trends state with
-   default filters and an empty shortlist, except session tasks 5 and 6. For
-   session task 5, open `/dashboard/?ramView=1&chip=nvidia-h100-sxm5-80gb#comparison`.
-   For session task 6, open **RAM price context** (**RAM price** on narrow screens). Reset or reload between tasks so a previous task
-   does not supply the answer. Time from the end of the prompt. After about 60 seconds or when
-   asked, use “What would you try next?” If the participant is still stuck, offer one neutral
-   hint and record its wording. At about two minutes, record the result and move on. Ask “What
-   told you that?” and record the chart, value or label they used.
-5. **Optional 2-minute Roofline follow-up.** Decide at the pilot whether it fits the time. If included,
-   use it for every participant after the core tasks. Close the guide and start the default example
-   pair at dense FP16/BF16 and 100 FLOP/byte. In core task 1, note whether the participant finds
-   **Explore a question** independently. On a phone, **Search** jumps to the chip inspector and a
-   plotted selection offers an **Inspect** button. **Hardware sample filters** opens the
-   manufacturer, release-year, segment and screening controls.
+4. **Up to 12 minutes for six core tasks.** Reset the snapshot-backed browser state between tasks.
+   Start tasks 1–4 from `/atlas/?ramView=1` for Network with default filters and an empty shortlist.
+   For task 5, open
+   `/atlas/?ramView=1&mode=comparison&guide=planning&chip=nvidia-h100-sxm5-80gb`.
+   For task 6, open `/atlas/?ramView=1&mode=prices`. Use a fresh browser context for each
+   participant and verify the intended opening view before each task. Start timing when the prompt ends. After about 60 seconds or when asked,
+   use “What would you try next?” If the participant is still stuck, offer one neutral hint and record
+   its wording. At about two minutes, record the result and move on. Ask “What told you that?”
+   and record the chart, value or label they used.
+5. **Optional 2-minute Roofline follow-up.** Decide in the pilot whether it fits. Use it for every
+   participant if included. Start in Roofline with the default example pair, dense FP16/BF16, at
+   100 FLOP/byte. Note whether the participant finds the investigation rail, the Analysis menu,
+   the release-year controls and the Close control on the narrow-screen dossier.
 6. **2–3 minutes for the questionnaire and wrap-up.** Ask what slowed the participant down and what
    they would change. Thank them and explain how their notes will be used.
 
@@ -81,8 +80,7 @@ application before using this chart to make a claim about its performance?
 | 6 (D1 T9) | +322.79% (accept about +323%), 61 products, using the matched-product index. |
 | Roofline | At 250 FLOP/byte H100 is bandwidth-limited at 837.5 TFLOP/s and H200 is compute-limited at 989.5. At 1,000 both reach 989.5. Accept other valid two-intensity comparisons. A workload claim needs its own off-chip intensity and measured performance. |
 
-Tasks 1–4 have existing Explorer checks. The estimator and retail keys come from the processed
-tables. Use the [integration checklist](task-data-traceability.md#team-integration-checklist)
+The analyst and planner paths are covered by the production browser checks. The estimator and retail keys come from the processed tables. Use the [integration checklist](task-data-traceability.md#team-integration-checklist)
 to verify all nine D1 tasks, including price timing, before the study. The participant protocol
 samples the main workflows to fit the session time.
 

@@ -88,7 +88,7 @@ audio, and line up the two. Trim so the video ends about 3 s after the last word
 ```sh
 ffmpeg -i combined.mov -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p \
   -vf "scale=1920:1080:flags=lanczos" -r 30 -c:a aac -b:a 160k -movflags +faststart \
-  "Team<NN>_<TeamName>_Presentation.mp4"
+  "Team15_RAMageddon_Presentation.mp4"
 ```
 
 CRF 22 at 1080p keeps small chart labels sharp. A five-minute screen recording at this setting
@@ -99,21 +99,23 @@ numbers are readable.
 ## 6. Submission checklist (Canvas ▸ Deliverable 3)
 
 This follows the TA's Canvas announcement: the video and the slides go in Canvas ▸ Deliverable 3,
-with the team number and team name in every file and folder name. Replace `<NN>` with the team
-number and `<TeamName>` with the team name (no spaces). Nobody submits until the whole team has
-watched the final export.
+with the team number and team name in every file and folder name. We are **Team 15, RAMageddon**
+(registered title: "RAMageddon: Why AI Is Squeezing the World's Memory Supply"; the slides keep the
+subtitle "When Moore Met the Memory Wall"), so every file starts with `Team15_RAMageddon`. The
+finished package is assembled in `submission/Team15_RAMageddon_Deliverable3/` (local only, not in
+git); add the video there. Nobody submits until the whole team has watched the final export.
 
-- [ ] `Team<NN>_<TeamName>_Presentation.mp4`, about 4:45–4:55, 1080p, with audio
-- [ ] `Team<NN>_<TeamName>_Slides.pdf` (5 slides plus the appendix; works without the video)
-- [ ] `Team<NN>_<TeamName>_Slides.pptx` (editable source)
-- [ ] The functional dashboard, source code and README, as the course asks (repository link or zip
-      of the repo; the README explains how to run `atlas/`)
+- [ ] `Team15_RAMageddon_Presentation.mp4`, about 4:45–4:55, 1080p, with audio
+- [ ] `Team15_RAMageddon_Slides.pdf` (5 slides plus the appendix; works without the video)
+- [ ] `Team15_RAMageddon_Slides.pptx` (editable source)
+- [ ] `Team15_RAMageddon_Source.zip`: the functional dashboard, data, source code and README (the
+      README explains how to run `atlas/`)
 - [ ] Everyone has watched the final video once
 - [ ] Timing checked: total length, and every number spoken matches the screen
 
-If Canvas fails: upload the same files into a folder named `Team<NN>_<TeamName>_Deliverable3` in
-the course's Google Drive fallback folder, then email the course staff with the link, the team
-number and name, and a note that Canvas failed. Do this before 5:00 PM EST on Tue Dec 8.
+If Canvas fails: upload the same files into a folder named `Team15_RAMageddon_Deliverable3` in
+the course's Google Drive fallback folder, then email the course staff with the link, "Team 15,
+RAMageddon", and a note that Canvas failed. Do this before 5:00 PM EST on Tue Dec 8.
 
 ## Rebuilding the slides
 

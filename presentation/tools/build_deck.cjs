@@ -292,6 +292,7 @@ async function buildPptx(only = null, file = OUT.pptx) {
   pres.layout = 'LAYOUT_WIDE';
   pres.title = 'RAMageddon: When Moore Met the Memory Wall';
   pres.author = 'Tanush Savadi, Gaurang Patil, Aarya Doshi';
+  pres.subject = 'Team 15 · RAMageddon · COMPSCI 571 Deliverable 3';
   pres.theme = { headFontFace: F.head, bodyFontFace: F.body };
   pres.defineSlideMaster({ title: 'RAMageddon', background: { color: C.field } });
   for (const sl of (only ? [only] : slides)) {

@@ -50,6 +50,13 @@ Comparison (with model weights) and RAM prices under Analysis. Filters, a releas
 across views, and any state can be shared as a link. [DESIGN.md](DESIGN.md) explains the design choices in terms of the
 course concepts (marks and channels, coordinated views, brushing and linking, uncertainty, details on demand).
 
+## Live dashboard
+
+Open the atlas in your browser, no sign-in needed: <https://tanushsavadi.github.io/ramageddon-cs571/>
+
+It is the same static site as this repository, published with GitHub Pages from `main` by
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml). Source code: <https://github.com/tanushsavadi/ramageddon-cs571>
+
 ## Run it locally
 
 You need Python 3 (for a local web server) and a modern browser. Nothing has to be installed, and it works offline.
@@ -60,7 +67,8 @@ python3 -m http.server 8766 --bind 127.0.0.1
 ```
 
 Then open <http://127.0.0.1:8766/atlas/>. The atlas opens on the Network view. Try one of the questions in the left
-rail, or press **/** and search for "H100". Our earlier D2 prototype is still at <http://127.0.0.1:8766/dashboard/>.
+rail, or press **/** and search for "H100". Our earlier D2 prototype is still at <http://127.0.0.1:8766/dashboard/>
+(live: <https://tanushsavadi.github.io/ramageddon-cs571/dashboard/>).
 
 A server is needed because browsers block loading the CSV files from a `file://` page. D3 and the fonts are included
 in the repository.

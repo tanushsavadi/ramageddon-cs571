@@ -1,7 +1,7 @@
 # Hardware explorer design review · Nov 19, 2026
 
 Scope is the hardware explorer in PR #8. The comparison, estimator, growth and price modules have their own
-reviews after integration. These findings are historical. See the [post-evaluation refinement](../post-evaluation-refinement.md) for current evidence. The baseline is `cb64b4b`. The final assessment uses the frozen November 4 snapshot,
+reviews after integration. These findings are historical and describe the D2 prototype. The baseline is `cb64b4b`. The final assessment uses the frozen November 4 snapshot,
 the submitted D1, the official Semester Project Details PDF and the Gradescope D2 assignment.
 
 ## Initial evaluation and changes

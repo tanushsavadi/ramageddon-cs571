@@ -11,8 +11,8 @@ lines, so nobody greets again or says goodbye mid-video.
 | 3 | `03_Tanush_Demo.mp4` | Tanush | Live atlas, then slide 6 (`recording/03_Tanush_closing.png`) | 2:45–2:55 | [narration/Tanush.md](narration/Tanush.md) |
 
 Your page has your exact start and end, your spoken lines on their own, and (for the demo) the
-click-by-click cue sheet. `SCRIPT.md` is the combined source; `timing.md` has the estimates. Slide 7
-is an appendix for the submitted PDF and is never shown in the video.
+click-by-click cue sheet. `SCRIPT.md` is the combined source; `timing.md` has the estimates. The deck
+has exactly the six slides used in the video.
 
 > The earlier workflow (separate narration audio for nine blocks, one person recording the screen
 > to it) is retired. Don't use old copies of this page or of the narration pages.
@@ -131,7 +131,7 @@ The package is assembled locally in `submission/Team15_RAMageddon_Deliverable3/`
 Nobody submits until the whole team has watched the final export.
 
 - [ ] `Team15_RAMageddon_Presentation.mp4`: about 4:45–4:55, 1080p, with audio
-- [ ] `Team15_RAMageddon_Slides.pdf`: 6 presented slides plus the marked appendix; works without the video
+- [ ] `Team15_RAMageddon_Slides.pdf`: the 6 slides shown in the video
 - [ ] `Team15_RAMageddon_Slides.pptx`: editable source, with speaker notes from the script
 - [ ] `Team15_RAMageddon_Source.zip`: the functional dashboard, data, source code and README
 - [ ] Everyone has watched the final video once

@@ -1,81 +1,105 @@
 # RAMageddon: When Moore Met the Memory Wall
 
-COMPSCI 571 (Fall 2026) semester visualization project by Tanush Savadi, Gaurang Patil and Aarya Doshi.
+Team 15: Tanush Savadi, Gaurang Patil and Aarya Doshi. COMPSCI 571 Data Visualization & Exploration, UMass Amherst,
+Fall 2026.
 
-**Question.** Has AI accelerator compute improved faster than memory bandwidth, and does the answer change with numerical
-precision (FP32, dense FP16/BF16, FP8, FP4)? A secondary view looks at the 2025–26 rise in consumer DDR4/DDR5 prices.
+AI chips keep getting faster at arithmetic, but if memory can't deliver data fast enough, that extra compute sits
+idle. This is often called the memory wall. One widely cited paper (Gholami et al., "AI and Memory Wall", 2024) reports
+that peak compute grew about 3.0× every two years while DRAM bandwidth grew only 1.6×. But "peak compute" depends on the
+numerical precision you count: the same chip can do far more FP8 operations per second than FP32 operations. We asked:
 
-**Research finding.** In the corrected r2 cohort, peak FLOP/s per byte of off-chip bandwidth grows about
-1.72× per two years using each chip’s fastest reported floating-point format (2012–2026, fit n=86).
-The fixed FP32 and dense FP16/BF16 estimates are 1.03× and 1.16×. These fits use theoretical peaks and
-different hardware samples. [Changes from submitted D1](docs/audits/hardware-revision-2.md)
+> Has AI accelerator compute outgrown memory bandwidth, and does the answer change with precision?
 
-## Status
+We built an interactive hardware atlas to explore that question with Epoch AI's accelerator data. It runs in the
+browser as a static site, with no build step.
 
-| Milestone | Due | Status |
-| --- | --- | --- |
-| Deliverable 1: data, users, tasks, abstraction | Nov 5, 2026 | `deliverables/d1/RAMageddon_D1_FINAL.pdf` (4 pages), submitted; see `docs/d1-rubric-checklist.md` |
-| Deliverable 2: dashboard prototype | Nov 24, 2026 | Submitted. [Five-page D2 report](deliverables/d2/RAMageddon_D2_FINAL.pdf) and [integration checks](deliverables/d2/integration-checks.md). |
-| Final dashboard and demo | Dec 8, 2026 | Integrated hardware atlas. [Human evaluation protocol](docs/user-evaluation.md) and [demo walkthrough](docs/explorer-demo.md). |
+![The Network view with the NVIDIA H100 SXM5 selected and its dossier open](presentation/assets/atlas-h100.png)
 
-## Run the hardware atlas
+## What we found
 
-From the repository root, run:
+All numbers are theoretical peak specifications from our frozen snapshot (November 4, 2026, revision r2), for
+datacenter chips. They come from the [growth-rate audit](docs/audits/growth_rates.md).
+
+- **Using each chip's fastest floating-point format, compute clearly outpaces bandwidth.** Peak FLOP/s per byte of
+  off-chip bandwidth grows about 1.72× per two years (n = 86 chips, 95% interval 1.53–1.93×). Compute grows 3.00× and
+  bandwidth 1.75× in the same sample.
+- **At a fixed precision the gap mostly disappears.** FLOP/byte grows 1.16× per two years at dense FP16/BF16 (n = 50,
+  1.03–1.31×) and 1.03× at FP32 (n = 64, 0.91–1.17×). Each row uses a different set of chips, so this doesn't prove or
+  disprove the paper's claim, but how big the memory wall looks depends a lot on which FLOPs you count.
+- **The FP8 trend is not robust.** It is 1.30× with all records, and 1.00× (n = 11) when we leave out eight
+  non-NVIDIA records whose compute values we could not verify.
+
+As separate market context, retail DDR5 prices for the same matched products were up 322.79% year over year in October
+2026 (61 products), and DDR4 was up 106.66% (27 products). The hardware data says nothing about why prices rose.
+
+![Release timeline: FLOP/byte by release date at each chip's fastest format, with the fitted trend and interval](presentation/assets/timeline-fastest.png)
+
+## Who it is for
+
+We designed for two personas. They come from our Deliverable 1 report and are not real users we interviewed.
+
+- **An ML infrastructure planner** compares a shortlist of chips at the precision they will actually run. They can
+  check exact specs and configurations, see whether a workload would be limited by compute or bandwidth (Roofline),
+  and estimate how many chips it takes just to hold a model's weights.
+- **A semiconductor analyst** tests whether compute outpaces bandwidth at each precision. They can see the trend and
+  its uncertainty, find chips that jumped or fell, compare manufacturers over the same years, and date the turn-up in
+  RAM prices.
+
+The atlas has eight views: Network, Floorplan, Timeline and Matrix for the hardware itself, and Growth, Roofline,
+Comparison (with model weights) and RAM prices under Analysis. Filters, a release-year brush and a shortlist are shared
+across views, and any state can be shared as a link. [DESIGN.md](DESIGN.md) explains the design choices in terms of the
+course concepts (marks and channels, coordinated views, brushing and linking, uncertainty, details on demand).
+
+## Run it locally
+
+You need Python 3 (for a local web server) and a modern browser. Nothing has to be installed, and it works offline.
+From the repository root:
 
 ```sh
 python3 -m http.server 8766 --bind 127.0.0.1
 ```
 
-Open [RAMageddon locally](http://127.0.0.1:8766/atlas/). D3 7.9.0 and the fonts ship with the app, so the server can run offline. Network opens first. Use **/** to search, **Timeline** for release trends and memory tradeoffs, or **Analysis** for Growth, Roofline, Comparison and RAM prices. Share links restore the active view, shared filters, inspected chip and shortlist. The submitted D2 interface can still be opened at [the Research Atlas route](http://127.0.0.1:8766/dashboard/).
+Then open <http://127.0.0.1:8766/atlas/>. The atlas opens on the Network view. Try one of the questions in the left
+rail, or press **/** and search for "H100". Our earlier D2 prototype is still at <http://127.0.0.1:8766/dashboard/>.
+
+A server is needed because browsers block loading the CSV files from a `file://` page. D3 and the fonts are included
+in the repository.
+
+### Tests
+
+With Node 22 or later:
 
 ```sh
 node --test dashboard/tests/*.test.mjs atlas/*.test.mjs
+```
+
+This runs 51 unit tests, including checks that the JavaScript growth fits match the Python audit. There is also an
+end-to-end browser test of the atlas, which needs Playwright and the server running:
+
+```sh
 RAMAGEDDON_PLAYWRIGHT=/path/to/node_modules/playwright node atlas/atlas.browser.cjs
 ```
 
-Use Node 22 or later. The production browser suite defaults to Chrome. Set `RAMAGEDDON_ATLAS_BROWSER=webkit` or `firefox` to use a locally installed Playwright browser. The four D2 browser suites use `RAMAGEDDON_URL=http://127.0.0.1:8766/dashboard/`. See the [snapshot and component contract](docs/DATA_DICTIONARY.md#dashboard-contract), [design rationale](DESIGN.md), [production evidence and verification](docs/production-review.md) and [task traceability](docs/task-data-traceability.md#production-verification).
-
-## Data sources
-
-| Source | Used for | License |
-| --- | --- | --- |
-| [Epoch AI, Machine Learning Hardware](https://epoch.ai/data/machine-learning-hardware) | core: chip specs, release dates, FLOP/s by format, bandwidth, capacity | CC BY 4.0 |
-| [Epoch AI, Notable AI Models](https://epoch.ai/data/ai-models) | supporting: parameter counts → weight sizes | CC BY 4.0 |
-| [MemRadar](https://memradar.com/data/) | secondary: DDR4/DDR5 US retail listings and matched-product year-over-year index | attribution required. See [redistribution notes](docs/SOURCES.md#public-redistribution). |
-| NVIDIA product pages and V100 datasheet | verification of Epoch's values (`data/manual/nvidia_official_specs.csv`) | facts quoted with URL |
-
-Full list, rejected sources and attribution text: `docs/SOURCES.md`. Column definitions: `docs/DATA_DICTIONARY.md`.
-
-## Layout
+## Repository layout
 
 ```
+atlas/          the final dashboard (HTML, CSS, JavaScript with D3)
+dashboard/      our D2 prototype; the atlas reuses its data loading, state and calculation modules
 data/
-  sources.json          every source URL, license and role
-  raw/2026-11-04/       unmodified downloads (read-only) + MANIFEST.csv (URL, time, size, SHA-256)
-  manual/               hand-entered values: official NVIDIA specs (source URL on every row) and spec_flags.csv
-                        (rows whose bandwidth is not comparable, with the reason)
-                        hardware-revision-2.json (snapshot-specific corrections and provenance)
-  processed/            generated by scripts/clean.py; safe to delete and rebuild
-docs/
-  DATA_DICTIONARY.md    every processed column: type, unit, raw source, caveats
-  SOURCES.md            licenses and attribution
-  audits/               generated checks (FLOP/byte vs NVIDIA, growth rates, DDR5 prices, hardware join)
-  d1-rubric-checklist.md  Deliverable 1 requirements, evidence, page tags and open items
-  project-direction.md    design choices, schedule and evaluation plan
-  task-data-traceability.md  T1–T9: feasibility, data, abstraction, proposed view
-atlas/                  immersive workspace, coordinated views and browser tests
-dashboard/              submitted D2 app, shared calculation and view modules
-figures/                generated by scripts/build_figures.py (PDF, SVG, PNG + fig_numbers.json)
-deliverables/d1/        report_source.md (edit this), style.css, RAMageddon_D1_FINAL.pdf
-scripts/                data scripts use the Python 3 standard library only; figure and report scripts need requirements.txt
+  raw/          the original download from November 4, 2026, with MANIFEST.csv (URL, time, size, SHA-256)
+  manual/       values we entered by hand: official NVIDIA specs, flagged records, r2 corrections, MemRadar table
+  processed/    clean tables the dashboard loads, built by scripts/clean.py
+scripts/        data cleaning and audits (Python standard library only)
+docs/           sources and licenses, data dictionary, task traceability and the generated audits
+figures/        the figures from our D1 report
+deliverables/   our submitted D1 and D2 reports and their sources
+presentation/   the final presentation: slides, script and recording guide
 ```
 
-## Rebuild everything
+To rebuild the processed data and audits from the raw snapshot (no installs needed):
 
-Data and audits (no installs needed):
-
-```
-python3 scripts/clean.py              # raw snapshot -> data/processed/
+```sh
+python3 scripts/clean.py --snapshot 2026-11-04
 python3 scripts/check_nvidia_ratios.py
 python3 scripts/audit_growth.py
 python3 scripts/audit_hardware_revision.py
@@ -83,16 +107,42 @@ python3 scripts/audit_ddr5.py
 python3 scripts/audit_join.py
 ```
 
-The cleaner uses the newest folder in `data/raw/` by default. Add `--snapshot 2026-11-04` to pin it.
-The revision comparison uses `357e7cf` from Git as the historical baseline and requires the r2 processed tables.
-To take a new snapshot: `python3 scripts/fetch_raw.py`, then `python3 scripts/make_manifest.py`.
+`audit_hardware_revision.py` compares against our original D1 data, so it needs the Git history (it reads commit
+`357e7cf`). The D1 report and its figures use that original data. To rebuild them, check out `357e7cf` and run
+`scripts/build_d1.py`, which needs the packages in `requirements.txt`, Google Chrome and `pdfinfo` (poppler).
 
-The submitted D1 PDF and its figures use the historical data. Rebuild those artifacts from a separate checkout of
-`357e7cf`. That checkout needs Google Chrome and `pdfinfo` from poppler for the page check.
+## Data and limitations
 
-```
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python scripts/build_d1.py  # rebuilds figures, then the PDF; fails unless it is exactly 4 pages
-```
+| Source | What we use it for | License |
+| --- | --- | --- |
+| [Epoch AI, Machine Learning Hardware](https://epoch.ai/data/machine-learning-hardware) | chip specs, release dates, peak compute by precision, bandwidth, capacity | CC BY 4.0 |
+| [Epoch AI, Notable AI Models](https://epoch.ai/data/ai-models) | parameter counts for the model-weights estimate | CC BY 4.0 |
+| [MemRadar Memory Price Index](https://memradar.com/data/) | matched-product DDR4/DDR5 retail price changes | free to use with attribution |
+| NVIDIA product pages and datasheets | checking Epoch's values for NVIDIA chips | facts cited with source URLs |
 
-For the formative heuristic walkthrough, see the [evaluation follow-up](docs/post-evaluation-refinement.md).
+Data: Epoch AI, "Data on Machine Learning Hardware" and "Data on Notable AI Models" (snapshot of November 4, 2026,
+with our corrections listed in [the r2 audit](docs/audits/hardware-revision-2.md)). MemRadar, "Memory Price Index,
+October 2026 record", frozen November 1, 2026. Full attribution, rejected sources and redistribution notes are in
+[docs/SOURCES.md](docs/SOURCES.md). Column definitions are in [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md).
+
+Things to keep in mind when reading the results:
+
+- Every value is a vendor's theoretical peak, not measured performance. A high FLOP/byte doesn't prove that a
+  particular workload is memory-bound.
+- Not every chip reports every precision, so each precision's trend uses a different set of chips. FP8 and FP4 have
+  only 18 and 11 chips over a few years.
+- The "fastest format" series mixes formats over time, which is part of why it grows faster.
+- Model-weight chip counts are lower bounds: they count weights only and assume one storage format.
+- RAM prices are medians over matched Amazon listings. They are context only and have no causal link to the hardware
+  data.
+
+## Course deliverables
+
+- [Deliverable 1 report](deliverables/d1/RAMageddon_D1_FINAL.pdf): data, users, tasks and abstraction
+- [Deliverable 2 report](deliverables/d2/RAMageddon_D2_FINAL.pdf): the dashboard prototype
+- [Final presentation](presentation/README.md): [slides (PDF)](presentation/RAMageddon_Slides.pdf) and
+  [script](presentation/SCRIPT.md)
+- [Task traceability](docs/task-data-traceability.md): how each task maps to data and views
+
+D3 is included under its ISC license (`dashboard/vendor/D3-LICENSE`), and the fonts under the SIL Open Font License
+(the `*-OFL.txt` files next to them).

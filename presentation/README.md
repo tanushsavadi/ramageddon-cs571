@@ -22,7 +22,7 @@ Slides to present from, with fonts built in: [recording/01_Gaurang_slides.pdf](r
 
 | What | Link |
 | --- | --- |
-| Full slides, PDF (6 presented slides and a marked appendix) | [RAMageddon_Slides.pdf](RAMageddon_Slides.pdf) |
+| Full slides, PDF (the 6 slides used in the video) | [RAMageddon_Slides.pdf](RAMageddon_Slides.pdf) |
 | Full slides, editable PowerPoint (speaker notes from the script) | [RAMageddon_Slides.pptx](RAMageddon_Slides.pptx) |
 | Slide images | [slides/](slides/) |
 | Complete script: every line, click and expected result, in order | [SCRIPT.md](SCRIPT.md) |

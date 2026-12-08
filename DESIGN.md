@@ -1,39 +1,84 @@
----
-name: RAMageddon
-description: A full-viewport hardware research atlas
-colors:
-  field: "#101310"
-  chrome: "#171916"
-  panel: "#131613"
-  foreground: "#ecf0e6"
-  muted: "#a9b0a2"
-  rule: "#30372d"
-  emphasis: "#d4f08b"
-  screened: "#ffca91"
----
+# RAMageddon design rationale
 
-# RAMageddon design
+This file explains why the hardware atlas looks and behaves the way it does. The task list and the data behind each
+task are in [task traceability](docs/task-data-traceability.md), and column definitions are in the
+[data dictionary](docs/DATA_DICTIONARY.md).
 
-## Workspace
+## Data and task abstraction
 
-A compact wordmark, persistent search and view sharing sit over a three-region workspace. The left rail holds investigations, hardware filters and the ordered shortlist. The largest region holds one visualization at a time. The right rail moves between sample evidence and an accelerator dossier. The dock gives direct access to Network, Floorplan, Timeline and Matrix. Its Analysis menu opens Growth, Roofline, Comparison and RAM prices.
+The main table has one item per accelerator variant. Release date is temporal, manufacturer and market segment are
+categorical, and capacity, bandwidth and peak compute are quantitative. The numerical formats (FP32, dense FP16/BF16,
+FP8, FP4) have an ordinal bit-width order. We derive FLOP/byte (peak compute divided by off-chip bandwidth) and a growth
+factor per two years, where 1× means no change. The price table has one item per memory generation and month, with 0%
+meaning no year-over-year change.
 
-Root navigation opens Network. Floorplan uses the same colors, records, focus ring and camera controls. Timeline changes arrangement to manufacturer ranges or memory tradeoffs inside the same mode. Comparison switches between measured specifications and model-weight planning. On narrow displays, investigations and filters collapse into a disclosure, the dock sticks to the viewport edge, and the dossier opens over the lower portion of the visualization with a close control.
+Our two personas are an ML infrastructure planner, who compares a shortlist of chips at the precision they will run,
+and a semiconductor analyst, who looks at trends, outliers and manufacturer spread. Their nine tasks (T1–T9) reduce
+to a few abstract actions: browse and identify trends, locate outliers, look up and compare exact values, and derive
+a chip count for a model.
+
+## Layout
+
+The atlas is a single workspace. The top bar has the wordmark, search (**/**) and a share button. The left rail holds
+guided questions ("investigations"), the hardware filters and the ordered shortlist. The center shows one
+visualization at a time, and the right rail shows either the evidence for the current view or the dossier of the
+selected chip. The dock at the bottom switches between Network, Floorplan, Timeline and Matrix, and its Analysis menu
+opens Growth, Roofline, Comparison and RAM prices. On narrow screens the filters collapse and the dossier opens over the
+lower part of the chart.
 
 ## Marks and channels
 
-Network gives each accelerator a terminal and uses an edge only for the manufacturer associated with its source row. Diamond hubs identify actual manufacturers. The packing is schematic. Network distance has no quantitative meaning. Floorplan arranges the same chip records in proportional group regions with equal-sized variant marks. Region area expresses record coverage.
+- **Network** gives each accelerator a point and draws an edge only to the manufacturer recorded for it. Diamond hubs
+  are manufacturers. The layout is schematic, so distance has no meaning, and the map key says so.
+- **Floorplan** shows the same records as equal-sized tiles inside manufacturer regions. Region area shows how many
+  records each manufacturer has in the snapshot.
+- **Timeline** uses position on a UTC release-date axis and a logarithmic y-axis, because the values span several orders
+  of magnitude. It can also arrange records by manufacturer (aligned ranges with a median and count) or plot capacity
+  against bandwidth.
+- **Growth** uses dot-and-whisker marks on one log scale with a 1× reference line, so compute, bandwidth and FLOP/byte
+  growth can be compared on a common scale.
+- **Matrix** uses both shape and color for reported, screened, missing and withheld values.
 
-Temporal points use UTC release date and a logarithmic y-axis. The year strip shows observable coverage while the main plot focuses on the chosen time window. Manufacturer ranges share one position scale, with an explicit median and group count. The tradeoff view plots comparable off-chip capacity and bandwidth together. Brush candidates are distinct from inspected and shortlisted chips until the user adds them to Comparison.
+Position carries every quantitative comparison, since it is the most accurate channel. Manufacturer color repeats
+across views and is always backed by labels or exact values. Hollow marks are records whose compute values our audit
+flagged ("screened"), and low luminance marks chips with no reported peak at the chosen precision.
 
-Manufacturer color repeats across the maps and scatterplots. Hollow marks indicate screened records. Low luminance marks unavailable peaks on the maps. The precision matrix uses distinct shapes as well as color for reported, screened, missing and withheld cells. Exact values, units, configuration and source context stay accessible in HTML. Growth and Timeline distinguish fit uncertainty and sample sizes. FP8 compares both screening fits on the current sample settings.
+## Coordinated views, filtering and brushing
 
-## Type and motion
+A chip ID links the marks and the dossier across Network, Floorplan, Timeline and Matrix. The manufacturer, year,
+segment, precision and screening filters define one hardware cohort that every hardware view uses. Dragging the
+Timeline year strip filters the maps, the matrix, the manufacturer view and Growth together, and the same range can be
+typed in the filter form. In the capacity-and-bandwidth view a rectangle brush stages candidates, which the user then
+adds to the shortlist explicitly. The shortlist carries ordered chip IDs into Comparison, Model weights and Roofline.
+RAM prices stay in a separate view because they answer a different question and share no items with the hardware data.
 
-Barlow Condensed carries the wordmark and section titles. Instrument Sans serves body text and controls. Monospace groups exact values, dates and units. Faces ship with the application under their OFL licenses. Focus uses a high-contrast line rather than color alone.
+## Uncertainty and honest framing
 
-The map camera uses a short cubic-out transition around the selected chip and manufacturer. Unrelated records recede while the anchor and its label remain legible. Reduced motion applies the transform immediately. Browser Back restores the previous view and local camera. The keyboard can find records with slash search, inspect plot points and matrix cells, and enter release years through the shared filters. Narrow plotting surfaces also expose a variant picker.
+Growth and Timeline show approximate 95% intervals and sample sizes next to each fit. The FP8 trend changes a lot when
+flagged records are left out, so Timeline and Growth show the estimate both ways. Every value is a theoretical peak,
+not measured performance, and the Roofline view and model-weight counts say so (weight counts are lower bounds). The
+price view shows the matched-product count for each month and marks low counts.
 
-## Research rationale
+## Details on demand and access
 
-The live BL00D.MONEY study verified persistent controls, a field-filling map, selective neighborhood emphasis, a changing dossier and view reconfiguration. RAMageddon uses those behaviors to move from a real hardware cohort to exact chip evidence. It uses deterministic SVG for the small dataset and its keyboard controls. The adopted architecture and its task limitations are documented alongside the reference research. [Reference study](docs/design-references/bl00d-money/RESEARCH_INDEX.md) · [Production course coverage](docs/task-data-traceability.md#production-verification)
+Selecting a chip, by pointer, touch, keyboard or search, opens a dossier with exact values, units, configuration and
+source links. Exact values never depend on hover. Matrix cells and plot points can be reached by keyboard, and narrow
+screens get a variant picker. The map camera moves to the selected chip with a short transition that is skipped when
+reduced motion is on. Browser Back restores the previous view, and share links restore the view, filters, selected chip
+and shortlist.
+
+## Type and color
+
+Barlow Condensed is used for the wordmark and titles, Instrument Sans for text and controls, and a monospace face for
+exact values and units. The fonts ship with the app under their OFL licenses. The palette is a dark field (`#101310`)
+with light text (`#ecf0e6`), a lime accent (`#d4f08b`) for selection and an orange (`#ffca91`) for screened records.
+
+## How the design changed
+
+The D2 prototype (still available at `/dashboard/`) had a scatterplot explorer, a growth panel, a comparison view
+with a model-weights estimator and a separate price chart. An internal heuristic walkthrough of that prototype, without
+outside participants, led to data and interaction fixes: corrected MTIA memory values, withheld TPU v8i values we could
+not verify, and a Roofline status message that went stale when the precision changed. The final atlas keeps the D2
+views and calculations and adds the Network and Floorplan overviews, the precision matrix and the shared year brush.
+The workspace layout (persistent rails, a field-filling map and a changing dossier) was inspired by the public
+BL00D.MONEY site. The marks, data and visual design are our own. We did not run a study with real users.

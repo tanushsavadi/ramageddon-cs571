@@ -1,128 +1,152 @@
-# RAMageddon: five-minute script and demo storyboard
+# RAMageddon: five-minute script (three recordings)
 
-Target length about 4:45–4:55. Each block lists who speaks, what is on screen, and the clicks the screen
-recorder makes. Spoken lines start with `>`. Read them the way you'd explain it to a friend; small
-wording changes are fine as long as the numbers stay exactly as written.
+This is the single source for the presentation. Each person records **one** video of their own
+screen and voice, and the three videos are joined in order:
 
-Timings come from `timing.md`, which `tools/time_script.py` regenerates from this file. At a relaxed
-pace of about 140 spoken words per minute the video runs about 4:50; if you speak faster, keep the
-holds rather than adding words. If a real read-through runs past 5:00, cut in this order: (1) block 8
-becomes "And finally, the name: in October 2026, retail DDR5 prices were up 323% year over year." / "That's
-separate consumer context."; (2) drop "Distance is just layout." in block 5; (3) drop the last
-sentence of block 6. The click timings were checked with `tools/dry_run.cjs` at the fast
-end (150 wpm): every action fits inside its own sentence, so a slower read only adds room.
-Each person's lines are also in `narration/<Name>.md`, generated from this file.
+| Order | File | Speaker | Shows | Covers | Target |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `01_Gaurang_Intro.mp4` | Gaurang | Slides 1–3 | The memory wall, why precision matters, our question, the data | about 1:00 |
+| 2 | `02_Aarya_Intro.mp4` | Aarya | Slides 4–5 | Personas and tasks, the atlas design and why it fits | about 1:00 |
+| 3 | `03_Tanush_Demo.mp4` | Tanush | Live atlas, then slide 6 | Analyst workflow, planner workflow, RAM context, conclusion | about 2:55 |
 
-## Who says what
+Slide 7 is an appendix for the submitted PDF and is not shown in the video.
 
-| Speaker | Blocks | Purpose in the story |
-| --- | --- | --- |
-| Tanush | 1, 2, 5, 9 | Sets up the claim and why precision matters, opens the atlas, makes the precision switch, closes |
-| Gaurang | 3, 6, 8 | Explains the data, reads the growth evidence, brushes the year range, covers RAM prices |
-| Aarya | 4, 7 | Introduces the two users and the atlas layout, runs the planner's H100 vs. H200 decision |
+Spoken lines start with `>`. **Screen** says what is visible, **Do** is a click or key press, and
+**See** is what should appear (use it to check the take). Keep every number exactly as written;
+small wording changes are fine. Timings are in `timing.md`, and each person's page is in
+`narration/<Name>.md`. All of them are generated from this file, so edit only this file.
 
 ---
 
-### 1 · Tanush · Slide 1: the claim
+### 1 · Gaurang · Slide 1: the memory wall
 
-**Screen:** Slide 1. Hold one second on the title before speaking.
+**Screen:** Slide 1. Start recording on this slide and wait about one second before speaking.
 
-> Hi, I'm Tanush, and with Gaurang and Aarya, this is RAMageddon.
-> A popular idea is that AI chips are outrunning their memory.
-> The 2024 paper "AI and Memory Wall" put numbers on it: over twenty years, peak server compute grew about 3 times every two years, and DRAM bandwidth only about 1.6.
+> Hi, I'm Gaurang, and with Aarya and Tanush, this is RAMageddon.
+> AI chips can only compute as fast as memory feeds them, and the worry that memory is falling behind is called the memory wall.
+> One 2024 paper says peak compute grew 3 times every two years, but DRAM bandwidth only 1.6.
 
-### 2 · Tanush · Slide 2: same chip, three peaks
+### 2 · Gaurang · Slide 2: one chip, three peaks
 
-**Screen:** Slide 2.
+**Do:** advance to slide 2.
 
-> That got us wondering: peak compute at which precision?
-> Take the H100, with 3.35 terabytes per second of bandwidth.
-> Divide its theoretical peak by that bandwidth, and you get about 20 FLOP per byte at FP32, 295 at FP16, and almost 600 at FP8.
-> Newer chips keep adding smaller formats, so "peak FLOP/s" keeps changing meaning.
+> That got us wondering whether this depends on precision.
+> On the H100, theoretical peak compute divided by bandwidth is about 20 FLOP per byte at FP32, 295 at FP16, and almost 600 at FP8.
+> So our question: has compute outgrown memory bandwidth, and does the answer change with precision?
 
-### 3 · Gaurang · Slide 3: the data
+### 3 · Gaurang · Slide 3: our data
 
-**Screen:** Slide 3.
+**Do:** advance to slide 3.
 
-> Our core data is Epoch AI's 183 accelerators. By default we show the 147 that aren't consumer or workstation GPUs, with peak compute per precision, bandwidth and capacity.
-> Epoch's model data gives us parameter counts, and MemRadar gives retail RAM prices, which we keep separate.
-> Two caveats: these are theoretical peaks, and not every chip reports every precision, so each precision has its own sample of chips.
+> Our data is Epoch AI's 183 accelerators, with peak compute per precision, bandwidth and capacity. We focus on the 147 that aren't consumer or workstation GPUs.
+> We add model sizes, and retail RAM prices, kept separate.
+> These are theoretical peaks, and not every chip reports every precision. Aarya will explain who we built this for.
 
-### 4 · Aarya · Slide 4: users and the atlas
+**End:** stay on slide 3 for about one second after the last word, then stop recording.
 
-**Screen:** Slide 4.
+### 4 · Aarya · Slide 4: personas and tasks
 
-> We designed for two people: an ML infrastructure planner, who picks hardware and sizes deployments, and a semiconductor analyst, who asks whether the memory wall claim holds, and at which precision.
-> Their questions became the investigations on the left. Each one opens a view, with evidence or chip specs on the right.
-> So users start from their own question, not from a chart type. Let's open it.
+**Screen:** Slide 4. Start recording on this slide and wait about one second before speaking.
 
-### 5 · Tanush · Demo: overview, search, the precision switch
+> With that question in mind, we designed for two personas.
+> A planner choosing hardware wants chips that won't sit idle waiting on memory, and needs to know how many it takes to hold a model.
+> An analyst wants to know whether the memory wall claim holds, and at which precision. Their goals became the tasks listed here.
 
-**Start:** fresh tab at `http://127.0.0.1:8766/atlas/?ramView=1` (Network, empty shortlist).
+### 5 · Aarya · Slide 5: our solution
 
-**Do:** let the map sit for a second while the first sentence plays.
+**Do:** advance to slide 5.
 
-> Here's the atlas. Diamonds are manufacturers and dots are their accelerators. Distance is just layout.
+> A table of 147 chips across four precisions can't show these trends, so we built a coordinated atlas.
+> Users start from a question on the left, explore one view at a time, and get exact specs and evidence on the right.
+> Each view matches a task and shows sample sizes and uncertainty, and the shortlist and year range carry across views. Tanush will show how that works.
 
-**Do:** press `/`, type `H100 SXM`, press Enter. Wait for the camera.
+**End:** stay on slide 5 for about one second after the last word, then stop recording.
 
-> Search for the H100, and the dossier shows that same 295.
+### 6 · Tanush · Demo: the analyst's question
+
+**Start:** Chrome full screen on `http://127.0.0.1:8766/atlas/?ramView=1` after a hard refresh (Network view, empty shortlist). A second tab holds the closing slide. Start recording, wait one second, then speak.
+
+> Here's our atlas. Each diamond is a manufacturer, and each dot is one of its accelerators.
+
+**Do:** press `/`, type `H100 SXM`, press Enter.
+**See:** the map moves to the H100; the dossier on the right shows 295.4 FLOP/byte.
+
+> Searching for the H100 brings up its exact specs, including that 295.
 
 **Do:** click the investigation **Does precision change the story?**
+**See:** Release timeline, fastest reported float; evidence panel 1.72× per two years, n = 86.
 
 > Now the analyst's question. On a log scale, steady growth is a straight line, and the band shows the fit's uncertainty.
-> With each chip's fastest format, it climbs about 1.7 times every two years.
+> Using each chip's fastest format, it grows about 1.7 times every two years.
 
-**Do:** in the left rail, change **Numerical precision** to **Dense FP16/BF16**. Hold 1.5 s on the flat line after the sentence.
+**Do:** in the left rail, change **Numerical precision** to **Dense FP16/BF16**. Hold about 1.5 s on the flat line after the sentence.
+**See:** 1.16× per two years, n = 50.
 
-> But lock it to FP16, and it drops to 1.16.
+> But if we hold precision at FP16, it drops to 1.16.
 
-### 6 · Gaurang · Demo: growth evidence and brushing
+### 7 · Tanush · Demo: comparing precisions and recent hardware
 
-**Do:** open **Analysis ▸ Growth** from the dock. Move the pointer slowly down the rows.
+**Do:** dock ▸ **Analysis** ▸ **Growth**. Move the pointer slowly down the rows.
+**See:** five rows on one log scale; FP32 FLOP/byte 1.03×.
 
-> Growth puts every precision on one shared scale, with 95% intervals, so the analyst can compare them at a glance.
-> Each row has its own chips. At FP32, compute and bandwidth move almost together.
+> Growth puts every precision on one shared scale, with 95% intervals, so we can compare them directly. Each row uses the chips that report that precision.
 
-**Do:** point at the **FP8 screening sensitivity** card.
+**Do:** point at the **FP8 screening sensitivity** card at the top.
+**See:** 1.30× (n = 18) with screened records, 1.00× (n = 11) without.
 
-> The FP8 result depends on which records we include, so after feedback on our first report, we show both fits: 1.30 with the screened records, 1.00 without.
+> FP8 depends on which records we include, so, following feedback on our first report, we show both: 1.30 with screened records, 1.00 without.
 
-**Do:** click **Timeline** in the dock. Drag the year strip under the chart from 2022 to the right end. Point at the interval in the evidence panel. Hold 1.5 s after the block.
+**Do:** dock ▸ **Timeline**. Drag the year strip under the chart from 2022 to the right end. Point at the evidence panel.
+**See:** 0.95× per two years, n = 40, interval 0.73–1.25×; rail shows Release years 2022–2026.
 
-> Back in the timeline, I'll brush 2022 onward. Recent chips at FP16 give 0.95, but the interval runs from 0.73 to 1.25, so it's not a clear reversal.
-> This year range also filters the network, matrix and Growth, but not RAM prices.
+> If we only care about recent hardware, we brush 2022 onward: 0.95, but with an interval from 0.73 to 1.25, so it isn't a clear reversal.
 
-### 7 · Aarya · Demo: the planner's decision
+**Do:** dock ▸ **Network**.
+**See:** subtitle "66 variants · 16 manufacturers · 2022–2026".
 
-**Do:** click the investigation **H100 vs. H200** (it resets the years and shortlists both chips).
+> The network now shows just those recent chips, so we don't start over in each view.
 
-> Say you're the planner, choosing between an H100 and an H200.
+### 8 · Tanush · Demo: the planner's decision
 
-**Do:** on the next sentence, click **Open Roofline** (the link under the dossier buttons). Point at the two chips' legend entries on the right.
+**Do:** click the investigation **H100 vs. H200** (it clears the years and shortlists both chips).
 
-> Roofline shows both chips' theoretical ceilings. Same peak compute, but the H200 has 4.8 terabytes per second instead of 3.35, so the gain comes from bandwidth.
+> Now the planner. Say we're choosing between an H100 and an H200.
 
-**Do:** on "At 1,000", drag the intensity slider from 100 to 1,000 and let the two curves meet (about 1 s).
+**Do:** click **Open Roofline** (under the dossier buttons). Point at the two entries beside the chart.
+**See:** H100 335 TFLOP/s at 3.35 TB/s; H200 480 TFLOP/s at 4.8 TB/s; slider at 100 FLOP/byte.
 
-> At 100 FLOP per byte, both are bandwidth-limited: about 480 teraflops for the H200 versus 335.
-> At 1,000, both hit the same compute ceiling, so whether the H200 is worth it depends on the workload.
+> Roofline shows their theoretical ceilings: same peak compute, but the H200 has 4.8 terabytes per second instead of 3.35.
 
-**Do:** click the investigation **Can this hardware hold DeepSeek-V3?** After the first sentence, select **FP8** storage.
+> At 100 FLOP per byte, both are limited by bandwidth: about 480 teraflops for the H200 versus 335.
 
-> The shortlist carries into model planning: DeepSeek-V3's weights are 1,342 gigabytes at 16-bit, so at least 17 H100s or 10 H200s.
-> Stored at 8 bits, that's 9 or 5. Weights only, so it's a lower bound.
+**Do:** drag the intensity slider from 100 to 1,000 and let the two curves meet (about 1 s).
+**See:** both at 989.5 TFLOP/s.
 
-### 8 · Gaurang · Demo: RAM price context
+> At 1,000, they hit the same compute ceiling, so whether the H200 is worth it depends on the workload.
+
+**Do:** click the investigation **Can this hardware hold DeepSeek-V3?**
+**See:** 1,342 GB at 16-bit; at least 17 H100s and 10 H200s.
+
+> The shortlist carries into model planning: at 16-bit, DeepSeek-V3's weights need at least 17 H100s or 10 H200s.
+
+**Do:** under Weight storage format, select **FP8**.
+**See:** 671 GB; at least 9 and 5.
+
+> Stored at 8 bits, that's 9 or 5. That's a lower bound for the weights, not a full deployment.
+
+### 9 · Tanush · Demo: RAM price context
 
 **Do:** click the investigation **What happened to retail RAM?** Leave it on October 2026.
+**See:** DDR5 +322.79% (61 products), DDR4 +106.66%.
 
-> And where does the name come from? In October 2026, retail DDR5 prices were up 323% from a year earlier, across 61 matched products.
-> It's a separate consumer sample, so it's context, not an explanation.
+> And the name: retail DDR5 prices rose 323% in the year to October 2026. That's separate consumer context, not a cause.
 
-### 9 · Tanush · Slide 5: takeaway
+### 10 · Tanush · Slide 6: conclusion
 
-**Screen:** Slide 5 (closing chart). Let it sit for 1 s before speaking, and hold about 3 s after "Thanks for watching" so viewers can read the chart. Slide 6 (appendix) is for the submitted PDF only and is not shown in the video.
+**Do:** press `Ctrl+Tab` to the closing-slide tab.
+**See:** slide 6, the dumbbell chart.
 
-> So how big the memory wall looks depends on which FLOPs you count.
-> We didn't redo the paper's analysis; our data shows why precision belongs in the question. Thanks for watching!
+> Back to our question: at each chip's fastest format, compute clearly outpaces bandwidth, but at a fixed precision the gap shrinks, almost to nothing at FP32.
+> The rows use different chips, so this doesn't settle the paper's claim, but how big the memory wall looks depends on which FLOPs you count. Thanks for watching!
+
+**End:** hold about 3 s on slide 6 after the last word, then stop recording.

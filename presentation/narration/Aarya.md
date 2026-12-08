@@ -1,58 +1,26 @@
-# Aarya's narration
+# Aarya: `02_Aarya_Intro.mp4`
 
-Blocks 4, 7 · about 1:24 in total at a relaxed pace (about 140 words per minute, including the short holds).
+You record the **second** of three videos. Show: **Slides 4-5**. Target length: **about 0:45-0:55** (synthetic estimate 0:48 at 145 words per minute).
 
-Record each block as its own file, named like `0N_aarya.m4a`. Read the plain lines; the italic notes are the screen recorder's clicks, so you know what viewers see. Small wording changes are fine, but keep every number exactly as written.
+- **Open:** `recording/02_Aarya_slides.pdf` (slides 4-5 only).
+- **Start:** Open the PDF full screen on slide 4. Start recording, wait about one second, then speak. Don't greet or introduce yourself again; Gaurang has already introduced the team.
+- **End:** After "Tanush will show how that works," stay on slide 5 for about one second, then stop recording.
+- **Handoff:** Your first line picks up from Gaurang's question; your last line hands over to Tanush.
+- Settings, audio and export are in [`RECORDING.md`](../RECORDING.md). Keep every number exactly as written; small wording changes are fine.
 
----
+## Your script (spoken words only)
 
-## Block 4 · Slide 4: users and the atlas
+**Slide 4: personas and tasks**
 
-Starts about 1:26 into the video · about 28 s
+With that question in mind, we designed for two personas. A planner choosing hardware wants chips that won't sit idle waiting on memory, and needs to know how many it takes to hold a model. An analyst wants to know whether the memory wall claim holds, and at which precision. Their goals became the tasks listed here.
 
-> *Screen: Slide 4.*
+**Slide 5: our solution**
 
-We designed for two people: an ML infrastructure planner, who picks hardware and sizes deployments, and a semiconductor analyst, who asks whether the memory wall claim holds, and at which precision.
+A table of 147 chips across four precisions can't show these trends, so we built a coordinated atlas. Users start from a question on the left, explore one view at a time, and get exact specs and evidence on the right. Each view matches a task and shows sample sizes and uncertainty, and the shortlist and year range carry across views. Tanush will show how that works.
 
-Their questions became the investigations on the left. Each one opens a view, with evidence or chip specs on the right.
+## Slide cues
 
-So users start from their own question, not from a chart type. Let's open it.
-
----
-
-## Block 7 · Demo: the planner's decision
-
-Starts about 3:22 into the video · about 56 s
-
-> *Screen: click the investigation **H100 vs. H200** (it resets the years and shortlists both chips).*
-
-Say you're the planner, choosing between an H100 and an H200.
-
-> *Screen: on the next sentence, click **Open Roofline** (the link under the dossier buttons). Point at the two chips' legend entries on the right.*
-
-Roofline shows both chips' theoretical ceilings. Same peak compute, but the H200 has 4.8 terabytes per second instead of 3.35, so the gain comes from bandwidth.
-
-> *Screen: on "At 1,000", drag the intensity slider from 100 to 1,000 and let the two curves meet (about 1 s).*
-
-At 100 FLOP per byte, both are bandwidth-limited: about 480 teraflops for the H200 versus 335.
-
-At 1,000, both hit the same compute ceiling, so whether the H200 is worth it depends on the workload.
-
-> *Screen: click the investigation **Can this hardware hold DeepSeek-V3?** After the first sentence, select **FP8** storage.*
-
-The shortlist carries into model planning: DeepSeek-V3's weights are 1,342 gigabytes at 16-bit, so at least 17 H100s or 10 H200s.
-
-Stored at 8 bits, that's 9 or 5. Weights only, so it's a lower bound.
-
----
-
-## How to say the tricky bits
-
-- **H100**: H-one-hundred
-- **H200**: H-two-hundred
-- **3.35**: three point three five
-- **4.8**: four point eight
-- **1,342**: thirteen hundred forty-two
-- **DeepSeek-V3**: DeepSeek V-three
+- **0:00** Slide 4: personas and tasks: Slide 4. Start recording on this slide and wait about one second before speaking.
+- **0:21** Slide 5: our solution: advance to slide 5.
 
 _Generated from `SCRIPT.md` by `tools/narration.py`. Edit the script, not this page._

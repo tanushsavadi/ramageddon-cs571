@@ -10,7 +10,9 @@ const PptxGenJS = require('pptxgenjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = { html: path.join(ROOT, 'build', 'deck.html'), png: path.join(ROOT, 'slides'),
-  pdf: path.join(ROOT, 'RAMageddon_Slides.pdf'), pptx: path.join(ROOT, 'RAMageddon_Slides.pptx') };
+  pdf: path.join(ROOT, 'RAMageddon_Slides.pdf'), pptx: path.join(ROOT, 'RAMageddon_Slides.pptx'), rec: path.join(ROOT, 'recording') };
+// Slides each person shows in their own recording (1-based).
+const RECORDING = { '01_Gaurang_slides.pdf': [1, 2, 3], '02_Aarya_slides.pdf': [4, 5], '03_Tanush_closing.pdf': [6] };
 
 const C = { field: '101310', fg: 'ECF0E6', muted: 'A9B0A2', quiet: '8F9889', rule: '30372D', strong: '475144',
   accent: 'D4F08B', blue: '94C4F6', orange: 'EDB283', green: '86D3B2', tint: '1A2016', panel: '161A15' };
@@ -49,7 +51,7 @@ const slides = [];
   const els = [
     text(L, 238, 820, 170, 'RAMageddon', { font: 'head', size: 156, color: C.fg, lh: 1 }),
     text(L, 410, 820, 56, 'When Moore met the memory wall', { size: 40, color: C.muted }),
-    text(L, 560, 820, 40, 'Tanush Savadi · Gaurang Patil · Aarya Doshi', { size: 28, color: C.fg }),
+    text(L, 560, 820, 40, 'Team 15 · Gaurang Patil · Aarya Doshi · Tanush Savadi', { size: 28, color: C.fg }),
     text(L, 606, 820, 70, [R('COMPSCI 571 Data Visualization & Exploration · UMass Amherst · Fall 2026', { breakLine: true }), R('Instructor: Dr. Narges Mahyar')], { size: 21, color: C.muted, lh: 1.45 }),
     hline(1000, RIGHT, 250, { color: C.strong }),
     text(1000, 280, 780, 260, [
@@ -96,7 +98,8 @@ const slides = [];
   });
   els.push(hline(L, RIGHT, 692, { color: C.rule }));
   els.push(text(L, 740, 900, 140, [R('FLOP/byte', { font: 'semi', color: C.accent }), R(' = peak FLOP/s ÷ memory bandwidth. It is how much math a workload has to do per byte it reads before memory stops being the limit.')], { size: 29, color: C.fg, lh: 1.42 }));
-  els.push(text(1140, 740, 640, 140, 'Newer chips keep adding smaller, faster formats like FP8 and FP4, so a trend built on each chip’s fastest format mixes formats over time.', { size: 26, color: C.muted, lh: 1.42 }));
+  els.push(text(1140, 740, 640, 130, [R('Our question: ', { color: C.accent }), R('has peak compute outgrown memory bandwidth, and does the answer depend on precision?')], { font: 'semi', size: 30, color: C.fg, lh: 1.32 }));
+  els.push(text(1140, 878, 640, 90, 'Newer chips keep adding faster formats, so a trend built on each chip’s fastest format mixes formats over time.', { size: 22, color: C.muted, lh: 1.42 }));
   els.push(...footer('Theoretical peaks from the Epoch AI snapshot, matching NVIDIA’s dense specifications'));
   slides.push({ els, notes: block(2) });
 }
@@ -156,42 +159,78 @@ const slides = [];
   slides.push({ els, notes: block(3) });
 }
 
-// 4 · Users and the atlas
+// 4 · Personas and tasks (Aarya)
 {
-  const els = [title('Two users, one linked atlas')];
-  const users = [['ML infrastructure planner', '“Which chip should we buy, and how many do we need to hold this model?”'],
-    ['Semiconductor technology analyst', '“Does the memory wall claim hold up, and at which precision?”']];
-  users.forEach(([who, q], i) => {
-    const y = 214 + i * 210;
-    els.push(hline(L, 700, y - 14, { color: C.rule }));
-    els.push(text(L, y, 560, 38, who, { font: 'semi', size: 28, color: C.fg }));
-    els.push(text(L, y + 46, 560, 120, q, { size: 28, color: C.muted, lh: 1.38 }));
+  const els = [title('Who we designed for, and what they need to do')];
+  const personas = [
+    ['P1 · ML infrastructure planner', 'Buy accelerators that won’t sit idle waiting on memory, for the models the group runs.',
+      'During the yearly purchase, comparing a shortlist. Challenge: vendors quote peaks in different formats.',
+      [['T1', 'Compare shortlisted chips at our precision'], ['T2', 'At a fixed precision, is FLOP/byte rising?'], ['T4', 'How many chips just to hold a model’s weights?']]],
+    ['P2 · Semiconductor technology analyst', 'Check the memory wall claim before publishing, and find a defensible number to quote.',
+      'On a deadline: a quick overview, then exact values with sample sizes. Challenge: numbers that measure different things.',
+      [['T5', 'Does compute outpace bandwidth at each precision?'], ['T6', 'Where did FLOP/byte jump or fall?'], ['T8', 'When did DDR4 and DDR5 retail prices turn up?']]],
+  ];
+  personas.forEach(([who, goal, ctx, tasks], i) => {
+    const x = L + i * 840, w = 760;
+    els.push(hline(x, x + w, 214, { color: C.strong }));
+    els.push(text(x, 236, w, 40, who, { font: 'semi', size: 32, color: C.fg }));
+    els.push(text(x, 290, w, 84, goal, { size: 27, color: C.fg, lh: 1.4 }));
+    els.push(text(x, 384, w, 70, ctx, { size: 22, color: C.muted, lh: 1.42 }));
+    tasks.forEach(([id, t], j) => {
+      const y = 510 + j * 96;
+      els.push(hline(x, x + w, y - 22, { color: C.rule }));
+      els.push(text(x, y, 70, 36, id, { font: 'mono', size: 27, bold: true, color: C.accent }));
+      els.push(text(x + 84, y, w - 84, 40, t, { size: 27, color: C.fg }));
+    });
+    els.push(hline(x, x + w, 510 + 3 * 96 - 22, { color: C.rule }));
   });
-  els.push(hline(L, 700, 634, { color: C.rule }));
-  els.push(text(L, 652, 560, 300, 'Their questions became the investigations you start from. The chip you pick and your shortlist follow you between views. A year range filters the network, timeline, matrix and Growth. RAM prices are a separate sample, outside these filters.', { size: 25, color: C.fg, lh: 1.45 }));
-  // Screenshot with region outlines.
-  const ix = 780, iy = 206, iw = 1000, ih = 562.5, s = iw / 1920;
+  els.push(text(L, 860, 1600, 34, 'The tasks shown are the ones the demo walks through; D1 lists nine (T1–T9). These are proposed personas: we did not interview real users.', { size: 22, color: C.quiet }));
+  els.push(...footer('Personas and tasks from Deliverable 1'));
+  slides.push({ els, notes: block(4) });
+}
+
+// 5 · Our solution: the atlas, view by task (Aarya)
+{
+  const els = [title('One coordinated atlas, organized around those tasks')];
+  const ix = L, iy = 206, iw = 1040, ih = 585, s = iw / 1920;
   els.push(image(ix, iy, iw, ih, path.join(ROOT, 'assets', 'atlas-h100.png')));
   els.push(rect(ix, iy, iw, ih, { line: C.strong, lineWidth: 1 }));
-  const regions = [[0, 62, 212, 1018, 'Investigations and filters', 'Start from a user’s question; set precision, years and segment.'],
+  const regions = [[0, 62, 212, 1018, 'Start from a question', 'Investigations, plus filters for precision, years and segment.'],
     [212, 62, 1418, 1018, 'One view at a time', 'Network, Timeline, Growth, Roofline, model planning, RAM prices.'],
-    [1630, 62, 290, 1018, 'Dossier and evidence', 'Exact specs and sources for the chip you pick.']];
+    [1630, 62, 290, 1018, 'Details on demand', 'Exact specs and sources for the chip you pick.']];
   regions.forEach(([rx, ry, rw, rh2, h, d], i) => {
     const bx = ix + rx * s + 3, by = iy + ry * s + 3;
     els.push(rect(bx, by, rw * s - 6, rh2 * s - 6, { line: C.accent, lineWidth: 2 }));
     els.push(dot(bx + 24, by, 15, C.accent));
     els.push(text(bx + 9, by - 13, 30, 28, String(i + 1), { font: 'semi', size: 20, color: C.field, align: 'center' }));
-    const cx = ix + i * 345;
-    els.push(dot(cx + 15, 812, 15, C.accent));
-    els.push(text(cx, 799, 30, 28, String(i + 1), { font: 'semi', size: 20, color: C.field, align: 'center' }));
-    els.push(text(cx + 44, 795, 280, 34, h, { font: 'semi', size: 23, color: C.fg }));
-    els.push(text(cx + 44, 834, 280, 90, d, { size: 21, color: C.muted, lh: 1.4 }));
+    const cx = ix + i * 356;
+    els.push(dot(cx + 15, 836, 15, C.accent));
+    els.push(text(cx, 823, 30, 28, String(i + 1), { font: 'semi', size: 20, color: C.field, align: 'center' }));
+    els.push(text(cx + 44, 819, 300, 34, h, { font: 'semi', size: 23, color: C.fg }));
+    els.push(text(cx + 44, 858, 300, 90, d, { size: 21, color: C.muted, lh: 1.4 }));
   });
+  // Task → view mapping
+  const mx = 1250, mw = RIGHT - mx;
+  els.push(hline(mx, RIGHT, 214, { color: C.strong }));
+  els.push(text(mx, 232, mw, 30, 'Task → view, and why it fits', { font: 'semi', size: 24, color: C.fg }));
+  const map = [['T2, T5', 'Timeline and Growth', 'Log-scale FLOP/byte over time; fits with 95% intervals and n.'],
+    ['T1, T6', 'Roofline', 'Theoretical ceilings of two chips at any arithmetic intensity.'],
+    ['T4', 'Model weights', 'Minimum chips for a model’s weights; a lower bound.'],
+    ['T8', 'RAM prices', 'Matched-product retail series, kept separate.']];
+  map.forEach(([ids, view, why], j) => {
+    const y = 292 + j * 132;
+    els.push(hline(mx, RIGHT, y - 16, { color: C.rule }));
+    els.push(text(mx, y, 130, 30, ids, { font: 'mono', size: 21, bold: true, color: C.accent }));
+    els.push(text(mx + 136, y - 2, mw - 136, 32, view, { font: 'semi', size: 24, color: C.fg }));
+    els.push(text(mx + 136, y + 34, mw - 136, 80, why, { size: 21, color: C.muted, lh: 1.38 }));
+  });
+  els.push(hline(mx, RIGHT, 292 + 4 * 132 - 16, { color: C.rule }));
+  els.push(text(mx, 822, mw, 120, 'Linked: search, the selected chip, the shortlist and the year range carry across the hardware views.', { size: 22, color: C.fg, lh: 1.42 }));
   els.push(...footer('Atlas: D3 v7, coordinated views over the frozen r2 snapshot; runs locally and offline'));
-  slides.push({ els, notes: block(4) });
+  slides.push({ els, notes: block(5) });
 }
 
-// 5 · Closing takeaway
+// 6 · Closing takeaway (Tanush, end of the demo recording)
 {
   const els = [title('How big the memory wall looks depends on which FLOPs you count'),
     text(L, 250, 600, 200, [R('With each chip at its fastest format, peak compute grows '), R('3.0×', { color: C.blue, bold: true }), R(' every two years and bandwidth '), R('1.75×', { color: C.orange, bold: true }), R('.')], { size: 29, color: C.fg, lh: 1.42 }),
@@ -224,13 +263,13 @@ const slides = [];
   const lyy = bottom + 96;
   els.push(dot(830, lyy + 13, 9, C.blue)); els.push(text(848, lyy, 200, 28, 'peak compute', { size: 20, color: C.fg }));
   els.push(rect(1020, lyy + 5, 16, 16, { fill: C.orange })); els.push(text(1046, lyy, 260, 28, 'off-chip bandwidth', { size: 20, color: C.fg }));
-  els.push(...footer('Tanush Savadi · Gaurang Patil · Aarya Doshi · fits from docs/audits/growth_rates.md'));
-  slides.push({ els, notes: block(9) });
+  els.push(...footer('Team 15 · Gaurang Patil · Aarya Doshi · Tanush Savadi · fits from docs/audits/growth_rates.md'));
+  slides.push({ els, notes: block(10) });
 }
 
-// 6 · Appendix: the demo in four screens (for reading the slides without the video)
+// 7 · Appendix: the demo in four screens (for reading the slides without the video)
 {
-  const els = [title('Appendix: what the demo shows')];
+  const els = [title('Appendix (not in the video): what the demo shows')];
   const cells = [
     ['timeline-fastest.png', 'Timeline, fastest format per chip', 'FLOP/byte grows 1.72× per two years (n = 86, interval 1.53–1.93×).'],
     ['timeline-fp16.png', 'Same view at dense FP16/BF16', '1.16× (n = 50, 1.03–1.31×). Brushing 2022–2026 gives 0.95×, but its interval (0.73–1.25×) is wide.'],
@@ -245,7 +284,7 @@ const slides = [];
     els.push(text(x + w + 24, y + 70, 236, 220, d, { size: 20, color: C.muted, lh: 1.42 }));
   });
   els.push(...footer('Also in the atlas: Growth with both FP8 screening fits, and retail DDR5 +322.79% YoY (Oct 2026, 61 products)'));
-  slides.push({ els, notes: 'Appendix for reading the slides without the video; not shown in the recording. Demo narration: ' + [5, 6, 7, 8].map(block).join(' | ') });
+  slides.push({ els, notes: 'Appendix for reading the slides without the video; not shown in the recording. Demo narration: ' + [6, 7, 8, 9].map(block).join(' | ') });
 }
 
 // ---------- HTML emitter ----------
@@ -328,6 +367,13 @@ async function render() {
     await page.locator(`#s${i + 1}`).screenshot({ path: path.join(OUT.png, `slide-${i + 1}.png`) });
   }
   await page.pdf({ path: OUT.pdf, width: '1920px', height: '1080px', printBackground: true });
+  // Per-speaker recording copies, printed from the same page so they always match the full deck.
+  fs.mkdirSync(OUT.rec, { recursive: true });
+  for (const [file, pages] of Object.entries(RECORDING)) {
+    await page.evaluate(keep => document.querySelectorAll('.slide').forEach((el, i) => { el.style.display = keep.includes(i + 1) ? '' : 'none'; }), pages);
+    await page.pdf({ path: path.join(OUT.rec, file), width: '1920px', height: '1080px', printBackground: true });
+  }
+  fs.copyFileSync(path.join(OUT.png, `slide-${RECORDING['03_Tanush_closing.pdf'][0]}.png`), path.join(OUT.rec, '03_Tanush_closing.png'));
   await browser.close();
 }
 

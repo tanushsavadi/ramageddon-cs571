@@ -1,21 +1,22 @@
 # Recording, assembly and submission (three videos)
 
-Each of us records **one** video of our own screen and voice. The three files are joined in order
-into one video of about 4:45–4:55, which leaves a few seconds of headroom under five minutes. Each person appears once, and the handoffs are already in the
-lines, so nobody greets again or says goodbye mid-video.
+Gaurang and Aarya each record one video of their own screen and voice; Tanush presents on camera over silent
+footage captured from the running atlas (section 3). The three files are joined in order into one
+video that must stay under five minutes. Each person appears once, and the handoffs are already in the lines, so
+nobody greets again or says goodbye mid-video.
 
 | Order | File | Who | On screen | Target | Your page |
 | --- | --- | --- | --- | --- | --- |
 | 1 | `01_Gaurang_Intro.mp4` | Gaurang | Slides 1–3 (`recording/01_Gaurang_slides.pdf`) | 1:10–1:20 | [narration/Gaurang.md](narration/Gaurang.md) |
 | 2 | `02_Aarya_Intro.mp4` | Aarya | Slides 4–5 (`recording/02_Aarya_slides.pdf`) | 0:45–0:55 | [narration/Aarya.md](narration/Aarya.md) |
-| 3 | `03_Tanush_Demo.mp4` | Tanush | Live atlas, then slide 6 (`recording/03_Tanush_closing.png`) | 2:45–2:55 | [narration/Tanush.md](narration/Tanush.md) |
+| 3 | `03_Tanush_Demo.mp4` | Tanush | Atlas footage with his camera in the top-right corner, then slide 6 (`recording/03_Tanush_closing.png`) | 2:53 (fixed) | [narration/Tanush.md](narration/Tanush.md) |
 
 Your page has your exact start and end, your spoken lines on their own, and (for the demo) the
 click-by-click cue sheet. `SCRIPT.md` is the combined source; `timing.md` has the estimates. The deck
 has exactly the six slides used in the video.
 
-> The earlier workflow (separate narration audio for nine blocks, one person recording the screen
-> to it) is retired. Don't use old copies of this page or of the narration pages.
+> Gaurang and Aarya each record their screen and voice together. Tanush records himself on camera in one take
+> while the silent atlas footage plays, and his camera is added to the footage afterwards (section 3).
 
 ## 1. Settings for every recording
 
@@ -60,28 +61,26 @@ nothing is cut off.
 
 ## 3. Tanush: recording the demo
 
-1. **Display:** a 1920×1080 monitor, or on a MacBook System Settings ▸ Displays ▸ a 16:9 size
-   (show resolutions as a list and pick 1920×1080 if offered). The steps and the Growth rows were
-   checked at 1920×1080 with Chrome at 110% (1745×982 CSS px).
-2. **Serve the atlas** from the repository root: `python3 -m http.server 8766 --bind 127.0.0.1`.
-3. **Tab 1:** `http://127.0.0.1:8766/atlas/?ramView=1`. Hard-refresh with **Cmd+Shift+R** and set
-   zoom to **110%**. Check the start state: Network view, Datacenter / other, Dense FP16/BF16 (the
-   default), empty shortlist, Release years All.
-4. **Tab 2**, to the right of tab 1: `http://127.0.0.1:8766/presentation/recording/03_Tanush_closing.png`.
-   It's on the same server, so it inherits the 110% zoom and fits the window. Go back to tab 1.
-5. Full screen (**Cmd+Ctrl+F**), then record the entire screen with your mic (Shift+Cmd+5 as above).
-6. Follow the cue sheet in [narration/Tanush.md](narration/Tanush.md). **Ctrl+Tab** switches to the
-   closing slide at the end. Move the mouse slowly and let each view settle before describing it.
-7. Practice once. A browser dry run of the whole sequence (`tools/dry_run.cjs`) passed every step and
-   every on-screen value on 2026-12-08; see the measured section of `timing.md`.
+The demo is one on-camera take over silent footage. Every click in the footage is a real interaction with the
+running atlas, and every value on screen is the atlas's own output.
 
-**Paths to avoid during the take** (they work, but cost time or change state):
-- Don't press Reset in the filter rail after the brush; the H100 vs. H200 investigation already
-  clears the years.
-- Don't open the RAM view before the brush: it hides the hardware filters.
-- If the Roofline slider is hard to drag, click it and press → ten times (100 → 1,000).
-- If `/` doesn't focus the search box, click the search field instead.
-- If a click misses, stop and restart the take from a hard refresh. Don't continue mid-demo.
+1. **Footage.** A scripted Chrome run (Playwright) drives the atlas through blocks 6–10 at 1920×1080 (110% zoom)
+   with a visible cursor, leaving a pause after each line, and checks every quoted value on screen. It is one
+   continuous run of the atlas with no cuts until the closing slide, and it runs exactly 2:53.
+2. **Take.** A prompter page plays the footage with the current line and the time. Tanush records his camera and
+   microphone in QuickTime (File ▸ New Movie Recording) while presenting along with it. A countdown beep marks
+   footage time 0.
+3. **Combine and check.** A local script finds the beep in the camera audio and places the camera as a small
+   rectangle (natural aspect ratio, at most 200×112) in the top-right corner. That corner holds only the header's
+   "Data & sources / Share view" links and the evidence panel's small label; every title, chart and value stays
+   visible, and on slide 6 the corner is empty. His voice is the only audio. Watch `03_Tanush_Demo.mp4` once:
+   each view appears as its sentence starts, and the numbers on screen match what is said.
+
+**Fallback, live recording.** Serve the repo root (`python3 -m http.server 8766 --bind 127.0.0.1`), open
+`http://127.0.0.1:8766/atlas/?ramView=1` after a hard refresh at 110% zoom, put
+`http://127.0.0.1:8766/presentation/recording/03_Tanush_closing.png` in the next tab, record the entire screen
+with your mic and follow the cue sheet in [narration/Tanush.md](narration/Tanush.md) (Ctrl+Tab to the slide).
+If the Roofline slider is hard to drag, click it and press → ten times (100 → 1,000).
 
 ## 4. Assembling the final video
 
@@ -114,7 +113,7 @@ level. Then export H.264 at 1080p.
 Watch the result once full screen. Check:
 - each handoff is clean, with no doubled pauses
 - the chart labels and dossier numbers are readable
-- the total runs about 4:45–4:55, and under 5:00
+- the total is under 5:00 (if not, see the options in `narration/Tanush.md` under "If you're running long")
 
 If the file is too large for Canvas, change `-crf 22` to `-crf 24` in the script and rerun.
 
@@ -130,7 +129,7 @@ starts with `Team15_RAMageddon`.
 The package is assembled locally in `submission/Team15_RAMageddon_Deliverable3/` (not in git).
 Nobody submits until the whole team has watched the final export.
 
-- [ ] `Team15_RAMageddon_Presentation.mp4`: about 4:45–4:55, 1080p, with audio
+- [ ] `Team15_RAMageddon_Presentation.mp4`: under 5:00, 1080p, with audio
 - [ ] `Team15_RAMageddon_Slides.pdf`: the 6 slides shown in the video
 - [ ] `Team15_RAMageddon_Slides.pptx`: editable source, with speaker notes from the script
 - [ ] `Team15_RAMageddon_Source.zip`: the functional dashboard, data, source code and README

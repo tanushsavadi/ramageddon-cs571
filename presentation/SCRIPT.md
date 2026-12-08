@@ -1,13 +1,16 @@
 # RAMageddon: five-minute script (three recordings)
 
-This is the single source for the presentation. Each person records **one** video of their own
-screen and voice, and the three videos are joined in order:
+This is the single source for the presentation. Gaurang and Aarya each record one video of their own
+screen and voice. Tanush presents on camera over silent footage of the running atlas: the footage is captured
+from the real atlas with every click timed to his lines, and his camera is added as a small picture in the top-right
+corner, where it covers no chart, title or result.
+The three videos are joined in order:
 
 | Order | File | Speaker | Shows | Covers | Target |
 | --- | --- | --- | --- | --- | --- |
 | 1 | `01_Gaurang_Intro.mp4` | Gaurang | Slides 1–3 | The memory wall, why precision matters, our question, the data | about 1:00 |
 | 2 | `02_Aarya_Intro.mp4` | Aarya | Slides 4–5 | Personas and tasks, the atlas design and why it fits | about 1:00 |
-| 3 | `03_Tanush_Demo.mp4` | Tanush | Live atlas, then slide 6 | Analyst workflow, planner workflow, RAM context, conclusion | about 2:55 |
+| 3 | `03_Tanush_Demo.mp4` | Tanush | Atlas demo, then slide 6 | The analyst's question, where the gap comes from, linked brushing, the planner's purchase, RAM context, the answer | about 2:50 (3:00 max) |
 
 Spoken lines start with `>`. **Screen** says what is visible, **Do** is a click or key press, and
 **See** is what should appear (use it to check the take). Keep every number exactly as written;
@@ -62,89 +65,80 @@ small wording changes are fine. Timings are in `timing.md`, and each person's pa
 
 ### 6 · Tanush · Demo: the analyst's question
 
-**Start:** Chrome full screen on `http://127.0.0.1:8766/atlas/?ramView=1` after a hard refresh (Network view, empty shortlist). A second tab holds the closing slide. Start recording, wait one second, then speak.
+**Start:** the silent demo video opens on the atlas overview (Network view, Dense FP16/BF16, empty shortlist).
 
-> Here's our atlas: each diamond is a manufacturer, and each dot one of its accelerators.
-
-**Do:** press `/`, type `H100 SXM`, press Enter.
-**See:** the map moves to the H100; the dossier on the right shows 295.4 FLOP/byte.
-
-> Search for the H100, and its exact specs include that 295.
+> Let's see how an analyst would use this, starting from an overview of every chip.
 
 **Do:** click the investigation **Does precision change the story?**
-**See:** Release timeline, fastest reported float; evidence panel 1.72× per two years, n = 86.
+**See:** Release timeline at Fastest reported float with its fitted line and band; evidence panel 1.72× per two years, n = 86.
 
-> Now the analyst's question. On this log scale, steady growth is a straight line, and the band is the fit's uncertainty.
-> Using each chip's fastest format, FLOP per byte grows about 1.7 times every two years. A rising ratio means chips need more math per byte to stay busy: memory is falling behind.
+> Our main question was whether compute outpaces memory bandwidth, so we plot compute per byte on a log scale, where steady growth reads as a straight line.
 
-**Do:** in the left rail, change **Numerical precision** to **Dense FP16/BF16**. Hold about 1.5 s on the flat line after the sentence.
-**See:** 1.16× per two years, n = 50.
+> At each chip's fastest format, it climbs about 1.7 times every two years. On paper, that's the memory wall.
 
-> But if we hold precision at FP16, it drops to 1.16.
+**Do:** move the pointer to **Numerical precision** in the left rail and choose **Dense FP16/BF16**.
+**See:** the line flattens; evidence panel 1.16× per two years, n = 50.
 
-### 7 · Tanush · Demo: comparing precisions and recent hardware
+> But notice what happens when we switch to FP16: the trend almost flattens. That's fewer chips, so every fit shows its sample size.
 
-**Do:** dock ▸ **Analysis** ▸ **Growth**. Move the pointer slowly down the rows.
-**See:** five rows on one log scale; FP32 FLOP/byte 1.03×.
+### 7 · Tanush · Demo: where the gap comes from
 
-> The Growth view puts every precision on one scale, with 95% intervals.
+**Do:** dock ▸ **Analysis** ▸ **Growth**.
+**See:** five precision rows on one log scale; the Dense FP16/BF16 row is highlighted because it follows the precision just chosen.
+
+> We designed it so users never start over: Growth keeps that precision and shows compute and bandwidth side by side.
+
+**Do:** move the pointer to the bottom row (**Fastest reported float per chip**), then up to the FP32 row.
+**See:** bottom row: the blue circle sits well right of the orange square; FP32 row: the two overlap.
+
+> If we look here, at the fastest format compute in blue pulls well ahead of bandwidth in orange, but at FP32 they overlap.
 
 **Do:** point at the **FP8 screening sensitivity** card at the top.
-**See:** 1.30× (n = 18) with screened records, 1.00× (n = 11) without.
+**See:** Screened records included 1.30× (n = 18); excluded 1.00× (n = 11).
 
-> FP8 depends on which records we include, so we show both: 1.30 with records our audit flagged, 1.00 without.
+> For FP8, rather than one estimate, we show both: 1.30 with the records our audit flagged, 1.00 without.
 
-**Do:** dock ▸ **Timeline**. Drag the year strip under the chart from 2022 to the right end. Point at the evidence panel.
-**See:** 0.95× per two years, n = 40, interval 0.73–1.25×; rail shows Release years 2022–2026.
+**Do:** dock ▸ **Timeline**, drag the year strip from 2022 to the right end, then dock ▸ **Network**.
+**See:** timeline 0.95× per two years, n = 40, interval 0.73–1.25× (it spans 1), rail shows Release years 2022–2026; Network subtitle "66 variants · 16 manufacturers · 2022–2026".
 
-> Brushing 2022 onward gives 0.95, but its interval runs from 0.73 to 1.25, so it's no clear reversal.
-
-**Do:** dock ▸ **Network**.
-**See:** subtitle "66 variants · 16 manufacturers · 2022–2026".
-
-> The linked network now shows just those recent chips.
+> And with brushing and linking, selecting 2022 onward refits the trend, no clear change given the uncertainty, and the overview filters too.
 
 ### 8 · Tanush · Demo: the planner's decision
 
-**Do:** click the investigation **H100 vs. H200** (it clears the years and shortlists both chips).
+**Do:** click the investigation **H100 vs. H200** (it clears the years, shortlists both chips and opens the H100 dossier).
+**See:** Timeline at Dense FP16/BF16 with the H100 labelled; dossier 295.4 FLOP/byte; shortlist 2.
 
-> Now the planner, choosing between an H100 and H200.
+> Now for our planner: H100 or H200? Both go on the shortlist, with specs on demand.
 
-**Do:** click **Open Roofline** (under the dossier buttons). Point at the two entries beside the chart.
-**See:** H100 335 TFLOP/s, ridge 295.4 FLOP/byte; H200 480 TFLOP/s, ridge 206.1 FLOP/byte at 4.8 TB/s; slider at 100 FLOP/byte.
+**Do:** click **Open Roofline** (under the dossier buttons).
+**See:** H100 335 TFLOP/s, ridge 295.4 FLOP/byte at 3.35 TB/s; H200 480 TFLOP/s, ridge 206.1 FLOP/byte at 4.8 TB/s; slider at 100 FLOP/byte.
 
-> Roofline shows each chip's theoretical ceiling: same peak compute, but the H200's 4.8 terabytes per second, versus 3.35, drops its FLOP per byte from 295 to 206.
+> Roofline picks up that shortlist. Same theoretical peak compute, but with more bandwidth, the H200 stops being memory-bound at 206 FLOP per byte, not 295, so at 100 its ceiling is about 40% higher.
 
-> For a workload at 100 FLOP per byte, both are bandwidth-limited: about 480 teraflops for the H200 versus 335.
-
-**Do:** drag the intensity slider from 100 to 1,000 and let the two curves meet (about 1 s).
+**Do:** drag the intensity slider from 100 to 1,000.
 **See:** both at 989.5 TFLOP/s.
 
-> At 1,000, they tie at the compute ceiling, so the H200's value depends on the workload.
+> What's interesting is that at 1,000 the ceilings tie, so the H200 is only faster when bandwidth is the bottleneck.
 
 **Do:** click the investigation **Can this hardware hold DeepSeek-V3?**
-**See:** 1,342 GB at 16-bit; at least 17 H100s and 10 H200s.
+**See:** 1,342 GB at FP16/BF16; at least 17 H100s and 10 H200s; "Weights-only lower bound" note.
 
-> Our shortlist carries over: at 16-bit, DeepSeek-V3's weights need at least 17 H100s or 10 H200s.
-
-**Do:** under Weight storage format, select **FP8**.
-**See:** 671 GB; at least 9 and 5.
-
-> Stored at 8 bits, 9 or 5. That's weights only, so a lower bound.
+> And the same shortlist sizes a model: DeepSeek-V3's 16-bit weights alone need at least 17 H100s or 10 H200s.
 
 ### 9 · Tanush · Demo: RAM price context
 
 **Do:** click the investigation **What happened to retail RAM?** Leave it on October 2026.
-**See:** first positive months DDR4 July 2025, DDR5 September 2025 (above the chart); October 2026: DDR5 +322.79% (61 products), DDR4 +106.66%.
+**See:** October 2026: DDR5 +322.79% (61 products), DDR4 +106.66% (27).
 
-> And our name: retail RAM prices turned up in mid-2025, and DDR5 was up 323% year over year by October 2026. That's context, not a cause.
+> Finally, the RAM in our name gets its own view, since it's separate retail data. DDR5 was up 323% year over year by October 2026. That's context, not a cause.
 
 ### 10 · Tanush · Slide 6: conclusion
 
-**Do:** press `Ctrl+Tab` to the closing-slide tab.
+**Do:** the video switches to slide 6.
 **See:** slide 6, the dumbbell chart.
 
-> So: at each chip's fastest format, compute clearly outpaces bandwidth, but at a fixed precision the gap shrinks, to almost nothing at FP32.
-> With different chips per row, this doesn't settle the paper's claim, but how big the memory wall looks depends on which FLOPs you count. Thanks for watching!
+> So, our answer: on spec sheets, compute has outpaced bandwidth at each chip's fastest format, but fix the precision and the gap shrinks. Each row uses different chips, and our sample isn't the paper's, so we don't confirm or refute it.
 
-**End:** hold about 3 s on slide 6 after the last word, then stop recording.
+> How big the memory wall looks depends on which FLOPs you count, and our linked views let people check that for themselves. Thanks for watching!
+
+**End:** the video holds on slide 6 for about 2 s after the last word.

@@ -1,6 +1,6 @@
 # RAMageddon presentation (Team 15)
 
-COMPSCI 571 Deliverable 3: a recorded video of about five minutes, made from **three separate
+COMPSCI 571 Deliverable 3: a recorded video of under five minutes, made from **three separate
 recordings** that are joined in order.
 
 ## Your recording
@@ -12,7 +12,7 @@ their own, and the handoff.
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Gaurang | `01_Gaurang_Intro.mp4` | Slides 1–3 | The memory wall, why precision matters, our question, the data and its limits | 1:10–1:20 | [narration/Gaurang.md](narration/Gaurang.md) |
 | 2 | Aarya | `02_Aarya_Intro.mp4` | Slides 4–5 | The two personas and their tasks, the atlas design and why it fits | 0:45–0:55 | [narration/Aarya.md](narration/Aarya.md) |
-| 3 | Tanush | `03_Tanush_Demo.mp4` | Live atlas, then slide 6 | Analyst and planner workflows, RAM context, conclusion | 2:45–2:55 | [narration/Tanush.md](narration/Tanush.md) ([cue sheet](narration/Tanush.md#cue-sheet)) |
+| 3 | Tanush | `03_Tanush_Demo.mp4` | Atlas footage with his camera in the corner, then slide 6 | The analyst's question, linked brushing, the planner's purchase, RAM context, the answer | 2:53 (fixed footage) | [narration/Tanush.md](narration/Tanush.md) ([cue sheet](narration/Tanush.md#cue-sheet)) |
 
 Slides to present from, with fonts built in: [recording/01_Gaurang_slides.pdf](recording/01_Gaurang_slides.pdf),
 [recording/02_Aarya_slides.pdf](recording/02_Aarya_slides.pdf),

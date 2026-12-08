@@ -1,71 +1,40 @@
-# Gaurang's narration
+# Gaurang: `01_Gaurang_Intro.mp4`
 
-Blocks 3, 6, 8 · about 1:46 in total at a relaxed pace (about 140 words per minute, including the short holds).
+You record the **first** of three videos. Show: **Slides 1-3**. Target length: **about 1:10-1:20** (synthetic estimate 1:16 at 145 words per minute).
 
-Record each block as its own file, named like `0N_gaurang.m4a`. Read the plain lines; the italic notes are the screen recorder's clicks, so you know what viewers see. Small wording changes are fine, but keep every number exactly as written.
+- **Open:** `recording/01_Gaurang_slides.pdf` (slides 1-3 only).
+- **Start:** Open the PDF full screen on slide 1. Start recording, wait about one second, then speak.
+- **End:** After "Aarya will explain who we built this for," stay on slide 3 for about one second, then stop recording.
+- **Handoff:** Your last line hands over to Aarya. Don't say goodbye; her video starts right after yours.
+- Settings, audio and export are in [`RECORDING.md`](../RECORDING.md). Keep every number exactly as written; small wording changes are fine.
 
----
+## Your script (spoken words only)
 
-## Block 3 · Slide 3: the data
+**Slide 1: the memory wall**
 
-Starts about 0:53 into the video · about 33 s
+Hi, I'm Gaurang, and with Aarya and Tanush, this is RAMageddon. As chips compute faster, memory bandwidth can become the bottleneck. That's the memory wall. One 2024 paper says peak compute grew 3 times every two years, but DRAM bandwidth only 1.6.
 
-> *Screen: Slide 3.*
+**Slide 2: one chip, three peaks**
 
-Our core data is Epoch AI's 183 accelerators. By default we show the 147 that aren't consumer or workstation GPUs, with peak compute per precision, bandwidth and capacity.
+But peak compute depends on precision: fewer bits per number, more operations. On the H100, theoretical peak compute per byte of bandwidth is about 20 FLOP at FP32, 295 at FP16, and almost 600 at FP8. So our question: has compute outgrown memory bandwidth, and does the answer change with precision?
 
-Epoch's model data gives us parameter counts, and MemRadar gives retail RAM prices, which we keep separate.
+**Slide 3: our data**
 
-Two caveats: these are theoretical peaks, and not every chip reports every precision, so each precision has its own sample of chips.
+Our data is Epoch AI's 183 accelerators, with peak compute per precision, bandwidth and capacity; we focus on the 147 that aren't consumer or workstation GPUs. We add Epoch's AI models data for model sizes, and MemRadar's retail RAM prices, kept separate. These are theoretical peaks, and not every chip reports every precision. Aarya will explain who we built this for.
 
----
+## Slide cues
 
-## Block 6 · Demo: growth evidence and brushing
-
-Starts about 2:29 into the video · about 53 s
-
-> *Screen: open **Analysis ▸ Growth** from the dock. Move the pointer slowly down the rows.*
-
-Growth puts every precision on one shared scale, with 95% intervals, so the analyst can compare them at a glance.
-
-Each row has its own chips. At FP32, compute and bandwidth move almost together.
-
-> *Screen: point at the **FP8 screening sensitivity** card.*
-
-The FP8 result depends on which records we include, so after feedback on our first report, we show both fits: 1.30 with the screened records, 1.00 without.
-
-> *Screen: click **Timeline** in the dock. Drag the year strip under the chart from 2022 to the right end. Point at the interval in the evidence panel. Hold 1.5 s after the block.*
-
-Back in the timeline, I'll brush 2022 onward. Recent chips at FP16 give 0.95, but the interval runs from 0.73 to 1.25, so it's not a clear reversal.
-
-This year range also filters the network, matrix and Growth, but not RAM prices.
-
----
-
-## Block 8 · Demo: RAM price context
-
-Starts about 4:19 into the video · about 20 s
-
-> *Screen: click the investigation **What happened to retail RAM?** Leave it on October 2026.*
-
-And where does the name come from? In October 2026, retail DDR5 prices were up 323% from a year earlier, across 61 matched products.
-
-It's a separate consumer sample, so it's context, not an explanation.
-
----
+- **0:00** Slide 1: the memory wall: Slide 1. Start recording on this slide and wait about one second before speaking.
+- **0:20** Slide 2: one chip, three peaks: advance to slide 2.
+- **0:46** Slide 3: our data: advance to slide 3.
 
 ## How to say the tricky bits
 
 - **FP32**: F-P-thirty-two
 - **FP16**: F-P-sixteen
 - **FP8**: F-P-eight
-- **1.30**: one point three oh
-- **1.00**: one point oh oh
-- **0.95**: zero point nine five
-- **0.73**: zero point seven three
-- **1.25**: one point two five
-- **DDR5**: D-D-R-five
-- **MemRadar**: Mem-Radar
-- **323%**: three hundred twenty-three percent
+- **H100**: H-one-hundred
+- **Epoch AI**: Epoch A-I
+- **1.6**: one point six
 
 _Generated from `SCRIPT.md` by `tools/narration.py`. Edit the script, not this page._

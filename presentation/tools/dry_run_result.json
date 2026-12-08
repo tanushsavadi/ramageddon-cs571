@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-08",
+  "viewport": "1745×982 CSS px",
+  "rate": 150,
+  "blocks": "6-10",
+  "total": 153.6,
+  "maxAction": 1.3,
+  "maxActionWhat": "block 7, line 3",
+  "allFit": true,
+  "checks": "all 12 on-screen values matched the script (H100 dossier, fastest format, FP16, Growth, FP8 screening, brush 2022-2026, linked network, Roofline at 100, Roofline at 1,000, weights 16-bit, weights 8-bit, RAM)"
+}

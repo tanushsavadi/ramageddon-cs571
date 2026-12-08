@@ -1,14 +1,14 @@
 # Recording, assembly and submission (three videos)
 
 Each of us records **one** video of our own screen and voice. The three files are joined in order
-into one video of about 4:50–4:58. Each person appears once, and the handoffs are already in the
+into one video of about 4:45–4:55, which leaves a few seconds of headroom under five minutes. Each person appears once, and the handoffs are already in the
 lines, so nobody greets again or says goodbye mid-video.
 
 | Order | File | Who | On screen | Target | Your page |
 | --- | --- | --- | --- | --- | --- |
-| 1 | `01_Gaurang_Intro.mp4` | Gaurang | Slides 1–3 (`recording/01_Gaurang_slides.pdf`) | 1:05–1:15 | [narration/Gaurang.md](narration/Gaurang.md) |
+| 1 | `01_Gaurang_Intro.mp4` | Gaurang | Slides 1–3 (`recording/01_Gaurang_slides.pdf`) | 1:10–1:20 | [narration/Gaurang.md](narration/Gaurang.md) |
 | 2 | `02_Aarya_Intro.mp4` | Aarya | Slides 4–5 (`recording/02_Aarya_slides.pdf`) | 0:45–0:55 | [narration/Aarya.md](narration/Aarya.md) |
-| 3 | `03_Tanush_Demo.mp4` | Tanush | Live atlas, then slide 6 (`recording/03_Tanush_closing.png`) | 2:50–3:00 | [narration/Tanush.md](narration/Tanush.md) |
+| 3 | `03_Tanush_Demo.mp4` | Tanush | Live atlas, then slide 6 (`recording/03_Tanush_closing.png`) | 2:45–2:55 | [narration/Tanush.md](narration/Tanush.md) |
 
 Your page has your exact start and end, your spoken lines on their own, and (for the demo) the
 click-by-click cue sheet. `SCRIPT.md` is the combined source; `timing.md` has the estimates. Slide 7
@@ -20,8 +20,8 @@ is an appendix for the submitted PDF and is never shown in the video.
 ## 1. Settings for every recording
 
 - **16:9 at 1920×1080, 30 fps** if your tool lets you choose. Other sizes are fine: the assembly
-  step scales everything to 1080p and crops a 16:10 laptop screen to 16:9. Keep anything you need
-  seen inside the 16:9 area.
+  step scales everything to fit 1080p without cropping. A 16:10 laptop recording keeps all its
+  content and just gets thin black bars at the sides.
 - **Clear audio.** Quiet room, headset or earbuds mic, same distance from the mic throughout. Turn
   off fans, notifications and phone sounds. Record a five-second test and listen back first.
 - **Minimal UI.** Do Not Disturb on, Dock or taskbar hidden, no other windows, no cursor parked on
@@ -55,8 +55,8 @@ and move text around. You only advance slides; you never touch the dashboard.
    press **Win+Alt+R** to start and stop recording. The file goes to Videos ▸ Captures.
 3. If Game Bar refuses to record, use OBS Studio (Display Capture, 1920×1080, 30 fps, mic on).
 
-On a 16:10 laptop the slides show with thin black bars above and below. That's expected; assembly
-crops them off.
+On a 16:10 laptop the slides show with thin black bars above and below. That's expected, and
+nothing is cut off.
 
 ## 3. Tanush: recording the demo
 
@@ -93,11 +93,12 @@ sh <repo>/presentation/tools/assemble.sh 01_Gaurang_Intro.mp4 02_Aarya_Intro.mp4
 ```
 
 The script uses ffmpeg (already on Tanush's machine) and handles differences between the three
-files. Each clip is scaled to fit 1920×1080, and 16:10 recordings are first cropped to the centred
-16:9 area. Clips are converted to 30 fps with 48 kHz stereo audio, and every voice is brought to the
+files. Each clip is scaled to fit inside 1920×1080 and never cropped: a clip of another shape, such
+as a 16:10 laptop screen, keeps all its content and gets black bars instead. Clips are converted to 30 fps with 48 kHz stereo audio, and every voice is brought to the
 same loudness. It then joins them in order and encodes H.264 (CRF 22) with AAC audio at 160 kb/s,
 with fast start for streaming. It stops with a message if a clip has no audio track. Tested on mixed
-1920×1080, 2880×1800 and 1280×720 clips at 30, 60 and 25 fps, with mono and stereo audio. For an
+1920×1080, 2880×1800 and 1280×720 clips at 30, 60 and 25 fps, with mono and stereo audio; a test
+border drawn on the 16:10 clip's edges stayed fully visible after assembly. For an
 editor or a manual run, the core filters are:
 
 ```
@@ -113,7 +114,7 @@ level. Then export H.264 at 1080p.
 Watch the result once full screen. Check:
 - each handoff is clean, with no doubled pauses
 - the chart labels and dossier numbers are readable
-- the total runs about 4:50–4:58
+- the total runs about 4:45–4:55, and under 5:00
 
 If the file is too large for Canvas, change `-crf 22` to `-crf 24` in the script and rerun.
 
@@ -129,7 +130,7 @@ starts with `Team15_RAMageddon`.
 The package is assembled locally in `submission/Team15_RAMageddon_Deliverable3/` (not in git).
 Nobody submits until the whole team has watched the final export.
 
-- [ ] `Team15_RAMageddon_Presentation.mp4`: about 4:50–4:58, 1080p, with audio
+- [ ] `Team15_RAMageddon_Presentation.mp4`: about 4:45–4:55, 1080p, with audio
 - [ ] `Team15_RAMageddon_Slides.pdf`: 6 presented slides plus the marked appendix; works without the video
 - [ ] `Team15_RAMageddon_Slides.pptx`: editable source, with speaker notes from the script
 - [ ] `Team15_RAMageddon_Source.zip`: the functional dashboard, data, source code and README

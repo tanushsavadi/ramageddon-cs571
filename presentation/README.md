@@ -10,9 +10,9 @@ their own, and the handoff.
 
 | Order | Speaker | File | Shows | Covers | Target | Your page |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Gaurang | `01_Gaurang_Intro.mp4` | Slides 1–3 | The memory wall, why precision matters, our question, the data and its limits | 1:05–1:15 | [narration/Gaurang.md](narration/Gaurang.md) |
+| 1 | Gaurang | `01_Gaurang_Intro.mp4` | Slides 1–3 | The memory wall, why precision matters, our question, the data and its limits | 1:10–1:20 | [narration/Gaurang.md](narration/Gaurang.md) |
 | 2 | Aarya | `02_Aarya_Intro.mp4` | Slides 4–5 | The two personas and their tasks, the atlas design and why it fits | 0:45–0:55 | [narration/Aarya.md](narration/Aarya.md) |
-| 3 | Tanush | `03_Tanush_Demo.mp4` | Live atlas, then slide 6 | Analyst and planner workflows, RAM context, conclusion | 2:50–3:00 | [narration/Tanush.md](narration/Tanush.md) ([cue sheet](narration/Tanush.md#cue-sheet)) |
+| 3 | Tanush | `03_Tanush_Demo.mp4` | Live atlas, then slide 6 | Analyst and planner workflows, RAM context, conclusion | 2:45–2:55 | [narration/Tanush.md](narration/Tanush.md) ([cue sheet](narration/Tanush.md#cue-sheet)) |
 
 Slides to present from, with fonts built in: [recording/01_Gaurang_slides.pdf](recording/01_Gaurang_slides.pdf),
 [recording/02_Aarya_slides.pdf](recording/02_Aarya_slides.pdf),

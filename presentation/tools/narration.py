@@ -12,7 +12,7 @@ PACE = "145"  # the relaxed pace column in timing.md
 # Per-recording setup. Slides are the deck's slide numbers; files are in presentation/recording/.
 SETUP = {
     "Gaurang": {
-        "file": "01_Gaurang_Intro.mp4", "order": "first", "target": "about 1:05-1:15",
+        "file": "01_Gaurang_Intro.mp4", "order": "first", "target": "about 1:10-1:20",
         "slides": "Slides 1-3", "open": "`recording/01_Gaurang_slides.pdf` (slides 1-3 only)",
         "start": "Open the PDF full screen on slide 1. Start recording, wait about one second, then speak.",
         "end": "After \"Aarya will explain who we built this for,\" stay on slide 3 for about one second, then stop recording.",
@@ -27,7 +27,7 @@ SETUP = {
         "handoff": "Your first line picks up from Gaurang's question; your last line hands over to Tanush.",
     },
     "Tanush": {
-        "file": "03_Tanush_Demo.mp4", "order": "third", "target": "about 2:50-3:00",
+        "file": "03_Tanush_Demo.mp4", "order": "third", "target": "about 2:45-2:55",
         "slides": "Live atlas, then slide 6", "open": "the atlas, plus `recording/03_Tanush_closing.png` (slide 6) in a second tab",
         "start": "Follow the setup in `RECORDING.md`: hard-refresh `http://127.0.0.1:8766/atlas/?ramView=1`, put the closing slide "
                  "in the next tab, go full screen on the atlas tab. Start recording, wait about one second, then speak.",

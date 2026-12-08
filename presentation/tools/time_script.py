@@ -39,7 +39,7 @@ rates = [140, 145, 150]  # 145 is the relaxed pace we want; 140 is slow, 150 is 
 if "--rates" in sys.argv:
     rates = [int(r) for r in sys.argv[sys.argv.index("--rates") + 1].split(",")]
 # Each person records their own video, so "Start" is the time into that person's recording.
-TARGETS = {"Gaurang": "1:05-1:15", "Aarya": "0:45-0:55", "Tanush": "2:50-3:00"}
+TARGETS = {"Gaurang": "1:10-1:20", "Aarya": "0:45-0:55", "Tanush": "2:45-2:55"}
 FILES = {"Gaurang": "01_Gaurang_Intro.mp4", "Aarya": "02_Aarya_Intro.mp4", "Tanush": "03_Tanush_Demo.mp4"}
 rows, totals, speaker = [], {r: 0.0 for r in rates}, {}
 for n, who, label, spoken in blocks():
@@ -65,7 +65,7 @@ lines = ["# Timing estimate", "",
          "| --- | --- | --- | " + " | ".join("---:" for _ in rates) + " |"]
 for who, v in speaker.items():
     lines.append(f"| `{FILES.get(who, who)}` | {who} | {TARGETS.get(who, '')} | " + " | ".join(mmss(v[r]) for r in rates) + " |")
-lines.append("| **Joined video** | | 4:50-4:58 | " + " | ".join(f"**{mmss(totals[r])}**" for r in rates) + " |")
+lines.append("| **Joined video** | | 4:45-4:55 (under 5:00) | " + " | ".join(f"**{mmss(totals[r])}**" for r in rates) + " |")
 lines += ["", "## Per block", "", "Start is the time into that person's own recording.", "",
           "| # | Speaker | Block | Words | Pause s | " + " | ".join(f"Start @{r}" for r in rates) + " | " + " | ".join(f"Length @{r}" for r in rates) + " |",
           "| --- | --- | --- | ---: | ---: | " + " | ".join("---:" for _ in rates) + " | " + " | ".join("---:" for _ in rates) + " |"]

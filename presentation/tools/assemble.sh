@@ -5,9 +5,8 @@
 #          Team15_RAMageddon_Presentation.mp4
 #
 # Each input may have its own resolution, frame rate and audio format. Every clip is scaled to fit
-# 1920x1080 (16:10 screen recordings are first cropped to the centered 16:9 area, which removes the
-# bars a slideshow leaves above and below a 16:9 slide), set to 30 fps, and given 48 kHz stereo
-# audio at one loudness level, then the clips are joined in the order given.
+# inside 1920x1080 without cropping anything (a clip with another shape gets black bars instead), set
+# to 30 fps, and given 48 kHz stereo audio at one loudness level, then the clips are joined in order.
 set -eu
 command -v ffmpeg >/dev/null || { echo "ffmpeg is required"; exit 1; }
 [ $# -ge 2 ] || { echo "usage: $0 clip1 [clip2 ...] output.mp4"; exit 1; }
@@ -22,12 +21,11 @@ for f in "$@"; do
   fi
   wh=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$f")
   w=${wh%x*}; h=${wh#*x}
-  crop=""
-  # 16:10 (for example a MacBook screen): keep the centered 16:9 area.
-  if [ $((w * 10)) -eq $((h * 16)) ]; then crop="crop=iw:trunc(iw*9/32)*2,"; fi
-  echo "clip $((i + 1)): $f  ${w}x${h}${crop:+ (cropping 16:10 to 16:9)}"
+  shape=""
+  [ $((w * 9)) -ne $((h * 16)) ] && shape=" (not 16:9: scaled to fit with black bars, nothing cropped)"
+  echo "clip $((i + 1)): $f  ${w}x${h}${shape}"
   inputs="$inputs -i \"$f\""
-  filters="$filters[$i:v:0]${crop}scale=1920:1080:force_original_aspect_ratio=decrease:flags=lanczos,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0x101310,setsar=1,fps=30,format=yuv420p[v$i];"
+  filters="$filters[$i:v:0]scale=1920:1080:force_original_aspect_ratio=decrease:flags=lanczos,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1,fps=30,format=yuv420p[v$i];"
   filters="$filters[$i:a:0]aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a$i];"
   joins="$joins[v$i][a$i]"
   i=$((i + 1))

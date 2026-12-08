@@ -10,7 +10,7 @@ Raw snapshot: `data/raw/2026-11-04/` (downloaded 2026-11-04 03:34–04:06 UTC, e
 | [Epoch AI, Notable AI Models](https://epoch.ai/data/ai-models) | `epoch/notable_ai_models.csv` | CC BY 4.0 | "Epoch AI, 'Data on Notable AI Models'" + link | core |
 | [Epoch AI, AI Chip Components](https://epoch.ai/data/ai-chip-components) | `epoch/ai_chip_components_*.csv` | CC BY 4.0 | Epoch AI + authors | optional context (modeled) |
 | [MemRadar data](https://memradar.com/data/) | `memradar/…` monthly CSVs and JSON; `data/manual/memradar_price_index_records.csv` | Free to use with attribution. Product-level prices are not licensed for reuse. See below. | MemRadar Memory Price Index, dated monthly record and frozen date | price panel |
-| [Stanford DAM Memory Prices](https://dam.stanford.edu/memory-prices.html) | `stanford/memory-prices.csv` | none stated | cite page; same Keepa origin as MemRadar | unused backup |
+| [Stanford DAM Memory Prices](https://dam.stanford.edu/memory-prices.html) | none (removed; was `stanford/memory-prices.csv`) | none stated | cite page; same Keepa origin as MemRadar | removed (unused backup) |
 | [Our World in Data](https://ourworldindata.org/grapher/historical-cost-of-computer-memory-and-storage) | `owid/…` | CC BY 4.0 | OWID; McCallum (2023); BLS | rejected (running minimum, ends 2023) |
 | [FRED / BLS PPI](https://fred.stlouisfed.org/series/PCU334413334413) | `fred/…` | BLS data, public domain | FRED, Federal Reserve Bank of St. Louis | rejected (not DRAM-specific) |
 | [Karl Rupp trend data](https://github.com/karlrupp/microprocessor-trend-data) | `rupp/…zip` | CC BY 4.0 | Karl Rupp | optional prologue |
@@ -40,4 +40,5 @@ index and methodology pages listed in `MANIFEST.csv` were removed from the repos
 individual product prices. They remain in earlier Git history. For the quoted October result, credit the October 2026
 record, frozen November 1, 2026. [October 2026 record](https://memradar.com/price-index/2026-10/)
 
-The Stanford DAM backup states no license and is not used by any script or view.
+The Stanford DAM backup states no license and was never used by any script or view, so it was removed from the
+snapshot, `MANIFEST.csv` and `data/sources.json`. It remains in earlier Git history.

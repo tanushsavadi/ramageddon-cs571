@@ -1,5 +1,7 @@
 # RAMageddon: When Moore Met the Memory Wall
 
+**Live dashboard:** <https://tanushsavadi.github.io/ramageddon-cs571/> (opens in the browser, no sign-in needed)
+
 Team 15: Tanush Savadi, Gaurang Patil and Aarya Doshi. COMPSCI 571 Data Visualization & Exploration, UMass Amherst,
 Fall 2026.
 
@@ -60,16 +62,19 @@ site:
   their accelerators. Search or click a chip for its dossier of specs and sources.
 - [Floorplan](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=floorplan): the same chips as tiles inside
   manufacturer regions, where region area shows how many records each manufacturer has.
-- [Timeline](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=timeline): FLOP/byte (or another measure)
-  by release date at the chosen precision. Drag across years to brush a range; every other view follows it.
-- [Matrix](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=matrix): which precisions each chip reports.
-  Empty cells are values that are missing from the snapshot, and screened records are marked separately.
-- [Growth](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=growth): two-year growth rates with 95%
-  intervals at each precision, plus the FP8 screening check.
+- [Timeline](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=timeline): FLOP/byte, bandwidth, capacity
+  or peak compute by release date at the chosen precision, with the fitted trend. It can also be arranged by
+  manufacturer or by capacity against bandwidth. Drag across the year strip to filter every view to that range, and
+  select chips here to add them to the shortlist.
+- [Matrix](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=matrix): which precisions each chip reports,
+  marked as reported, missing, screened or withheld. Select a cell for its value, status and source.
+- [Growth](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=growth): two-year growth rates with approximate
+  95% intervals at each precision, the FP8 screening check, and comparisons that use only chips reporting both formats.
 - [Roofline](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=roofline): whether a workload of a given
-  arithmetic intensity would be limited by compute or by bandwidth on the shortlisted chips (theoretical ceilings).
-- [Comparison](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=comparison): the shortlist side by side,
-  and the planner that estimates how many chips it takes just to hold a model's weights (a lower bound).
+  arithmetic intensity would be limited by compute or by bandwidth on two chips (H100 and H200 by default, or two from
+  your shortlist). These are theoretical ceilings.
+- [Comparison](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=comparison): your shortlist side by side,
+  and a planner that estimates how many chips it takes just to hold a model's weights (a lower bound).
 - [RAM prices](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=prices): year-over-year retail DDR4 and
   DDR5 price changes, kept separate from the hardware data.
 
@@ -79,17 +84,14 @@ release-year brush and shortlist carry across all eight views, and the Share vie
 [docs/task-data-traceability.md](docs/task-data-traceability.md) maps each task from our Deliverable 1 report to the
 data and views that answer it.
 
-## Live dashboard
-
-Open the atlas in your browser, no sign-in needed: <https://tanushsavadi.github.io/ramageddon-cs571/>
-
-It is the same static site as this repository, published with GitHub Pages from `main` by
-[`.github/workflows/pages.yml`](.github/workflows/pages.yml). Source code: <https://github.com/tanushsavadi/ramageddon-cs571>
-
 ## Run it locally
 
-You need Python 3 (for a local web server) and a modern browser. Nothing has to be installed, and it works offline.
-From the repository root:
+The live site is this repository's static files, published with GitHub Pages from `main` by
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml). Source code:
+<https://github.com/tanushsavadi/ramageddon-cs571>
+
+To run it yourself, you need Python 3 (for a local web server) and a modern browser. Nothing has to be installed,
+and it works offline. From the repository root:
 
 ```sh
 python3 -m http.server 8766 --bind 127.0.0.1

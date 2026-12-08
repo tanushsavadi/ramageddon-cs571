@@ -27,11 +27,12 @@ SETUP = {
         "handoff": "Your first line picks up from Gaurang's question; your last line hands over to Tanush.",
     },
     "Tanush": {
-        "file": "03_Tanush_Demo.mp4", "order": "third", "target": "about 2:45-2:55",
-        "slides": "Live atlas, then slide 6", "open": "the atlas, plus `recording/03_Tanush_closing.png` (slide 6) in a second tab",
-        "start": "Follow the setup in `RECORDING.md`: hard-refresh `http://127.0.0.1:8766/atlas/?ramView=1`, put the closing slide "
-                 "in the next tab, go full screen on the atlas tab. Start recording, wait about one second, then speak.",
-        "end": "After \"Thanks for watching!\", hold on slide 6 for about three seconds, then stop recording.",
+        "file": "03_Tanush_Demo.mp4", "order": "third", "target": "2:53 (the footage length)",
+        "slides": "Silent atlas footage with your camera in the top-right corner, then slide 6",
+        "open": "QuickTime recording your camera and microphone, and the prompter page playing the silent footage",
+        "start": "Start the QuickTime recording, then press Space in the prompter: after a 3-2-1 countdown and a beep the footage plays, "
+                 "and every click happens on its own. Say each line as it turns white (see `RECORDING.md`, section 3).",
+        "end": "After \"Thanks for watching!\", hold for the two seconds left on slide 6, then stop the QuickTime recording.",
         "handoff": "Your first line picks up from Aarya's design slide, so don't greet again. You end the whole video.",
     },
 }
@@ -43,7 +44,8 @@ SAY = {
     "1.16": "one point one six", "1.30": "one point three oh", "1.00": "one point oh oh",
     "0.95": "zero point nine five", "0.73": "zero point seven three", "1.25": "one point two five",
     "DeepSeek-V3": "DeepSeek V-three", "DDR5": "D-D-R-five",
-    "323%": "three hundred twenty-three percent", "Epoch AI": "Epoch A-I", "1.6": "one point six",
+    "323%": "three hundred twenty-three percent", "1.75": "one point seven five", "1.7": "one point seven",
+    "40%": "forty percent", "1,000": "a thousand", "FLOPs": "flops", "FLOP per byte": "flop per byte", "Epoch AI": "Epoch A-I", "1.6": "one point six",
 }
 
 script = (ROOT / "SCRIPT.md").read_text()
@@ -94,8 +96,8 @@ for who, blocks in speakers.items():
         lines += [f"**{label}**", ""] + [" ".join(said), ""]
     if who == "Tanush":
         lines += ["## Cue sheet", "",
-                  "Elapsed time is into your recording, from the synthetic estimate; a real take will drift a few seconds. "
-                  "Each click goes at the start of the line it sits beside. **See** is what should be on screen; if it isn't, stop and retake.", "",
+                  "Elapsed time is a synthetic estimate. The footage has its own exact cue sheet (with the prompter), and the clicks happen "
+                  "in the footage, so you only speak. **See** is what's on screen as you say the line.", "",
                   "| Elapsed | Do | See | Say |", "| ---: | --- | --- | --- |"]
         for n, label, parts in blocks:
             start, length = timing[n]
@@ -111,8 +113,8 @@ for who, blocks in speakers.items():
                 elif kind == "say":
                     lines.append(f"| | {do} | {see} | {text} |")
                     do = see = ""
-        lines += ["", "**If you're running long:** shorten the RAM line to \"Retail RAM prices turned up in mid-2025; by October 2026 DDR5 was up 323%. Context, not a cause,\" "
-                  "or skip block 9 and go straight from DeepSeek to the closing slide (saves about 15 s). Don't cut the FP8 or brush uncertainty lines.", ""]
+        lines += ["", "**If the team video runs past 5:00:** the footage can be rebuilt shorter, or without block 9 (the RAM line), which saves about 15 s. "
+                  "Don't cut the FP8 line, the sample-size line or the \"don't confirm or refute\" line.", ""]
     else:
         lines += ["## Slide cues", ""]
         for n, label, parts in blocks:

@@ -1,7 +1,8 @@
 // Timed dry run of Tanush's recording (script blocks 6-10) against the local atlas.
 // Each step fires its action at the start of its cue sentence, then waits until that sentence's
 // spoken length (macOS `say`, 150 wpm) has passed, so the log shows where actions outrun narration.
-// It also checks that every value the script quotes is on screen, and writes tools/dry_run_result.json
+// It also checks that every value the script quotes is on screen (the recorded demo uses separately captured
+// footage of fixed length, not this synthetic run), and writes tools/dry_run_result.json
 // (read by time_script.py).
 // Usage: atlas served on 127.0.0.1:8766, then
 //   NODE_PATH=<node_modules with playwright> node presentation/tools/dry_run.cjs [outDir]
@@ -23,7 +24,9 @@ const sentencesOf = n => {
 };
 const seconds = text => {
   const f = path.join(OUTDIR, 'line.aiff');
-  execFileSync('say', ['-r', String(RATE), '-o', f, text]);
+  for (let i = 0; ; i++) {  // macOS `say` occasionally stalls after writing its file
+    try { execFileSync('say', ['-r', String(RATE), '-o', f, text], { timeout: 20000 }); break; } catch (e) { if (i >= 3) throw e; }
+  }
   return Number(execFileSync('afinfo', [f]).toString().match(/estimated duration: ([\d.]+)/)[1]);
 };
 
@@ -33,9 +36,15 @@ const seconds = text => {
   const page = await browser.newPage({ viewport: { width: 1745, height: 982 } });
   const dock = page.locator('nav[aria-label="Visualization modes"]');
   const guide = name => page.getByRole('button', { name, exact: false }).first().click();
+  page.setDefaultTimeout(15000);
   const shot = name => page.screenshot({ path: path.join(OUTDIR, `${name}.png`) });
 
   await page.goto('http://127.0.0.1:8766/atlas/?ramView=1', { waitUntil: 'networkidle' });
+  // The data snapshot sometimes loads slowly from the local server: wait for it, and reload once if needed.
+  for (let i = 0; ; i++) {
+    try { await page.getByRole('button', { name: 'Does precision change the story?' }).waitFor({ timeout: 20000 }); break; }
+    catch (e) { if (i >= 2) throw e; await page.reload({ waitUntil: 'networkidle' }); }
+  }
   await page.waitForTimeout(1500);
 
   const has = async (label, ...needles) => {
@@ -49,35 +58,32 @@ const seconds = text => {
   const steps = {
     6: [
       async () => {},
-      async () => { await page.keyboard.press('/'); await page.keyboard.type('H100 SXM', { delay: 60 }); await page.keyboard.press('Enter'); await page.waitForTimeout(700); await has('H100 dossier', '295.4'); },
-      async () => { await shot('6a-h100'); await guide('Does precision change the story?'); await page.waitForTimeout(500); await has('fastest format', '1.72×', 'n = 86'); },
-      async () => { await shot('6b-fastest'); },
+      async () => { await guide('Does precision change the story?'); await page.waitForTimeout(500); await has('fastest format', '1.72×', 'n = 86'); },
+      async () => { await shot('6a-fastest'); },
       async () => { await page.selectOption('#precision', 'tensor16'); await page.waitForTimeout(500); await has('FP16', '1.16×', 'n = 50'); },
     ],
     7: [
       async () => {
-        await shot('6c-fp16');
+        await shot('6b-fp16');
         await dock.locator('summary', { hasText: 'Analysis' }).click();
         await dock.locator('details').getByRole('button', { name: /Growth/ }).click();
-        await page.mouse.move(900, 500, { steps: 20 });
-        await has('Growth', '1.03×');
+        await page.waitForTimeout(400);
+        await has('Growth', '1.03×', '1.16×', '1.72×');
       },
-      async () => { await shot('7a-growth'); await page.locator('.analysis-screening').scrollIntoViewIfNeeded(); await page.locator('.analysis-screening').hover(); await has('FP8 screening', '1.30×', '1.00×'); },
+      async () => { await shot('7a-growth'); await page.mouse.move(900, 850, { steps: 20 }); },
+      async () => { await page.locator('.analysis-screening').scrollIntoViewIfNeeded(); await page.locator('.analysis-screening').hover(); await has('FP8 screening', '1.30×', '1.00×', 'n = 18', 'n = 11'); },
       async () => {
         await shot('7b-screening');
         await dock.getByRole('button', { name: /Timeline/ }).click();
         await page.waitForTimeout(600);
         const box = await page.locator('.timeline-brush .overlay').boundingBox();
-        const [first, last] = [2008, 2026];
-        const x = box.x + (2022 - first) / (last - first) * box.width;
+        const x = box.x + (2022 - 2008) / (2026 - 2008) * box.width;
         await page.mouse.move(x, box.y + box.height / 2);
         await page.mouse.down();
         await page.mouse.move(box.x + box.width - 2, box.y + box.height / 2, { steps: 25 });
         await page.mouse.up();
         await page.waitForTimeout(400);
-        await has('brush 2022-2026', '0.95×', 'n = 40', '2022–2026');
-      },
-      async () => {
+        await has('brush 2022-2026', '0.95×', 'n = 40', '0.73', '1.25', '2022–2026');
         await shot('7c-brush');
         await dock.getByRole('button', { name: /Network/ }).click();
         await page.waitForTimeout(600);
@@ -85,25 +91,23 @@ const seconds = text => {
       },
     ],
     8: [
-      async () => { await shot('7d-network'); await guide('H100 vs. H200'); },
+      async () => { await shot('7d-network'); await guide('H100 vs. H200'); await page.waitForTimeout(500); await has('H100 dossier', '295.4'); },
       async () => { await shot('8a-compare'); await page.getByRole('button', { name: 'Open Roofline' }).click(); await page.waitForTimeout(500); await has('Roofline at 100', '335', '480', '295.4', '206.1'); },
-      async () => { await shot('8b-roofline-100'); },
       async () => {
+        await shot('8b-roofline-100');
         const slider = page.locator('input[type="range"]').first();
         await slider.focus();
         for (let i = 0; i < 10; i++) { await page.keyboard.press('ArrowRight'); await page.waitForTimeout(100); }
-        await has('Roofline at 1,000', '989.5');
+        await has('Roofline at 1,000', '1,000 FLOP/byte', '989.5');
       },
-      async () => { await shot('8c-roofline-1000'); await guide('Can this hardware hold DeepSeek-V3?'); await page.waitForTimeout(500); await has('weights 16-bit', '1,342'); },
-      async () => { await shot('8d-weights16'); await page.getByRole('radio', { name: /FP8/ }).check(); await page.waitForTimeout(400); await has('weights 8-bit', '671'); },
+      async () => { await shot('8c-roofline-1000'); await guide('Can this hardware hold DeepSeek-V3?'); await page.waitForTimeout(500); await has('weights 16-bit', '1,342', '17', '10'); },
     ],
     9: [
-      async () => { await shot('8e-weights8'); await guide('What happened to retail RAM?'); await page.waitForTimeout(500); await has('RAM', '322.79', '61', 'July 2025', 'September 2025'); },
+      async () => { await shot('8d-weights16'); await guide('What happened to retail RAM?'); await page.waitForTimeout(500); await has('RAM', '322.79', '61', 'July 2025', 'September 2025'); },
     ],
     10: [
       async () => {
         await shot('9-ram');
-        // The recording uses a second Chrome tab holding the closing slide; Ctrl+Tab brings it forward.
         slide = await browser.newPage({ viewport: { width: 1745, height: 982 } });
         await slide.goto('http://127.0.0.1:8766/presentation/recording/03_Tanush_closing.png');
         await slide.bringToFront();

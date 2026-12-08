@@ -32,7 +32,7 @@ Our biggest takeaway is that the memory wall is more nuanced than it initially a
 
 ## Cue sheet
 
-Elapsed time follows the footage clock. The [printable cue sheet](../local/out/CUE_SHEET.md) lists each speaking window. The clicks happen in the footage, so you only speak. **See** is what's on screen as you say the line.
+Elapsed time follows the footage clock. The clicks happen in the footage, so you only speak. **See** is what's on screen as you say the line.
 
 | Elapsed | Do | See | Say |
 | ---: | --- | --- | --- |
@@ -76,4 +76,4 @@ Elapsed time follows the footage clock. The [printable cue sheet](../local/out/C
 - **40 percent**: forty percent
 - **FLOPs**: flops
 
-_This narration follows the [local prompter cues](../local/out/cues.json) for the finished footage._
+_This narration follows the finished footage._

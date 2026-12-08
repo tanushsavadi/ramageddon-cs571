@@ -115,12 +115,13 @@ Watch the result once full screen. Check:
 - the chart labels and dossier numbers are readable
 - the total is under 5:00 (if not, see the options in `narration/Tanush.md` under "If you're running long")
 
-If the file is too large for Canvas, change `-crf 22` to `-crf 24` in the script and rerun.
+If the file is too large to upload, change `-crf 22` to `-crf 24` in the script and rerun.
 
-## 5. Submission checklist (Canvas ▸ Deliverable 3)
+## 5. Submission checklist (Gradescope)
 
-This follows the TA's Canvas announcement. The video and slides go in Canvas ▸ Deliverable 3, with
-the team number and team name in every file and folder name.
+This follows the course announcement. The final project goes in Gradescope, with the team number and
+team name in every file and folder name. Because the dashboard is hosted, its link goes at the top of
+the README.
 
 We are **Team 15, RAMageddon**. The registered title is "RAMageddon: Why AI Is Squeezing the World's
 Memory Supply", and the slides keep the subtitle "When Moore Met the Memory Wall". Every file
@@ -136,9 +137,9 @@ Nobody submits until the whole team has watched the final export.
 - [ ] Everyone has watched the final video once
 - [ ] Every number spoken matches the screen and the slides
 
-If Canvas fails, upload the same files into a folder named `Team15_RAMageddon_Deliverable3` in the
-course's Google Drive fallback folder. Then email the course staff with the link, "Team 15,
-RAMageddon", and a note that Canvas failed. Do this before 5:00 PM EST on Tue Dec 8.
+If the video is too large for Gradescope, upload the video and slides to our team folder
+(`Team15_Tanush_Gaurang_Aarya_RAMageddon`) in the course Google Drive folder and let the course staff
+know. The deadline is 11:59 PM ET on Tue Dec 8.
 
 ## Rebuilding
 

@@ -35,8 +35,8 @@ Slides to present from, with fonts built in: [recording/01_Gaurang_slides.pdf](r
 
 The files are named for Team 15: `Team15_RAMageddon_Presentation.mp4`,
 `Team15_RAMageddon_Slides.pdf`, `Team15_RAMageddon_Slides.pptx` and `Team15_RAMageddon_Source.zip`.
-They go in Canvas ▸ Deliverable 3. The checklist and the Google Drive fallback are in
-[RECORDING.md](RECORDING.md#5-submission-checklist-canvas--deliverable-3).
+They go in Gradescope. The checklist and the Google Drive fallback for the video are in
+[RECORDING.md](RECORDING.md#5-submission-checklist-gradescope).
 
 ## Changing anything
 

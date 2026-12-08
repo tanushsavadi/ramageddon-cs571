@@ -86,7 +86,7 @@ const seconds = text => {
     ],
     8: [
       async () => { await shot('7d-network'); await guide('H100 vs. H200'); },
-      async () => { await shot('8a-compare'); await page.getByRole('button', { name: 'Open Roofline' }).click(); await page.waitForTimeout(500); await has('Roofline at 100', '335', '480'); },
+      async () => { await shot('8a-compare'); await page.getByRole('button', { name: 'Open Roofline' }).click(); await page.waitForTimeout(500); await has('Roofline at 100', '335', '480', '295.4', '206.1'); },
       async () => { await shot('8b-roofline-100'); },
       async () => {
         const slider = page.locator('input[type="range"]').first();
@@ -98,7 +98,7 @@ const seconds = text => {
       async () => { await shot('8d-weights16'); await page.getByRole('radio', { name: /FP8/ }).check(); await page.waitForTimeout(400); await has('weights 8-bit', '671'); },
     ],
     9: [
-      async () => { await shot('8e-weights8'); await guide('What happened to retail RAM?'); await page.waitForTimeout(500); await has('RAM', '322.79', '61'); },
+      async () => { await shot('8e-weights8'); await guide('What happened to retail RAM?'); await page.waitForTimeout(500); await has('RAM', '322.79', '61', 'July 2025', 'September 2025'); },
     ],
     10: [
       async () => {

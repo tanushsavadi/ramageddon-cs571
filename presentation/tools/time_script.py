@@ -9,11 +9,11 @@ Writes presentation/timing.md.
 import re, subprocess, sys, tempfile, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-# Silent time per block (seconds), for three separate recordings:
-# 1 s before the first word of each video, 0.5 s per slide advance, 1 s held after the last intro word,
-# demo click time measured with tools/dry_run.cjs (search and camera, Growth, brush, Network, Roofline
-# slider), 1.5 s on the flat FP16 line, and 3 s held on the closing slide.
-PAUSES = {1: 1.0, 2: 0.5, 3: 1.5, 4: 1.0, 5: 1.5, 6: 3.5, 7: 3.0, 8: 2.0, 9: 0.5, 10: 3.5}
+# Silent time per block (seconds), for three separate recordings: each video is trimmed to about 0.5 s
+# before the first word and 0.5 s after the last (so each handoff has about 1 s of quiet), 0.5 s per
+# slide advance, demo click time measured with tools/dry_run.cjs (search, Growth, brush, Network,
+# Roofline slider), 1.5 s on the flat FP16 line, and 3 s held on the closing slide.
+PAUSES = {1: 0.5, 2: 0.5, 3: 1.0, 4: 0.5, 5: 1.0, 6: 3.0, 7: 3.0, 8: 2.0, 9: 0.5, 10: 3.5}
 
 def blocks():
     text = (ROOT / "SCRIPT.md").read_text()

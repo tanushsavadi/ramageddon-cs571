@@ -27,9 +27,10 @@ is an appendix for the submitted PDF and is never shown in the video.
 - **Minimal UI.** Do Not Disturb on, Dock or taskbar hidden, no other windows, no cursor parked on
   the slide. Full screen only.
 - **Clean edges.** Start recording on your first slide, wait about **1 s**, then speak. After your
-  last word, hold about **1 s** (Tanush: about **3 s** on the closing slide), then stop. Trim only
-  dead air beyond that (QuickTime: Edit ▸ Trim; Windows: Clipchamp or Photos ▸ Trim). Don't cut
-  into a sentence.
+  last word, hold about **1 s** (Tanush: about **3 s** on the closing slide), then stop. Then trim
+  each end to about **0.5 s** of quiet, so each handoff has about a second of silence (QuickTime:
+  Edit ▸ Trim; Windows: Clipchamp or Photos ▸ Trim). Keep Tanush's 3 s ending. Don't cut into a
+  sentence.
 - **One take per video.** If you stumble, stop and start that video again rather than splicing.
 - Send the file to the team folder with the exact name above. MP4 or MOV are both fine.
 

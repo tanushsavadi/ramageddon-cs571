@@ -184,7 +184,7 @@ const slides = [];
     });
     els.push(hline(x, x + w, 510 + 3 * 96 - 22, { color: C.rule }));
   });
-  els.push(text(L, 860, 1600, 34, 'The tasks shown are the ones the demo walks through; D1 lists nine (T1–T9). These are proposed personas: we did not interview real users.', { size: 22, color: C.quiet }));
+  els.push(text(L, 860, 1600, 34, 'These are proposed personas: we did not interview real users. The tasks shown are the ones the demo walks through; D1 lists nine (T1–T9).', { size: 24, color: C.muted }));
   els.push(...footer('Personas and tasks from Deliverable 1'));
   slides.push({ els, notes: block(4) });
 }
@@ -198,11 +198,14 @@ const slides = [];
   const regions = [[0, 62, 212, 1018, 'Start from a question', 'Investigations, plus filters for precision, years and segment.'],
     [212, 62, 1418, 1018, 'One view at a time', 'Network, Timeline, Growth, Roofline, model planning, RAM prices.'],
     [1630, 62, 290, 1018, 'Details on demand', 'Exact specs and sources for the chip you pick.']];
+  // Number badges sit on empty parts of the screenshot so they don't cover its text.
+  const badges = [[34, 930], [760, 104], [1664, 930]];
   regions.forEach(([rx, ry, rw, rh2, h, d], i) => {
     const bx = ix + rx * s + 3, by = iy + ry * s + 3;
     els.push(rect(bx, by, rw * s - 6, rh2 * s - 6, { line: C.accent, lineWidth: 2 }));
-    els.push(dot(bx + 24, by, 15, C.accent));
-    els.push(text(bx + 9, by - 13, 30, 28, String(i + 1), { font: 'semi', size: 20, color: C.field, align: 'center' }));
+    const [ux, uy] = [ix + badges[i][0] * s, iy + badges[i][1] * s];
+    els.push(dot(ux, uy, 15, C.accent));
+    els.push(text(ux - 15, uy - 13, 30, 28, String(i + 1), { font: 'semi', size: 20, color: C.field, align: 'center' }));
     const cx = ix + i * 356;
     els.push(dot(cx + 15, 836, 15, C.accent));
     els.push(text(cx, 823, 30, 28, String(i + 1), { font: 'semi', size: 20, color: C.field, align: 'center' }));
@@ -226,7 +229,7 @@ const slides = [];
   });
   els.push(hline(mx, RIGHT, 292 + 4 * 132 - 16, { color: C.rule }));
   els.push(text(mx, 822, mw, 120, 'Linked: search, the selected chip, the shortlist and the year range carry across the hardware views.', { size: 22, color: C.fg, lh: 1.42 }));
-  els.push(...footer('Atlas: D3 v7, coordinated views over the frozen r2 snapshot; runs locally and offline'));
+  els.push(...footer('Atlas built with D3.js over the frozen r2 snapshot; runs locally and offline'));
   slides.push({ els, notes: block(5) });
 }
 

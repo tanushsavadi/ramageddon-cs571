@@ -1,6 +1,6 @@
 # Aarya: `02_Aarya_Intro.mp4`
 
-You record the **second** of three videos. Show: **Slides 4-5**. Target length: **about 0:45-0:55** (synthetic estimate 0:48 at 145 words per minute).
+You record the **second** of three videos. Show: **Slides 4-5**. Target length: **about 0:45-0:55** (synthetic estimate 0:50 at 145 words per minute).
 
 - **Open:** `recording/02_Aarya_slides.pdf` (slides 4-5 only).
 - **Start:** Open the PDF full screen on slide 4. Start recording, wait about one second, then speak. Don't greet or introduce yourself again; Gaurang has already introduced the team.
@@ -12,11 +12,11 @@ You record the **second** of three videos. Show: **Slides 4-5**. Target length: 
 
 **Slide 4: personas and tasks**
 
-With that question in mind, we designed for two personas. A planner choosing hardware wants chips that won't sit idle waiting on memory, and needs to know how many it takes to hold a model. An analyst wants to know whether the memory wall claim holds, and at which precision. Their goals became the tasks listed here.
+We designed for two personas. A planner wants chips that won't sit idle waiting on memory, so they compare a shortlist and check how many chips it takes to hold a model. An analyst wants to test whether compute outpaces bandwidth at each precision, where chips jumped, and when RAM prices turned up. Those are the tasks listed here.
 
 **Slide 5: our solution**
 
-A table of 147 chips across four precisions can't show these trends, so we built a coordinated atlas. Users start from a question on the left, explore one view at a time, and get exact specs and evidence on the right. Each view matches a task and shows sample sizes and uncertainty, and the shortlist and year range carry across views. Tanush will show how that works.
+A table of 147 chips across four precisions can't show these trends, so we built a coordinated atlas. Users start from a question on the left, explore one view at a time, and get exact specs and evidence on the right. Each view matches a task, the trend views show sample sizes and uncertainty, and the shortlist and year range carry across views. Tanush will show how that works.
 
 ## Slide cues
 

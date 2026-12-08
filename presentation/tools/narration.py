@@ -111,7 +111,7 @@ for who, blocks in speakers.items():
                 elif kind == "say":
                     lines.append(f"| | {do} | {see} | {text} |")
                     do = see = ""
-        lines += ["", "**If you're running long:** shorten the RAM line to \"Retail DDR5 rose 323% in a year; that's context, not a cause,\" "
+        lines += ["", "**If you're running long:** shorten the RAM line to \"Retail RAM prices turned up in mid-2025; by October 2026 DDR5 was up 323%. Context, not a cause,\" "
                   "or skip block 9 and go straight from DeepSeek to the closing slide (saves about 15 s). Don't cut the FP8 or brush uncertainty lines.", ""]
     else:
         lines += ["## Slide cues", ""]

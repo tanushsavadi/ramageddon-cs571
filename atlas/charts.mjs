@@ -307,11 +307,12 @@ export function drawTimeline(world, sample, accelerators, fits, options) {
   }
   const points = sample.points.map(({ chip, value }) => ({ chip, value, x: x(chip.releaseDate), y: y(value) }));
   const formatDate = d3.utcFormat('%d %b %Y');
+  const formatValue = d3.format(',.4~r');
   for (const peers of d3.group(points, item => `${item.chip.release_date}|${item.value}`).values()) {
     if (peers.length > 1) for (const item of peers) item.coincident = peers;
   }
   drawMarks(world.append('g'), points, { ...options, candidateIds: [], height: bottom, isMap: false,
-    pointDetail: ({ chip, value, coincident }) => `${value} ${unit} · ${formatDate(chip.releaseDate)}` +
+    pointDetail: ({ chip, value, coincident }) => `${formatValue(value)} ${unit} · ${formatDate(chip.releaseDate)}` +
       (coincident ? ` · ${coincident.length} variants here` : '') });
   drawDateBrush(world, accelerators, options, years, left, right);
 }

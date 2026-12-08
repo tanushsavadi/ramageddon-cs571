@@ -32,7 +32,7 @@ T = `03_Tanush_Demo.mp4`. Block numbers refer to `SCRIPT.md`.
 | 0.95× is not a reversal | T block 7 (interval 0.73–1.25, "no clear reversal") |
 | Roofline values are theoretical ceilings | T block 8 ("each chip's theoretical ceiling") |
 | Weights are a lower bound | T block 8 ("weights only, so a lower bound") |
-| 8-bit storage ≠ FP8 compute | T block 8 ("Stored at 8 bits"); the atlas states storage format is independent of arithmetic precision; slide 7 says "8-bit weight storage" |
+| 8-bit storage ≠ FP8 compute | T block 8 ("Stored at 8 bits"); the atlas states storage format is independent of arithmetic precision |
 | RAM prices are not causal | G block 3 ("kept separate"), T block 9 ("context, not a cause") |
 | No human evaluation claimed | Slide 4 ("proposed personas: we did not interview real users") |
 

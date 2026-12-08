@@ -9,8 +9,6 @@ screen and voice, and the three videos are joined in order:
 | 2 | `02_Aarya_Intro.mp4` | Aarya | Slides 4–5 | Personas and tasks, the atlas design and why it fits | about 1:00 |
 | 3 | `03_Tanush_Demo.mp4` | Tanush | Live atlas, then slide 6 | Analyst workflow, planner workflow, RAM context, conclusion | about 2:55 |
 
-Slide 7 is an appendix for the submitted PDF and is not shown in the video.
-
 Spoken lines start with `>`. **Screen** says what is visible, **Do** is a click or key press, and
 **See** is what should appear (use it to check the take). Keep every number exactly as written;
 small wording changes are fine. Timings are in `timing.md`, and each person's page is in

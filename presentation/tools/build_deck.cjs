@@ -270,26 +270,6 @@ const slides = [];
   slides.push({ els, notes: block(10) });
 }
 
-// 7 · Appendix: the demo in four screens (for reading the slides without the video)
-{
-  const els = [title('Appendix (not in the video): what the demo shows')];
-  const cells = [
-    ['timeline-fastest.png', 'Timeline, fastest format per chip', 'FLOP/byte grows 1.72× per two years (n = 86, interval 1.53–1.93×).'],
-    ['timeline-fp16.png', 'Same view at dense FP16/BF16', '1.16× (n = 50, 1.03–1.31×). Brushing 2022–2026 gives 0.95×, but its interval (0.73–1.25×) is wide.'],
-    ['roofline.png', 'H100 vs. H200 in Roofline', 'Same 989.5 TFLOP/s peak; 3.35 vs 4.8 TB/s. Theoretical ceilings at 100 FLOP/byte: 335 vs 480 TFLOP/s.'],
-    ['weights.png', 'DeepSeek-V3 weights', '1,342 GB at 16-bit: at least 17 H100s or 10 H200s (9 or 5 with 8-bit weight storage). Weights only.'],
-  ];
-  cells.forEach(([file, h, d], i) => {
-    const x = L + (i % 2) * 830, y = 200 + Math.floor(i / 2) * 390, w = 540, hh = w * 9 / 16;
-    els.push(image(x, y, w, hh, path.join(ROOT, 'assets', file)));
-    els.push(rect(x, y, w, hh, { line: C.strong, lineWidth: 1 }));
-    els.push(text(x + w + 24, y, 236, 70, h, { font: 'semi', size: 22, color: C.fg, lh: 1.3 }));
-    els.push(text(x + w + 24, y + 70, 236, 220, d, { size: 20, color: C.muted, lh: 1.42 }));
-  });
-  els.push(...footer('Also in the atlas: Growth with both FP8 screening fits, and retail DDR5 +322.79% YoY (Oct 2026, 61 products)'));
-  slides.push({ els, notes: 'Appendix for reading the slides without the video; not shown in the recording. Demo narration: ' + [6, 7, 8, 9].map(block).join(' | ') });
-}
-
 // ---------- HTML emitter ----------
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const fontCss = { head: `'${F.head}'`, body: `'${F.body}'`, semi: `'${F.body}'`, mono: `${F.mono}, ui-monospace, monospace` };

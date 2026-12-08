@@ -246,7 +246,7 @@ async function reviewRegressions(page) {
   assert.equal(await page.locator('#shortlist-count').innerText(), '0');
   await page.reload();
   assert.equal(await page.locator('#shortlist-count').innerText(), '0');
-  console.log('Devin regressions passed for guide reapplication, cohorts, focus, shared points, tiny intervals and shortlist history.');
+  console.log('Regression checks passed for guide reapplication, cohorts, focus, shared points, tiny intervals and shortlist history.');
 }
 
 function watchFaults(page) {

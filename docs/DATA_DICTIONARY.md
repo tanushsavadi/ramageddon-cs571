@@ -81,6 +81,10 @@ Chips with no release date (18 rows, mostly announced or roadmap parts such as M
 
 ## dram_matched_yoy.csv — MemRadar matched-product index, Oct 2024 – Oct 2026
 
+Built from `data/manual/memradar_price_index_records.csv`, a copy of the segment-level records table on MemRadar's
+index page (October 2026 record, frozen November 1, 2026). The page itself is not redistributed because it also lists
+product-level prices.
+
 | Column | Type | Unit | Notes |
 | --- | --- | --- | --- |
 | segment, month | categorical, temporal | – | |

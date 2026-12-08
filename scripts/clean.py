@@ -5,7 +5,7 @@ Outputs (data/processed/):
   models.csv                one row per Epoch notable model, weight footprint derived
   model_hardware_links.csv  one row per (model, training-hardware mention), with match status
   dram_retail_monthly.csv   MemRadar monthly levels (median $/GB over whatever products were tracked)
-  dram_matched_yoy.csv      MemRadar matched-product year-over-year index, parsed from its index page
+  dram_matched_yoy.csv      MemRadar matched-product year-over-year index (data/manual copy of its records table)
   nvidia_official_ratios.csv  FLOP/byte from hand-entered official NVIDIA specs (data/manual)
 
 Usage: python3 scripts/clean.py [--snapshot YYYY-MM-DD]
@@ -13,7 +13,6 @@ Usage: python3 scripts/clean.py [--snapshot YYYY-MM-DD]
 import json
 import re
 from datetime import datetime
-from html.parser import HTMLParser
 
 from common import MANUAL_DIR, PROCESSED_DIR, decimal_year, num, read_csv, snapshot_dir, write_csv
 
@@ -180,48 +179,19 @@ def clean_dram_monthly(snap):
     return out
 
 
-class RecordsTable(HTMLParser):
-    """Collect the cells of <table id="pim-records-table"> on MemRadar's price-index page."""
-
-    def __init__(self):
-        super().__init__()
-        self.inside, self.rows, self.cell = False, [], None
-
-    def handle_starttag(self, tag, attrs):
-        if tag == "table" and dict(attrs).get("id") == "pim-records-table":
-            self.inside = True
-        elif self.inside and tag == "tr":
-            self.rows.append([])
-        elif self.inside and tag in ("td", "th"):
-            self.cell = ""
-
-    def handle_endtag(self, tag):
-        if tag == "table" and self.inside:
-            self.inside = False
-        elif self.inside and tag in ("td", "th") and self.cell is not None:
-            self.rows[-1].append(self.cell.strip())
-            self.cell = None
-
-    def handle_data(self, data):
-        if self.cell is not None:
-            self.cell += data
-
-
-def clean_dram_matched(snap):
-    parser = RecordsTable()
-    parser.feed((snap / "memradar" / "pages" / "price-index.html").read_text(encoding="utf-8"))
-    header, *body = parser.rows
-    segments = [h for h in header[1:] if h != "n"]
+def clean_dram_matched():
+    # MemRadar's matched-product index is published only as a table on its index page. The page also
+    # lists product-level prices that MemRadar does not license for reuse, so we keep just the
+    # segment-level table, copied into data/manual/ with its citation.
     out = []
-    for row in body:
-        month = datetime.strptime(row[0].strip(), "%B %Y").strftime("%Y-%m")
-        for i, segment in enumerate(segments):
-            change, n = row[1 + 2 * i], row[2 + 2 * i]
-            out.append({
-                "segment": segment.lower().replace(" ", "_"), "month": month,
-                "median_yoy_pct": num(change.replace("%", "").replace("+", "")),
-                "pairs": int(n.rstrip("*")), "low_n_flag": n.endswith("*"),
-            })
+    for r in read_csv(MANUAL_DIR / "memradar_price_index_records.csv", comment="#"):
+        n = r["matched_products"]
+        out.append({
+            "segment": r["segment"].lower().replace(" ", "_"),
+            "month": datetime.strptime(r["month"].strip(), "%B %Y").strftime("%Y-%m"),
+            "median_yoy_pct": num(r["yoy_change"].replace("%", "").replace("+", "")),
+            "pairs": int(n.rstrip("*")), "low_n_flag": n.endswith("*"),
+        })
     return out
 
 
@@ -253,7 +223,7 @@ def main():
         "models.csv": models,
         "model_hardware_links.csv": links,
         "dram_retail_monthly.csv": clean_dram_monthly(snap),
-        "dram_matched_yoy.csv": clean_dram_matched(snap),
+        "dram_matched_yoy.csv": clean_dram_matched(),
         "nvidia_official_ratios.csv": official_ratios(),
     }
     for name, rows in tables.items():

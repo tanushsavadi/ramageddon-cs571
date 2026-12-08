@@ -1,0 +1,105 @@
+# MemRadar Memory Price Index, monthly records table (segment-level figures only).
+# Source: MemRadar, "Memory Price Index, October 2026 record", frozen November 1, 2026, https://memradar.com/price-index/
+# Copied from the records table on that page as downloaded 2026-11-04. Values as shown: median matched-product
+# year-over-year change and matched-product count (* marks a low count). Reused with attribution to MemRadar.
+month,segment,yoy_change,matched_products
+October 2026,DDR5,+322.79%,61
+October 2026,DDR4,+106.66%,27
+October 2026,NVMe SSD,+143.82%,68
+October 2026,SATA SSD,+142.28%,25
+September 2026,DDR5,+405.54%,61
+September 2026,DDR4,+171.72%,28
+September 2026,NVMe SSD,+151.90%,66
+September 2026,SATA SSD,+155.57%,27
+August 2026,DDR5,+398.64%,61
+August 2026,DDR4,+170.66%,28
+August 2026,NVMe SSD,+141.07%,67
+August 2026,SATA SSD,+147.38%,27
+July 2026,DDR5,+363.84%,64
+July 2026,DDR4,+195.96%,28
+July 2026,NVMe SSD,+127.22%,64
+July 2026,SATA SSD,+160.03%,27
+June 2026,DDR5,+353.68%,59
+June 2026,DDR4,+301.17%,26
+June 2026,NVMe SSD,+137.35%,57
+June 2026,SATA SSD,+153.27%,24
+May 2026,DDR5,+364.12%,56
+May 2026,DDR4,+334.60%,23
+May 2026,NVMe SSD,+147.67%,57
+May 2026,SATA SSD,+176.04%,23
+April 2026,DDR5,+355.67%,55
+April 2026,DDR4,+361.59%,23
+April 2026,NVMe SSD,+155.02%,54
+April 2026,SATA SSD,+155.03%,22
+March 2026,DDR5,+373.78%,54
+March 2026,DDR4,+371.20%,26
+March 2026,NVMe SSD,+142.37%,51
+March 2026,SATA SSD,+130.09%,23
+February 2026,DDR5,+372.27%,47
+February 2026,DDR4,+350.20%,26
+February 2026,NVMe SSD,+134.32%,51
+February 2026,SATA SSD,+100.10%,19*
+January 2026,DDR5,+331.64%,44
+January 2026,DDR4,+286.63%,26
+January 2026,NVMe SSD,+92.68%,49
+January 2026,SATA SSD,+109.66%,23
+December 2025,DDR5,+273.78%,45
+December 2025,DDR4,+236.46%,26
+December 2025,NVMe SSD,+51.79%,49
+December 2025,SATA SSD,+54.87%,23
+November 2025,DDR5,+151.98%,43
+November 2025,DDR4,+163.30%,27
+November 2025,NVMe SSD,+19.15%,46
+November 2025,SATA SSD,+15.00%,21
+October 2025,DDR5,+27.68%,51
+October 2025,DDR4,+85.55%,26
+October 2025,NVMe SSD,+0.67%,47
+October 2025,SATA SSD,+4.56%,22
+September 2025,DDR5,+6.14%,50
+September 2025,DDR4,+27.28%,27
+September 2025,NVMe SSD,-4.37%,40
+September 2025,SATA SSD,-6.67%,22
+August 2025,DDR5,-2.14%,46
+August 2025,DDR4,+22.13%,26
+August 2025,NVMe SSD,-4.89%,37
+August 2025,SATA SSD,-7.29%,22
+July 2025,DDR5,-8.35%,48
+July 2025,DDR4,+13.70%,27
+July 2025,NVMe SSD,-5.72%,39
+July 2025,SATA SSD,-7.78%,22
+June 2025,DDR5,-13.48%,48
+June 2025,DDR4,-14.29%,25
+June 2025,NVMe SSD,-9.64%,38
+June 2025,SATA SSD,-4.04%,21
+May 2025,DDR5,-14.15%,43
+May 2025,DDR4,-18.19%,18*
+May 2025,NVMe SSD,-6.17%,34
+May 2025,SATA SSD,-7.00%,21
+April 2025,DDR5,-14.38%,46
+April 2025,DDR4,-20.85%,16*
+April 2025,NVMe SSD,-7.94%,33
+April 2025,SATA SSD,-6.48%,23
+March 2025,DDR5,-20.57%,38
+March 2025,DDR4,-26.24%,23
+March 2025,NVMe SSD,-8.77%,34
+March 2025,SATA SSD,-3.37%,23
+February 2025,DDR5,-16.88%,38
+February 2025,DDR4,-23.82%,26
+February 2025,NVMe SSD,-7.46%,31
+February 2025,SATA SSD,-5.20%,21
+January 2025,DDR5,-13.64%,39
+January 2025,DDR4,-20.26%,27
+January 2025,NVMe SSD,-7.42%,28
+January 2025,SATA SSD,-2.49%,19*
+December 2024,DDR5,-9.86%,41
+December 2024,DDR4,-18.34%,27
+December 2024,NVMe SSD,+3.44%,28
+December 2024,SATA SSD,+11.69%,20
+November 2024,DDR5,-7.20%,39
+November 2024,DDR4,-18.03%,28
+November 2024,NVMe SSD,+7.14%,27
+November 2024,SATA SSD,+20.78%,19*
+October 2024,DDR5,-6.83%,38
+October 2024,DDR4,-12.50%,27
+October 2024,NVMe SSD,+15.39%,25
+October 2024,SATA SSD,+42.86%,21

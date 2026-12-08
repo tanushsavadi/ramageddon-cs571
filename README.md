@@ -50,6 +50,35 @@ Comparison (with model weights) and RAM prices under Analysis. Filters, a releas
 across views, and any state can be shared as a link. [DESIGN.md](DESIGN.md) explains the design choices in terms of the
 course concepts (marks and channels, coordinated views, brushing and linking, uncertainty, details on demand).
 
+## Beyond the presentation
+
+Our presentation focuses on a few representative workflows to stay within the five-minute limit. The atlas supports
+more ways to explore the data, compare hardware and look at the memory wall. Each link below opens one view on the live
+site:
+
+- [Network](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=network): a node-link map of manufacturers and
+  their accelerators. Search or click a chip for its dossier of specs and sources.
+- [Floorplan](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=floorplan): the same chips as tiles inside
+  manufacturer regions, where region area shows how many records each manufacturer has.
+- [Timeline](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=timeline): FLOP/byte (or another measure)
+  by release date at the chosen precision. Drag across years to brush a range; every other view follows it.
+- [Matrix](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=matrix): which precisions each chip reports.
+  Empty cells are values that are missing from the snapshot, and screened records are marked separately.
+- [Growth](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=growth): two-year growth rates with 95%
+  intervals at each precision, plus the FP8 screening check.
+- [Roofline](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=roofline): whether a workload of a given
+  arithmetic intensity would be limited by compute or by bandwidth on the shortlisted chips (theoretical ceilings).
+- [Comparison](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=comparison): the shortlist side by side,
+  and the planner that estimates how many chips it takes just to hold a model's weights (a lower bound).
+- [RAM prices](https://tanushsavadi.github.io/ramageddon-cs571/atlas/?mode=prices): year-over-year retail DDR4 and
+  DDR5 price changes, kept separate from the hardware data.
+
+The Investigations buttons in the side panel set up seven guided questions, such as "Does precision change the
+story?", "Test the FP8 trend", "Find memory-rich chips" and "Can this hardware hold DeepSeek-V3?". The filters,
+release-year brush and shortlist carry across all eight views, and the Share view button gives a link to the current state.
+[docs/task-data-traceability.md](docs/task-data-traceability.md) maps each task from our Deliverable 1 report to the
+data and views that answer it.
+
 ## Live dashboard
 
 Open the atlas in your browser, no sign-in needed: <https://tanushsavadi.github.io/ramageddon-cs571/>

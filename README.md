@@ -28,7 +28,7 @@ datacenter chips. They come from the [growth-rate audit](docs/audits/growth_rate
 - **At a fixed precision the gap mostly disappears.** FLOP/byte grows 1.16× per two years at dense FP16/BF16 (n = 50,
   1.03–1.31×) and 1.03× at FP32 (n = 64, 0.91–1.17×). Each row uses a different set of chips, so this doesn't prove or
   disprove the paper's claim, but how big the memory wall looks depends a lot on which FLOPs you count.
-- **The FP8 trend is not robust.** It is 1.30× with all records, and 1.00× (n = 11) when we leave out eight
+- **The FP8 trend is not robust.** It is 1.30× with all records, and 1.00× (n = 11) when we leave out the
   non-NVIDIA records whose compute values we could not verify.
 
 As separate market context, retail DDR5 prices for the same matched products were up 322.79% year over year in October
@@ -46,6 +46,9 @@ We designed for two personas. They come from our Deliverable 1 report and are no
 - **A semiconductor analyst** tests whether compute outpaces bandwidth at each precision. They can see the trend and
   its uncertainty, find chips that jumped or fell, compare manufacturers over the same years, and date the turn-up in
   RAM prices.
+
+A table of 147 chip variants across four precisions makes trends, outliers and missing values hard to see, so we
+built linked views that show them directly and keep the exact numbers one click away.
 
 The atlas has eight views: Network, Floorplan, Timeline and Matrix for the hardware itself, and Growth, Roofline,
 Comparison (with model weights) and RAM prices under Analysis. Filters, a release-year brush and a shortlist are shared
